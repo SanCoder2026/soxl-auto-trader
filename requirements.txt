@@ -1,0 +1,9 @@
+pandas>=2.2
+numpy>=1.26
+yfinance>=0.2.54
+alpaca-py>=0.30
+anthropic>=0.40
+pyyaml>=6
+streamlit>=1.38
+plotly>=5.20
+requests>=2.31

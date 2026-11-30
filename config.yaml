@@ -1,0 +1,76 @@
+# SOXL/SOXS self-learning trader — configuration
+# Learned values (strategy params, weights, block rules) live in state/brain.json, not here.
+
+starting_balance: 5000
+goal_balance: 10000
+
+engine: tournament-v2   # daily strategy tournament (v1 hourly engine retired after 10-year test showed no edge)
+tournament:
+  top_k: 3              # equal-weight the top-3 strategy families (best rule in walk-forward 2000-2026)
+  reselect: yearly      # tested: yearly +17.1%/yr vs quarterly +9.8%, monthly +10.7% (2013-26 OOS)
+
+symbols:
+  bull: SOXL        # 3x long semiconductors
+  bear: SOXS        # 3x short semiconductors
+  context: [SOXX, QQQ]   # used for regime/context features
+
+data:
+  interval: 1h            # decision bar size
+  history_days: 729       # yfinance hourly limit is ~730 days (fallback source)
+  alpaca_history_days: 3950  # Alpaca hourly bars back to ~2016 (primary source when keys are set)
+  prepost: true           # include pre/post-market bars
+
+risk:
+  max_position_pct: 0.95      # max fraction of equity in one ETF
+  vol_target_annual: 0.70     # position scaled so expected vol ~ this
+  daily_loss_limit_pct: 0.06  # flatten + stop new entries for the day
+  max_drawdown_halt_pct: 0.40 # halt 5 trading days, then resume at half size
+  min_trade_usd: 25
+  rebalance_threshold: 0.20   # resize only if target fraction moves this much
+  max_day_trades: 3           # user rule: never more than 3 day trades per rolling 5 business days
+  circuit_breaker:            # intraday disaster stop (lab8: tighter levels hurt; 20% was ~neutral = cheap insurance)
+    day_drop: 0.20            # sell everything if the held ETF trades 20% below yesterday's close
+    cooldown_days: 3          # then no re-entry for 3 trading days
+    open_gap: 0.15            # lab16: if SOXL opens >=15% below yesterday's close, sell at the open (strategies decide again at the close)
+  profit_ladder:              # lab10/11: ladder C + 10-day re-entry beat baseline in both eras (robust 7/9, 6/9)
+    levels: [[0.20, 0.15], [0.30, 0.20], [0.50, 0.30]]   # [gain vs avg cost, fraction of original daily position]
+    remainder_floor: 0.60     # remaining 35%: once gain >= +60%, sell on a 10% pullback from peak (never below +60%)
+    trail: 0.10
+    reentry_days: 10          # after a ladder sale, rebuild to full size after 10 trading days if strategies still long
+
+costs:
+  slippage_bps_regular: 5
+  slippage_bps_extended: 15   # extended hours spreads are wider
+
+learning:
+  random_candidates: 80
+  train_fraction: 0.75
+  adopt_margin: 0.10          # new params must beat current OOS score by this
+  min_test_trades: 10
+  weight_lookback_bars: 320   # ~20 trading days of hourly bars incl. ext hours
+  hedge_eta: 3.0
+  block_min_trades: 20
+  block_max_winrate: 0.30
+
+llm:
+  enabled: true
+  daily_model: claude-haiku-5-5       # headline scoring (cheap, frequent)
+  postmortem_model: claude-sonnet-5-5 # nightly trade post-mortem
+  weekly_model: claude-opus-5-5       # deep weekly review
+  max_headlines: 40
+  # Budget governor: Max plan gives $100 API credit per billing cycle (resets ~18th)
+  monthly_budget_usd: 100
+  cycle_reset_day: 18
+  saver_mode_at: 0.80     # >80% of budget spent: news every 4h, no nightly post-mortem
+  stop_at: 0.95           # >95%: no Claude calls until the cycle resets
+  news_every_hours_full: 1
+  news_every_hours_saver: 4
+  prices_per_mtok:        # input, output (USD) — platform.claude.com/docs pricing, Nov 2026
+    claude-haiku-5-5: [0.10, 0.50]
+    claude-sonnet-5-5: [2.0, 10.0]
+    claude-opus-5-5: [4.0, 20.0]
+
+execution:
+  extended_hours: false      # user rule: trade only 9:30am-4pm ET for now
+  limit_offset_pct: 0.003     # extended-hours limit price offset
+  fill_wait_seconds: 20

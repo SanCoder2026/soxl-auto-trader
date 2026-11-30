@@ -1,0 +1,54 @@
+name: soxl-news
+on:
+  schedule:
+    - cron: "5 13,14 * * 1-5"    # pre-market ~9:05 ET (DST-safe pair, gate keeps one)
+    - cron: "35 21,22 * * 1-5"   # after the close ~16:35-17:35 ET
+  workflow_dispatch:
+concurrency: { group: soxl-bot-state, cancel-in-progress: false }
+permissions: { contents: write }
+env: { JOB: news }
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Keys present? (idle until Alpaca secrets exist)
+        id: keys
+        env: { K: "${{ secrets.ALPACA_API_KEY }}" }
+        run: if [ -n "$K" ]; then echo "ok=1" >> $GITHUB_OUTPUT; else echo "Alpaca secrets not set - skipping"; fi
+      - name: Time gate
+        id: gate
+        if: steps.keys.outputs.ok == '1'
+        run: |
+          d=$(TZ=America/New_York date +%u); hm=$(TZ=America/New_York date +%H%M)
+          if { [ "$d" -le 5 ] && { { [ "$hm" -ge 0830 ] && [ "$hm" -lt 0930 ]; } || { [ "$hm" -ge 1615 ] && [ "$hm" -lt 1800 ]; }; }; } || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "open=1" >> $GITHUB_OUTPUT; else echo "outside window"; fi
+      - if: steps.keys.outputs.ok == '1' && steps.gate.outputs.open == '1'
+        uses: actions/checkout@v4
+      - if: steps.keys.outputs.ok == '1' && steps.gate.outputs.open == '1'
+        name: Check out bot-data branch
+        run: |
+          git fetch --depth 1 origin bot-data:refs/remotes/origin/bot-data && git worktree add -B bot-data data origin/bot-data || {
+            git worktree add --detach data && cd data && git checkout --orphan bot-data && git rm -rqf . && mkdir -p state reports && touch state/.gitkeep reports/.gitkeep; }
+      - if: steps.keys.outputs.ok == '1' && steps.gate.outputs.open == '1'
+        uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - if: steps.keys.outputs.ok == '1' && steps.gate.outputs.open == '1'
+        run: pip install -q -r requirements.txt
+      - if: steps.keys.outputs.ok == '1' && steps.gate.outputs.open == '1'
+        name: Run
+        env:
+          TRADER_STATE: ${{ github.workspace }}/data/state
+          TRADER_REPORTS: ${{ github.workspace }}/data/reports
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python -m trader.cli news
+      - if: steps.keys.outputs.ok == '1' && steps.gate.outputs.open == '1'
+        name: Save state to bot-data branch
+        working-directory: data
+        run: |
+          git config user.name "soxl-bot"; git config user.email "soxl-bot@users.noreply.github.com"
+          git add -A; git diff --cached --quiet && { echo "no change"; exit 0; }
+          git commit -qm "bot: $JOB $(date -u +%FT%TZ)"
+          for i in 1 2 3 4; do git push -q origin bot-data && exit 0; git pull -q --rebase origin bot-data || true; sleep $((i*5)); done; exit 1

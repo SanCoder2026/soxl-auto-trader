@@ -1,0 +1,37 @@
+name: soxl-check
+on:
+  workflow_dispatch:
+concurrency: { group: soxl-bot-state, cancel-in-progress: false }
+permissions: { contents: write }
+env: { JOB: check }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Keys present? (idle until Alpaca secrets exist)
+        id: keys
+        env: { K: "${{ secrets.ALPACA_API_KEY }}" }
+        run: if [ -n "$K" ]; then echo "ok=1" >> $GITHUB_OUTPUT; else echo "Alpaca secrets not set - skipping"; fi
+      - if: steps.keys.outputs.ok == '1'
+        uses: actions/checkout@v4
+      - if: steps.keys.outputs.ok == '1'
+        name: Check out bot-data branch
+        run: |
+          git fetch --depth 1 origin bot-data:refs/remotes/origin/bot-data && git worktree add -B bot-data data origin/bot-data || {
+            git worktree add --detach data && cd data && git checkout --orphan bot-data && git rm -rqf . && mkdir -p state reports && touch state/.gitkeep reports/.gitkeep; }
+      - if: steps.keys.outputs.ok == '1'
+        uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - if: steps.keys.outputs.ok == '1'
+        run: pip install -q -r requirements.txt
+      - if: steps.keys.outputs.ok == '1'
+        name: Run
+        env:
+          TRADER_STATE: ${{ github.workspace }}/data/state
+          TRADER_REPORTS: ${{ github.workspace }}/data/reports
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python -m trader.cli alpaca-check
