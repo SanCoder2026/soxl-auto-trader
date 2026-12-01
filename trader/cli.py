@@ -60,6 +60,9 @@ def main():
     elif cmd == "overnight":  # watch after-hours / pre-market prices (no orders)
         from .overnight import record
         record(force=force)
+    elif cmd == "cc":  # weekly covered-call suggestion (advice only, no orders)
+        from .covered_call import run
+        run()
     elif cmd == "news":
         from .core import load_config
         from .news import maybe_update_news

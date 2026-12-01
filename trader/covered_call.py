@@ -1,0 +1,209 @@
+"""Weekly covered-call picker (advice only, no orders).
+
+Every Monday ~9:45 ET: for the user's SOXL shares, suggest this week's Friday call strike at three
+assignment-risk levels, using
+  1. the live option chain (bid/ask/IV per strike, Black-Scholes chance of finishing above the strike), and
+  2. SOXL's own history (research/cc1: how far a week really moves relative to 20-day volatility,
+     by regime: uptrend weeks and chip-earnings/FOMC weeks move more).
+The suggested strike is the HIGHER of the two answers, so neither the market nor history says the risk is above target.
+Also screens other liquid weekly-option names for covered-call income.
+Writes reports/covered_call_<date>.md and state/cc_pick.json.
+"""
+from __future__ import annotations
+
+import json
+import math
+import sys
+from datetime import datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import numpy as np
+import pandas as pd
+
+from . import core
+
+ET = ZoneInfo("America/New_York")
+SHARES = 1800
+TARGETS = {"Safe": 0.05, "Balanced": 0.10, "Income": 0.15}
+SCREEN = ["TQQQ", "QQQ", "SPY", "NVDA", "AMD", "AVGO", "MU", "TSLA", "PLTR", "META", "AMZN", "AAPL", "MSFT",
+          "COIN", "MSTR", "HOOD", "IBIT", "SLV", "GLD", "SMH", "SOXX", "UPRO", "TNA", "TSLL", "NVDL", "ARM", "SMCI"]
+CHIPS = ["NVDA", "AVGO", "AMD", "MU", "TSM", "ASML", "QCOM", "INTC", "TXN", "AMAT", "LRCX", "KLAC", "MRVL", "ARM"]
+# Fallback empirical z quantiles (weekly log move / weekly 20d-vol) if research/cc1 output is missing
+Z_DEFAULT = {"all": {"0.85": 1.05, "0.9": 1.3, "0.95": 1.7}}
+
+
+def ncdf(x):
+    return 0.5 * (1 + math.erf(x / math.sqrt(2)))
+
+
+def p_itm(S, K, T, iv, r=0.04):
+    if T <= 0 or iv <= 0:
+        return float(S > K)
+    d2 = (math.log(S / K) + (r - iv * iv / 2) * T) / (iv * math.sqrt(T))
+    return ncdf(d2)
+
+
+def _friday(now):
+    d = now.date()
+    return d + timedelta(days=(4 - d.weekday()) % 7)
+
+
+def _years_left(now, expiry):
+    days = np.busday_count(now.date(), expiry) + 1  # incl. today and expiry day
+    frac_today = max(0.0, min(1.0, (16 - (now.hour + now.minute / 60)) / 6.5))
+    return max(0.2, days - 1 + frac_today) / 252
+
+
+def _chain(tk, expiry):
+    exps = list(tk.options)
+    if not exps:
+        return None, None
+    want = [e for e in exps if pd.Timestamp(e).date() <= expiry]
+    e = want[-1] if want else exps[0]
+    ch = tk.option_chain(e).calls.copy()
+    ch["mid"] = np.where((ch["bid"] > 0) & (ch["ask"] > 0), (ch["bid"] + ch["ask"]) / 2, ch["lastPrice"])
+    ch["spread"] = (ch["ask"] - ch["bid"]) / ch["mid"].replace(0, np.nan)
+    return pd.Timestamp(e).date(), ch
+
+
+def _events(start, end) -> list[str]:
+    import yfinance as yf
+    out = []
+    for t in CHIPS:
+        try:
+            ed = yf.Ticker(t).get_earnings_dates(limit=6)
+            for ts in ed.index:
+                d = ts.tz_convert(ET).date() if ts.tzinfo else ts.date()
+                if start <= d <= end:
+                    out.append(f"{t} earnings {d:%a %b %d}")
+        except Exception:
+            pass
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "research"))
+        import events
+        f = events.fomc_days(pd.bdate_range(start - timedelta(days=3), end + timedelta(days=3)))
+        for d in pd.to_datetime(f.get("gap_day", pd.Series(dtype="datetime64[ns]"))):
+            # gap_day = first session after the decision; decision is the prior business day
+            dec = (d - pd.offsets.BDay(1)).date()
+            if start <= dec <= end:
+                out.append(f"FOMC decision {dec:%a %b %d}")
+    except Exception as e:
+        print("[cc] fomc lookup failed:", e)
+    return out
+
+
+def _z_table():
+    p = core.STATE.parent / "research" / "cc1_summary.json"
+    try:
+        return json.loads(p.read_text())["z_by_regime"]
+    except Exception:
+        return Z_DEFAULT
+
+
+def pick_soxl(now, shares=SHARES):
+    import yfinance as yf
+    tk = yf.Ticker("SOXL")
+    h = tk.history(period="1y", interval="1d", auto_adjust=False)
+    S = float(tk.fast_info["last_price"])
+    lr = np.log(h["Close"]).diff()
+    rv20 = float(lr.tail(20).std() * math.sqrt(252))
+    sma50 = float(h["Close"].tail(50).mean())
+    lastwk = float(h["Close"].iloc[-1] / h["Close"].iloc[-6] - 1)
+    expiry = _friday(now)
+    exp_used, ch = _chain(tk, expiry)
+    T = _years_left(now, exp_used)
+    monday = now.date() - timedelta(days=now.weekday())
+    ev = _events(monday, exp_used)
+    uptrend = S > sma50 and lastwk > 0
+    event = any(("earnings" in e and e.split()[0] in ("NVDA", "AVGO", "AMD", "MU")) or "FOMC" in e for e in ev)
+    regime = "event" if event else ("uptrend" if uptrend else "all")
+    zt = _z_table()
+    zrow = zt.get(regime) or zt.get("all")
+    sig_w = rv20 * math.sqrt(T)
+
+    ch = ch[(ch["strike"] > S) & (ch["mid"] > 0)].copy()
+    ch["iv"] = ch["impliedVolatility"].clip(lower=0.05)
+    ch["p_itm"] = [p_itm(S, k, T, iv) for k, iv in zip(ch["strike"], ch["iv"])]
+    ch["otm_pct"] = ch["strike"] / S - 1
+    contracts = shares // 100
+    picks = {}
+    for name, tgt in TARGETS.items():
+        zq = float(np.interp(1 - tgt, [0.85, 0.90, 0.95],
+                             [zrow.get("0.85", 1.05), zrow.get("0.9", 1.3), zrow.get("0.95", 1.7)]))
+        k_hist = S * math.exp(zq * sig_w)
+        ok = ch[(ch["p_itm"] <= tgt) & (ch["strike"] >= k_hist)]
+        if not len(ok):
+            continue
+        row = ok.sort_values("strike").iloc[0]
+        income = float(row["mid"] * 100 * contracts)
+        picks[name] = dict(target=tgt, strike=float(row["strike"]), otm_pct=float(row["otm_pct"]),
+                           bid=float(row["bid"]), ask=float(row["ask"]), mid=float(row["mid"]),
+                           market_p_assign=float(row["p_itm"]), hist_strike=float(k_hist),
+                           iv=float(row["iv"]), oi=int(row.get("openInterest") or 0),
+                           contracts=int(contracts), income=income, yield_wk=float(row["mid"] / S))
+    return dict(time=now.isoformat(), price=S, rv20=rv20, expiry=str(exp_used), years=T, regime=regime,
+                uptrend=bool(uptrend), lastwk=lastwk, above_sma50=bool(S > sma50), events=ev, picks=picks)
+
+
+def screen(now, target_p=0.15):
+    import yfinance as yf
+    rows = []
+    expiry = _friday(now)
+    for t in SCREEN:
+        try:
+            tk = yf.Ticker(t)
+            S = float(tk.fast_info["last_price"])
+            exp_used, ch = _chain(tk, expiry)
+            if exp_used is None or (exp_used - expiry).days > 0 or (expiry - exp_used).days > 2:
+                continue  # no weekly expiring this week
+            T = _years_left(now, exp_used)
+            ch = ch[(ch["strike"] > S) & (ch["mid"] > 0)].copy()
+            ch["p"] = [p_itm(S, k, T, max(iv, 0.05)) for k, iv in zip(ch["strike"], ch["impliedVolatility"])]
+            ok = ch[ch["p"] <= target_p].sort_values("strike")
+            if not len(ok):
+                continue
+            r = ok.iloc[0]
+            h = tk.history(period="1y")["Close"]
+            rows.append(dict(ticker=t, price=S, strike=float(r["strike"]), otm_pct=float(r["strike"] / S - 1),
+                             mid=float(r["mid"]), yield_wk=float(r["mid"] / S), p_assign=float(r["p"]),
+                             iv=float(r["impliedVolatility"]), spread=float(r["spread"]) if pd.notna(r["spread"]) else 9,
+                             oi=int(r.get("openInterest") or 0), ret_1y=float(h.iloc[-1] / h.iloc[0] - 1),
+                             above_200d=bool(h.iloc[-1] > h.tail(200).mean()),
+                             cost_100=float(S * 100)))
+        except Exception as e:
+            print("[cc] screen", t, str(e)[:80])
+    d = pd.DataFrame(rows)
+    if not len(d):
+        return d
+    d = d[(d["spread"] <= 0.15) & (d["oi"] >= 100)]
+    # rank: weekly yield at ~15% assignment chance, penalize names in a downtrend (premium doesn't cover falling shares)
+    d["score"] = d["yield_wk"] * np.where(d["above_200d"], 1.0, 0.6)
+    return d.sort_values("score", ascending=False)
+
+
+def run(shares=SHARES):
+    now = datetime.now(ET)
+    res = pick_soxl(now, shares)
+    scr = screen(now)
+    res["screen"] = scr.head(10).to_dict("records") if len(scr) else []
+    core.write_json(core.STATE / "cc_pick.json", res)
+    L = [f"# Covered-call pick — week of {now:%b %d, %Y}", "",
+         f"SOXL ${res['price']:.2f} at {now:%H:%M} ET · expiry {res['expiry']} · 20-day vol {res['rv20']:.0%} · "
+         f"regime: {res['regime']}", ""]
+    L.append("Events this week: " + ("; ".join(res["events"]) if res["events"] else "none found"))
+    L += ["", "| Pick | Strike | Above price | Chance assigned (market) | Premium (mid) | Income for "
+          f"{shares // 100} contracts | Weekly yield |", "|---|---|---|---|---|---|---|"]
+    for n, p in res["picks"].items():
+        L.append(f"| {n} (~{p['target']:.0%}) | ${p['strike']:.2f} | +{p['otm_pct']:.1%} | {p['market_p_assign']:.0%} | "
+                 f"${p['mid']:.2f} (bid {p['bid']:.2f}) | ${p['income']:,.0f} | {p['yield_wk']:.2%} |")
+    L += ["", "Place a limit order at or near the mid, not at market. If SOXL closes within ~3% of your strike on "
+          "Wed/Thu, consider rolling up-and-out for a credit.", "", "## Other weekly covered-call candidates (~15% assignment chance)", "",
+          "| Ticker | Price | Strike | Above | Weekly yield | Chance assigned | 1-yr return | Above 200-day | 100 shares cost |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    for r in res["screen"]:
+        L.append(f"| {r['ticker']} | ${r['price']:.2f} | ${r['strike']:.2f} | +{r['otm_pct']:.1%} | {r['yield_wk']:.2%} | "
+                 f"{r['p_assign']:.0%} | {r['ret_1y']:+.0%} | {'yes' if r['above_200d'] else 'no'} | ${r['cost_100']:,.0f} |")
+    (core.REPORTS / f"covered_call_{now:%Y-%m-%d}.md").write_text("\n".join(L) + "\n")
+    print("\n".join(L))
+    return res
