@@ -44,6 +44,26 @@ def p_itm(S, K, T, iv, r=0.04):
     return ncdf(d2)
 
 
+def implied_vol(price, S, K, T, r=0.04):
+    if price <= max(0.0, S - K) + 1e-4 or T <= 0:
+        return None
+    lo, hi = 0.05, 6.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        d1 = (math.log(S / K) + (r + mid * mid / 2) * T) / (mid * math.sqrt(T))
+        c = S * ncdf(d1) - K * math.exp(-r * T) * ncdf(d1 - mid * math.sqrt(T))
+        lo, hi = (lo, mid) if c > price else (mid, hi)
+    return (lo + hi) / 2
+
+
+def _iv_col(ch, S, T):
+    out = []
+    for k, m, b, yiv in zip(ch["strike"], ch["mid"], ch["bid"], ch["impliedVolatility"]):
+        iv = implied_vol(m, S, k, T) if b > 0 else None
+        out.append(iv if iv else max(float(yiv or 0), 0.05))
+    return out
+
+
 def _friday(now):
     d = now.date()
     return d + timedelta(days=(4 - d.weekday()) % 7)
@@ -104,10 +124,19 @@ def _z_table():
 def pick_soxl(now, shares=SHARES):
     import yfinance as yf
     tk = yf.Ticker("SOXL")
-    h = tk.history(period="1y", interval="1d", auto_adjust=False)
+    h = tk.history(period="1y", interval="1d", auto_adjust=True)
     S = float(tk.fast_info["last_price"])
     lr = np.log(h["Close"]).diff()
+    lr = lr[lr.abs() < 0.45]  # drop split/reverse-split artefacts (SOXL can't move 45%+ in a day without one)
     rv20 = float(lr.tail(20).std() * math.sqrt(252))
+    try:  # cross-check with the index (no splits): SOXL ~ 3x ^SOX
+        sx = np.log(yf.Ticker("^SOX").history(period="3mo")["Close"]).diff().tail(20)
+        rv_idx = float(sx.std() * math.sqrt(252) * 3)
+        if not (0.3 * rv_idx < rv20 < 2.5 * rv_idx):
+            print(f"[cc] SOXL rv20 {rv20:.2f} looks wrong vs 3x SOX {rv_idx:.2f}; using the index")
+            rv20 = rv_idx
+    except Exception:
+        pass
     sma50 = float(h["Close"].tail(50).mean())
     lastwk = float(h["Close"].iloc[-1] / h["Close"].iloc[-6] - 1)
     expiry = _friday(now)
@@ -123,7 +152,7 @@ def pick_soxl(now, shares=SHARES):
     sig_w = rv20 * math.sqrt(T)
 
     ch = ch[(ch["strike"] > S) & (ch["mid"] > 0)].copy()
-    ch["iv"] = ch["impliedVolatility"].clip(lower=0.05)
+    ch["iv"] = _iv_col(ch, S, T)
     ch["p_itm"] = [p_itm(S, k, T, iv) for k, iv in zip(ch["strike"], ch["iv"])]
     ch["otm_pct"] = ch["strike"] / S - 1
     contracts = shares // 100
@@ -159,7 +188,8 @@ def screen(now, target_p=0.15):
                 continue  # no weekly expiring this week
             T = _years_left(now, exp_used)
             ch = ch[(ch["strike"] > S) & (ch["mid"] > 0)].copy()
-            ch["p"] = [p_itm(S, k, T, max(iv, 0.05)) for k, iv in zip(ch["strike"], ch["impliedVolatility"])]
+            ch["iv"] = _iv_col(ch, S, T)
+            ch["p"] = [p_itm(S, k, T, iv) for k, iv in zip(ch["strike"], ch["iv"])]
             ok = ch[ch["p"] <= target_p].sort_values("strike")
             if not len(ok):
                 continue
@@ -167,7 +197,7 @@ def screen(now, target_p=0.15):
             h = tk.history(period="1y")["Close"]
             rows.append(dict(ticker=t, price=S, strike=float(r["strike"]), otm_pct=float(r["strike"] / S - 1),
                              mid=float(r["mid"]), yield_wk=float(r["mid"] / S), p_assign=float(r["p"]),
-                             iv=float(r["impliedVolatility"]), spread=float(r["spread"]) if pd.notna(r["spread"]) else 9,
+                             iv=float(r["iv"]), spread=float(r["spread"]) if pd.notna(r["spread"]) else 9,
                              oi=int(r.get("openInterest") or 0), ret_1y=float(h.iloc[-1] / h.iloc[0] - 1),
                              above_200d=bool(h.iloc[-1] > h.tail(200).mean()),
                              cost_100=float(S * 100)))
@@ -187,10 +217,14 @@ def run(shares=SHARES):
     res = pick_soxl(now, shares)
     scr = screen(now)
     res["screen"] = scr.head(10).to_dict("records") if len(scr) else []
+    if not (9 * 60 + 30 <= now.hour * 60 + now.minute <= 16 * 60) or now.weekday() > 4:
+        res["note"] = "Run outside market hours: bids/asks are stale, treat as a dry run."
     core.write_json(core.STATE / "cc_pick.json", res)
     L = [f"# Covered-call pick — week of {now:%b %d, %Y}", "",
          f"SOXL ${res['price']:.2f} at {now:%H:%M} ET · expiry {res['expiry']} · 20-day vol {res['rv20']:.0%} · "
          f"regime: {res['regime']}", ""]
+    if res.get("note"):
+        L += ["**" + res["note"] + "**", ""]
     L.append("Events this week: " + ("; ".join(res["events"]) if res["events"] else "none found"))
     L += ["", "| Pick | Strike | Above price | Chance assigned (market) | Premium (mid) | Income for "
           f"{shares // 100} contracts | Weekly yield |", "|---|---|---|---|---|---|---|"]
