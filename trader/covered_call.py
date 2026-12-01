@@ -260,7 +260,8 @@ def roll_check(spec: str, shift: float = -5.0, cap_p: float = 0.10):
 
     def hist_p(K):  # chance of closing above K from SOXL's own history (z-quantile interpolation)
         z = math.log(K / S) / sig_w
-        return float(np.interp(-z, [-zt["0.95"], -zt["0.9"], -zt["0.85"]], [0.05, 0.10, 0.15]))
+        # normal tail rescaled so SOXL's historical 90th-percentile week maps to exactly 10% (no 5-15% cap)
+        return float(1 - ncdf(z * 1.2816 / zt["0.9"]))
 
     rows, tot_credit = [], 0.0
     for part in spec.split(","):
@@ -275,7 +276,7 @@ def roll_check(spec: str, shift: float = -5.0, cap_p: float = 0.10):
                     f"{p_old:.0%} → {p_new:.0%} | {hist_p(k):.0%} → {hist_p(k2):.0%} |")
     L = [f"# Roll check {now:%a %b %d %H:%M} ET", "",
          f"SOXL ${S:.2f} · expiry {exp_used} · 20-day vol {rv20:.0%} · week σ left {sig_w:.0%}", "",
-         "| Roll | Contracts | Prices (ask/bid) | Net credit | Chance assigned (market) | Chance assigned (history, capped 5-15%) |",
+         "| Roll | Contracts | Prices (ask/bid) | Net credit | Chance assigned (market) | Chance assigned (SOXL history) |",
          "|---|---|---|---|---|---|", *rows, "", f"Total net credit if all rolled: ${tot_credit:+,.0f}"]
     (core.REPORTS / f"roll_check_{now:%Y-%m-%d}.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
