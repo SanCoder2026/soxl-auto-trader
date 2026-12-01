@@ -1,0 +1,27 @@
+{
+  "cash": 5000,
+  "position": null,
+  "last_bar": null,
+  "last_dir": 0,
+  "peak": 5000,
+  "day": null,
+  "day_start": 5000,
+  "day_blocked": false,
+  "halt_until": null,
+  "scale_until": null,
+  "cool_until": null,
+  "cool_dir": 0,
+  "goal_reached": false,
+  "started": "2026-12-01T09:30:39.159464-05:00",
+  "day_trades": [],
+  "ladder": {
+    "cap": 1.0,
+    "done": [],
+    "orig": 0.0,
+    "peak": 0.0,
+    "last_sell": null
+  },
+  "updated": "2026-12-01T09:30:39-05:00",
+  "broker": "alpaca-paper",
+  "engine": "tournament-v2"
+}
