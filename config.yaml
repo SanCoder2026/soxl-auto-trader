@@ -27,7 +27,7 @@ risk:
   max_drawdown_halt_pct: 0.40 # halt 5 trading days, then resume at half size
   min_trade_usd: 25
   rebalance_threshold: 0.20   # resize only if target fraction moves this much
-  max_day_trades: 3           # user rule: never more than 3 day trades per rolling 5 business days
+  max_day_trades: 3           # user's ONE hard rule: never more than 3 day trades per rolling 5 business days (PDT). Everything else is free to evolve.
   circuit_breaker:            # intraday disaster stop (lab8: tighter levels hurt; 20% was ~neutral = cheap insurance)
     day_drop: 0.20            # sell everything if the held ETF trades 20% below yesterday's close
     cooldown_days: 3          # then no re-entry for 3 trading days
@@ -72,6 +72,6 @@ llm:
     claude-opus-5-5: [4.0, 20.0]
 
 execution:
-  extended_hours: false      # user rule: trade only 9:30am-4pm ET for now
+  extended_hours: false      # user (2026-11-30): free to trade at any hour; off because lab17 found no edge from extended-hours fills. Turn on only for a validated rule.
   limit_offset_pct: 0.003     # extended-hours limit price offset
   fill_wait_seconds: 20
