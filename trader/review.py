@@ -50,6 +50,10 @@ def summary(cfg) -> dict:
         "families_and_param_grids": {fm: {k: v for k, v in pr.items()} for fm, (fn, pr) in ALL_FAMILIES.items()},
         "learning_log_last_week": logs,
         "news_recent": news[["ts", "score", "drivers"]].to_dict(orient="records") if len(news) else [],
+        # nightly signal tracker: which indicators still predict next-day SOXL (compact: IC/t for all & last year)
+        "signal_tracker": {k: {c: (round(v, 3) if isinstance(v, float) else v) for c, v in row.items()
+                               if c in ("ic_1d_all", "ic_1d_1y", "ic_1d_3m", "t_1d_all", "t_1d_1y", "weight")}
+                           for k, row in read_json(STATE / "signal_ic.json", {}).get("table", {}).items()},
     }
 
 
