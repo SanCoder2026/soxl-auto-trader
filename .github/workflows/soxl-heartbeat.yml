@@ -1,0 +1,18 @@
+name: soxl-heartbeat
+# GitHub cron runs late or not at all, so this job keeps time itself and dispatches the bot's workflows on schedule.
+# It re-dispatches itself every ~5h40m; the crons below only restart it if the chain ever breaks.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 */3 * * *"
+permissions: { actions: write, contents: read }
+jobs:
+  beat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts }
+      - name: Keep time and dispatch
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: python3 scripts/heartbeat.py
