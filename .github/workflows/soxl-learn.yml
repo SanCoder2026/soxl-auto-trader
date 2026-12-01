@@ -41,6 +41,7 @@ jobs:
         run: |
           python -m trader.cli postmortem || echo "postmortem skipped"
           python -m trader.cli learn ${{ inputs.args }}
+          python -m trader.cli signals || echo "signal tracker failed"
           python -m trader.cli protect || echo "protect step failed (15-minute check still active)"
       - if: steps.keys.outputs.ok == '1'
         name: Save state to bot-data branch
