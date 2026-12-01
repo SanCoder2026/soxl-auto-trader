@@ -63,6 +63,9 @@ def main():
     elif cmd == "cc":  # weekly covered-call suggestion (advice only, no orders)
         from .covered_call import run
         run()
+    elif cmd == "cc-roll":  # e.g. cc-roll 60:5,62:5 -5
+        from .covered_call import roll_check
+        roll_check(sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else -5.0)
     elif cmd == "news":
         from .core import load_config
         from .news import maybe_update_news

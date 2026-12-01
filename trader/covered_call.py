@@ -240,3 +240,42 @@ def run(shares=SHARES):
     (core.REPORTS / f"covered_call_{now:%Y-%m-%d}.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
     return res
+
+
+def roll_check(spec: str, shift: float = -5.0, cap_p: float = 0.10):
+    """Evaluate rolling existing short calls (same expiry) by `shift` dollars.
+    spec like "60:5,62:5,64:5,65:3" (strike:contracts). Uses live chain + this week's vol history."""
+    import yfinance as yf
+    now = datetime.now(ET)
+    tk = yf.Ticker("SOXL")
+    S = float(tk.fast_info["last_price"])
+    h = tk.history(period="3mo", auto_adjust=True)
+    rv20 = float(np.log(h["Close"]).diff().tail(20).std() * math.sqrt(252))
+    exp_used, ch = _chain(tk, _friday(now))
+    T = _years_left(now, exp_used)
+    ch = ch.set_index("strike")
+    ivs = dict(zip(ch.index, _iv_col(ch.reset_index(), S, T)))
+    zt = _z_table().get("all", Z_DEFAULT["all"])
+    sig_w = rv20 * math.sqrt(T)
+
+    def hist_p(K):  # chance of closing above K from SOXL's own history (z-quantile interpolation)
+        z = math.log(K / S) / sig_w
+        return float(np.interp(-z, [-zt["0.95"], -zt["0.9"], -zt["0.85"]], [0.05, 0.10, 0.15]))
+
+    rows, tot_credit = [], 0.0
+    for part in spec.split(","):
+        k, n = part.split(":"); k = float(k); n = int(n); k2 = k + shift
+        if k not in ch.index or k2 not in ch.index:
+            rows.append(f"| {k:g} → {k2:g} | {n} | strike not listed | | | |"); continue
+        buy, sell = float(ch.loc[k, "ask"] or ch.loc[k, "mid"]), float(ch.loc[k2, "bid"] or 0)
+        credit = (sell - buy) * 100 * n
+        tot_credit += credit
+        p_old, p_new = p_itm(S, k, T, ivs[k]), p_itm(S, k2, T, ivs[k2])
+        rows.append(f"| {k:g} → {k2:g} | {n} | buy back {buy:.2f}, sell {sell:.2f} | ${credit:+,.0f} | "
+                    f"{p_old:.0%} → {p_new:.0%} | {hist_p(k):.0%} → {hist_p(k2):.0%} |")
+    L = [f"# Roll check {now:%a %b %d %H:%M} ET", "",
+         f"SOXL ${S:.2f} · expiry {exp_used} · 20-day vol {rv20:.0%} · week σ left {sig_w:.0%}", "",
+         "| Roll | Contracts | Prices (ask/bid) | Net credit | Chance assigned (market) | Chance assigned (history, capped 5-15%) |",
+         "|---|---|---|---|---|---|", *rows, "", f"Total net credit if all rolled: ${tot_credit:+,.0f}"]
+    (core.REPORTS / f"roll_check_{now:%Y-%m-%d}.md").write_text("\n".join(L) + "\n")
+    print("\n".join(L))
