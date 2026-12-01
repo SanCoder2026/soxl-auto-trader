@@ -1,4 +1,4 @@
-"""python -m trader.cli {cycle|learn|review|news}"""
+"""python -m trader.cli {cycle|learn|review|news|overnight}"""
 import json
 import sys
 
@@ -57,6 +57,9 @@ def main():
         c.cancel_order_by_id(o.id)
         print(f"[alpaca] test order cancelled: {c.get_order_by_id(o.id).status}")
         print("[alpaca] CONNECTION OK")
+    elif cmd == "overnight":  # watch after-hours / pre-market prices (no orders)
+        from .overnight import record
+        record(force=force)
     elif cmd == "news":
         from .core import load_config
         from .news import maybe_update_news
