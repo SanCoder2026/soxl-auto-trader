@@ -1,14 +1,16 @@
 # Covered-call pick — week of Nov 30, 2026
 
-SOXL $39.60 at 23:07 ET · expiry 2026-12-04 · 20-day vol 314% · regime: all
+SOXL $39.60 at 23:10 ET · expiry 2026-12-04 · 20-day vol 281% · regime: all
+
+**Run outside market hours: bids/asks are stale, treat as a dry run.**
 
 Events this week: MRVL earnings Tue Dec 01
 
 | Pick | Strike | Above price | Chance assigned (market) | Premium (mid) | Income for 18 contracts | Weekly yield |
 |---|---|---|---|---|---|---|
-| Safe (~5%) | $74.00 | +86.9% | 1% | $0.04 (bid 0.00) | $72 | 0.10% |
-| Balanced (~10%) | $64.00 | +61.6% | 3% | $0.03 (bid 0.00) | $54 | 0.08% |
-| Income (~15%) | $59.00 | +49.0% | 4% | $0.08 (bid 0.02) | $153 | 0.21% |
+| Safe (~5%) | $69.00 | +74.2% | 0% | $0.03 (bid 0.01) | $45 | 0.06% |
+| Balanced (~10%) | $61.00 | +54.0% | 1% | $0.03 (bid 0.01) | $54 | 0.08% |
+| Income (~15%) | $56.00 | +41.4% | 2% | $0.09 (bid 0.05) | $162 | 0.23% |
 
 Place a limit order at or near the mid, not at market. If SOXL closes within ~3% of your strike on Wed/Thu, consider rolling up-and-out for a credit.
 
@@ -16,13 +18,13 @@ Place a limit order at or near the mid, not at market. If SOXL closes within ~3%
 
 | Ticker | Price | Strike | Above | Weekly yield | Chance assigned | 1-yr return | Above 200-day | 100 shares cost |
 |---|---|---|---|---|---|---|---|---|
-| MSTR | $79.55 | $92.00 | +15.7% | 0.78% | 15% | -54% | no | $7,955 |
-| MU | $690.46 | $775.00 | +12.2% | 0.55% | 14% | +187% | no | $69,046 |
-| NVDA | $152.55 | $170.00 | +11.4% | 0.54% | 15% | -15% | no | $15,255 |
-| ARM | $171.32 | $195.00 | +13.8% | 0.54% | 13% | +27% | no | $17,132 |
-| SMCI | $23.78 | $27.00 | +13.5% | 0.53% | 13% | -29% | no | $2,378 |
-| PLTR | $168.39 | $182.50 | +8.4% | 0.31% | 14% | +1% | yes | $16,839 |
-| HOOD | $69.31 | $77.00 | +11.1% | 0.39% | 13% | -44% | no | $6,931 |
-| AVGO | $324.30 | $352.50 | +8.7% | 0.37% | 15% | -15% | no | $32,430 |
-| IBIT | $32.92 | $36.00 | +9.4% | 0.23% | 11% | -32% | no | $3,292 |
-| AAPL | $354.00 | $365.00 | +3.1% | 0.11% | 14% | +25% | yes | $35,400 |
+| MSTR | $79.55 | $90.00 | +13.1% | 1.10% | 15% | -54% | no | $7,955 |
+| PLTR | $168.39 | $180.00 | +6.9% | 0.56% | 15% | +1% | yes | $16,839 |
+| ARM | $171.32 | $190.00 | +10.9% | 0.88% | 14% | +27% | no | $17,132 |
+| MU | $690.46 | $760.00 | +10.1% | 0.82% | 15% | +187% | no | $69,046 |
+| COIN | $103.91 | $114.00 | +9.7% | 0.79% | 15% | -60% | no | $10,391 |
+| TQQQ | $50.37 | $55.00 | +9.2% | 0.72% | 14% | -6% | no | $5,037 |
+| SMCI | $23.78 | $26.50 | +11.4% | 0.71% | 13% | -29% | no | $2,378 |
+| AMD | $427.78 | $470.00 | +9.9% | 0.71% | 14% | +95% | no | $42,778 |
+| AVGO | $324.30 | $347.50 | +7.2% | 0.56% | 15% | -15% | no | $32,430 |
+| HOOD | $69.31 | $76.00 | +9.7% | 0.53% | 12% | -44% | no | $6,931 |
