@@ -1,5 +1,6 @@
 name: soxl-trade
 on:
+  # schedules re-registered 2026-11-30 (first push came from a bot account; crons never fired)
   schedule:
     - cron: "*/15 13-21 * * 1-5"   # 9:30-16:00 New York (gate trims; EST/EDT safe)
   workflow_dispatch:

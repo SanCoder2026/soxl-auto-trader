@@ -1,5 +1,6 @@
 name: soxl-news
 on:
+  # schedules re-registered 2026-11-30 (first push came from a bot account; crons never fired)
   schedule:
     - cron: "5 13,14 * * 1-5"    # pre-market ~9:05 ET (DST-safe pair, gate keeps one)
     - cron: "35 21,22 * * 1-5"   # after the close ~16:35-17:35 ET

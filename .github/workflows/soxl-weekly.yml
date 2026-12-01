@@ -1,5 +1,6 @@
 name: soxl-weekly
 on:
+  # schedules re-registered 2026-11-30 (first push came from a bot account; crons never fired)
   schedule:
     - cron: "0 14 * * 6"   # Saturday ~9 am ET
   workflow_dispatch:
