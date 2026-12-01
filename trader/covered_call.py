@@ -127,7 +127,6 @@ def pick_soxl(now, shares=SHARES):
     h = tk.history(period="1y", interval="1d", auto_adjust=True)
     S = float(tk.fast_info["last_price"])
     lr = np.log(h["Close"]).diff()
-    lr = lr[lr.abs() < 0.45]  # drop split/reverse-split artefacts (SOXL can't move 45%+ in a day without one)
     rv20 = float(lr.tail(20).std() * math.sqrt(252))
     try:  # cross-check with the index (no splits): SOXL ~ 3x ^SOX
         sx = np.log(yf.Ticker("^SOX").history(period="3mo")["Close"]).diff().tail(20)
