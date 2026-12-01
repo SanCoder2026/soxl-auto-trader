@@ -1,0 +1,12 @@
+{
+  "regular|mid|long": {
+    "n": 26,
+    "win_rate": 0.308,
+    "pnl": 1363.25
+  },
+  "regular|mid|short": {
+    "n": 41,
+    "win_rate": 0.39,
+    "pnl": 2460.427
+  }
+}

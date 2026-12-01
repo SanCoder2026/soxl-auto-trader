@@ -1,0 +1,2 @@
+{"ts": "2026-11-30T19:45:32-05:00", "type": "weights", "detail": "Re-weighted strategies; strongest recently: breakout (52%)", "evidence": {"weights": {"trend": 0.156, "breakout": 0.5193, "meanrev": 0.1802, "regime": 0.1446, "news": 0.0}, "recent_z": {"trend": -0.096, "breakout": 0.706, "meanrev": 0.0, "regime": -0.147, "news": 0.0}}}
+{"ts": "2026-11-30T19:45:39-05:00", "type": "params_kept", "detail": "Kept parameters (current OOS score 2.64; best challenger 0.75 needed > 2.74)", "evidence": {}}

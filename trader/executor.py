@@ -85,6 +85,35 @@ def arm_next_session() -> dict:
     return {"status": "ok", "stop": st["stop_order"]}
 
 
+def _premarket_0900(symbol: str, now) -> float | None:
+    """SOXL price at 09:00 ET today (last pre-market trade by 9:00). Alpaca SIP 5-min bars; fallback: overnight.csv."""
+    import os
+    from datetime import datetime as _dt, timedelta as _td
+    day = now.date()
+    t0 = _dt(day.year, day.month, day.day, 4, 0, tzinfo=now.tzinfo); t9 = t0.replace(hour=9)
+    try:
+        from alpaca.data.enums import Adjustment, DataFeed
+        from alpaca.data.historical import StockHistoricalDataClient
+        from alpaca.data.requests import StockBarsRequest
+        from alpaca.data.timeframe import TimeFrame, TimeFrameUnit
+        c = StockHistoricalDataClient(os.environ["ALPACA_API_KEY"], os.environ["ALPACA_SECRET_KEY"])
+        df = c.get_stock_bars(StockBarsRequest(symbol_or_symbols=symbol, timeframe=TimeFrame(5, TimeFrameUnit.Minute),
+                                               start=t0, end=t9 - _td(minutes=5), adjustment=Adjustment.RAW, feed=DataFeed.SIP)).df
+        if len(df):
+            return float(df["close"].iloc[-1])
+    except Exception as e:
+        print(f"[daily] pre-market bars unavailable: {e}")
+    try:
+        from .core import STATE
+        o = pd.read_csv(STATE / "overnight.csv")
+        o = o[(o.symbol == symbol) & (o.session == "pre") & (o.price_time.str[:10] == day.isoformat()) & (o.price_time.str[11:16] <= "09:00")]
+        if len(o):
+            return float(o.price.iloc[-1])
+    except Exception:
+        pass
+    return None
+
+
 def run_daily_cycle(force_phase: str | None = None) -> dict:
     cfg = load_config()
     bull, bear = cfg["symbols"]["bull"], cfg["symbols"]["bear"]
@@ -244,6 +273,20 @@ def run_daily_cycle(force_phase: str | None = None) -> dict:
     elif so and not pos:
         st["stop_order"] = None
 
+    # ---- pre-market stop (lab17, 2016-26: CAGR +19.4% -> +21.6%, MaxDD -65% -> -61%, better in both halves) ----
+    pm_x = cb.get("premarket_stop")
+    if pos and pm_x and pos["symbol"] == bull and st.get("pm_checked") != today and now.time() < dtime(10, 15):
+        st["pm_checked"] = today
+        prev = _prev_close(bull, now)
+        pm = _premarket_0900(bull, now)
+        if prev and pm:
+            g_ = pm / prev - 1
+            print(f"[daily] pre-market check: SOXL {pm:.2f} at 09:00 ({g_:+.1%} vs close {prev:.2f}; stop at -{pm_x:.0%})")
+            if g_ <= -pm_x and sell(pos["qty"], "premarket_stop"):
+                st.update(overnight_part=0.0, daily_part=0.0)
+                log_learning("risk", f"PRE-MARKET STOP: SOXL was {g_:+.1%} vs yesterday's close at 09:00; sold at the open. "
+                             "Strategies decide again at today's close.", {"prev_close": prev, "pm_0900": pm})
+
     # ---- open-gap rule (first check after 9:30) ----
     if pos and cb.get("open_gap") and st.get("gap_checked") != today and now.time() < dtime(10, 15):
         st["gap_checked"] = today
@@ -252,6 +295,7 @@ def run_daily_cycle(force_phase: str | None = None) -> dict:
             g_ = prices[pos["symbol"]] / prev - 1
             sym_ = pos["symbol"]
             if sell(pos["qty"], "open_gap"):
+                st.update(overnight_part=0.0, daily_part=0.0)  # don't let the morning unwind buy the daily part back
                 log_learning("risk", f"OPEN-GAP RULE: {sym_} opened {g_:+.1%} vs yesterday's close; sold at the open. "
                              "Strategies decide again at today's close.", {"prev_close": prev})
 

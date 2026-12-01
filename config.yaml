@@ -31,6 +31,7 @@ risk:
   circuit_breaker:            # intraday disaster stop (lab8: tighter levels hurt; 20% was ~neutral = cheap insurance)
     day_drop: 0.20            # sell everything if the held ETF trades 20% below yesterday's close
     cooldown_days: 3          # then no re-entry for 3 trading days
+    premarket_stop: 0.05      # lab17: if SOXL is >=5% below yesterday's close at 09:00 pre-market, sell at the 9:30 open
     open_gap: 0.15            # lab16: if SOXL opens >=15% below yesterday's close, sell at the open (strategies decide again at the close)
   profit_ladder:              # lab10/11: ladder C + 10-day re-entry beat baseline in both eras (robust 7/9, 6/9)
     levels: [[0.20, 0.15], [0.30, 0.20], [0.50, 0.30]]   # [gain vs avg cost, fraction of original daily position]
