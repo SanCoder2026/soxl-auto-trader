@@ -123,7 +123,7 @@
       "score": 0.8,
       "cagr_since_2010": 0.1417,
       "maxdd": -0.3394,
-      "last_1y": 0.4386
+      "last_1y": 0.4383
     },
     {
       "cfg": "cross|a=20,b=200,short=0.0",
@@ -137,14 +137,14 @@
       "score": 0.784,
       "cagr_since_2010": 0.2211,
       "maxdd": -0.6186,
-      "last_1y": 0.5466
+      "last_1y": 0.5464
     },
     {
       "cfg": "overnight|n=0,vmax=1.0,size=0.5",
-      "score": 0.774,
-      "cagr_since_2010": 0.1708,
+      "score": 0.768,
+      "cagr_since_2010": 0.1685,
       "maxdd": -0.5822,
-      "last_1y": 0.7317
+      "last_1y": 0.6763
     }
   ],
   "families": {
@@ -155,8 +155,8 @@
     },
     "dual": {
       "champion": "dual|n_long=200,n_short=50,mom_n=20,short=0.5",
-      "score": 0.499,
-      "last_1y": 0.8271
+      "score": 0.5,
+      "last_1y": 0.8437
     },
     "mom": {
       "champion": "mom|n=60,short=0.0",
@@ -166,7 +166,7 @@
     "overnight": {
       "champion": "overnight|n=200,vmax=1.0,size=0.5",
       "score": 0.8,
-      "last_1y": 0.4386
+      "last_1y": 0.4383
     },
     "rsi_dip": {
       "champion": "rsi_dip|lo=20,n_trend=100,hold=10",
@@ -200,11 +200,11 @@
     }
   },
   "portfolio_stats_since_2010_IN_SAMPLE": {
-    "cagr": 0.3380429668799243,
-    "maxdd": -0.4211807980948695,
-    "sharpe": 0.9506593345329328,
-    "calmar": 0.8026077361764752,
-    "final_x": 129.22525087054603
+    "cagr": 0.33803843188931326,
+    "maxdd": -0.4211806874938321,
+    "sharpe": 0.9506498777415002,
+    "calmar": 0.8025971796113364,
+    "final_x": 129.2179392417057
   },
   "target": {
     "daily": 0.0,
@@ -216,18 +216,18 @@
     }
   },
   "n_configs": 220,
-  "last_learn": "2026-12-01T14:25:54-05:00",
+  "last_learn": "2026-12-01T21:15:47-05:00",
   "data_through": "2026-12-01",
   "candidates": [],
   "v1_retired_logged": true,
   "market": {
-    "sox": 9907.17,
-    "sma200": 10955.69,
-    "sox_vs_sma200": -0.0957,
-    "sma20_vs_sma200": -0.1193,
-    "vol20": 0.989,
+    "sox": 9883.19,
+    "sma200": 10955.57,
+    "sox_vs_sma200": -0.0979,
+    "sma20_vs_sma200": -0.1194,
+    "vol20": 0.988,
     "vol20_pct": 0.999,
-    "vix": 19.46,
+    "vix": 19.26,
     "date": "2026-12-01"
   }
 }
