@@ -21,10 +21,10 @@
     "peak": 0.0,
     "last_sell": null
   },
-  "updated": "2026-12-03T15:15:36-05:00",
+  "updated": "2026-12-03T15:30:31-05:00",
   "broker": "alpaca-paper",
   "engine": "tournament-v2",
-  "closed_on": "2026-12-02",
+  "closed_on": "2026-12-03",
   "daily_part": 0.0,
   "overnight_part": 0.0
 }
