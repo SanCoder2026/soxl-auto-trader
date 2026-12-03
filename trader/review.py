@@ -96,6 +96,13 @@ def run_postmortem() -> str | None:
     if not len(sig) and not len(tr):
         print("[postmortem] no activity today — no Claude call")
         return None
+    if (REPORTS / f"postmortem_{today}.md").exists():
+        print("[postmortem] already written today — no Claude call")
+        return None
+    flat = not len(tr) and "total" in sig and (sig["total"].astype(float).abs() < 1e-9).all()
+    if flat and not (read_json(STATE / "ledger.json", {}) or {}).get("position"):
+        print("[postmortem] in cash all day with a flat target — nothing to review, no Claude call")
+        return None
     news = pd.read_csv(STATE / "news.csv") if (STATE / "news.csv").exists() else pd.DataFrame()
     news = news[news.ts.astype(str).str.startswith(today)] if len(news) else news
     data = {"date": today, "decisions": sig.tail(40).to_dict(orient="records"), "closed_trades": tr.to_dict(orient="records"),
