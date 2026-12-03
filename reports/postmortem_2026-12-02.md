@@ -1,24 +1,25 @@
 # Nightly post-mortem — 2026-12-02
 
-# Post-mortem 2026-12-02
+## Post-mortem, 2026-12-02
 
-**Summary: no trades, no P&L. There is nothing to grade.**
+**Summary:** No trades closed, and the single decision (15:30 ET close phase) was flat: daily, overnight and total were all 0.0. There is nothing to grade on P&L, so I can only assess whether staying flat was reasonable.
 
-**Decisions**
-- A single decision was logged, at the 15:30 close phase. Daily, overnight and total were all 0.0, and all three tournament strategies (vol_breakout, voltarget, overnight) output 0.0.
-- We can't tell the reasons apart from this data. Candidates are a genuine flat signal, a filter that blocked entry (vol_breakout's surge=1.2 threshold not met), or a warm-up or data problem. voltarget showing `-0.0` is just a signed zero, but it suggests a computed value that rounded to zero rather than a skipped calculation.
-- The overnight sleeve (vmax=1.0, size=0.5) stayed flat. Given the mixed news, that's defensible, but I can't tell whether a volatility cap or a trend filter drove it.
+**Signal components (all zero):**
+- `vol_breakout` (n=20, surge=1.2): no volatility surge was detected, so no breakout.
+- `voltarget` (n=200, target=0.6, short=0.0): it output -0.0, so it's effectively flat. With short=0.0 it can't go to SOXS, so it has no bearish expression.
+- `overnight` (n=200, vmax=1.0, size=0.5): it stayed out, likely because a volatility or trend filter blocked it. I can't tell which from this data.
 
-**News**
-- Scores were mild (-0.2 to +0.2), with event risk peaking at 0.45 pre-market on the NVIDIA DOJ subpoena headline.
-- Most headlines (patent rankings, partnerships) are low-information. Sentiment drifted from slightly negative to slightly positive, which is noise.
-- The 16:35 item came after the 15:30 decision, so it couldn't have influenced it.
+**Was flat reasonable?** Probably, but I can't verify it.
+- News was mixed and low-conviction. Scores ran from -0.2 to +0.2, and event risk was mostly 0.1–0.45.
+- The only notable headline was the DOJ subpoena of NVIDIA officials (09:05, score -0.2, event risk 0.45). That is a real overhang, but a morning item that didn't produce a signal.
+- The 16:35 news (+0.2) came after the 15:30 decision and couldn't have informed it. It's also a wash, with a Mizuho PT cut against Oppenheimer's bullish call.
 
-**Skeptical takeaways**
-- A flat day on one decision point says nothing about strategy quality.
-- Only one decision was logged. If the system normally decides more often, check for missing logs.
-- Next step: log the per-strategy gating reasons (why a signal was zero), so flat days can be audited.
-- Don't tune anything off this day.
+**Skeptical notes:**
+- One decision and zero trades tell us nothing about strategy quality.
+- All three picks being zero could mean they're correlated, or that the data was stale. Check that the inputs were fresh.
+- The news scores are weak, so don't tune on them.
+
+**Action:** none. Log it, and look at the overnight filter's reason code if this repeats across several days.
 
 ---
-*claude-sonnet-5-5 · 1330+558 tokens · notes only*
+*claude-sonnet-5-5 · 1330+605 tokens · notes only*
