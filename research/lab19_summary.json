@@ -1,0 +1,484 @@
+{
+ "2010-2026 real SOXL": {
+  "bear_markets": [
+   [
+    "2011-02-17",
+    "2011-08-19"
+   ],
+   [
+    "2020-02-19",
+    "2020-03-18"
+   ],
+   [
+    "2021-12-27",
+    "2022-10-14"
+   ],
+   [
+    "2024-07-10",
+    "2025-04-08"
+   ],
+   [
+    "2026-06-22",
+    "2026-11-20"
+   ]
+  ],
+  "buy_hold_soxl": {
+   "cagr": 0.28220440312897543,
+   "maxdd": -0.9046051351670036,
+   "sharpe": 0.7255043255064259
+  },
+  "SMA 50": {
+   "cagr": 0.2933231757480175,
+   "maxdd": -0.4062017569189018,
+   "sharpe": 0.8766516939253252,
+   "time_invested": 0.6961995249406175,
+   "cagr_1st_half": 0.22947354314322377,
+   "cagr_2nd_half": 0.3604886792851325,
+   "last_12m": 1.0163795226875472,
+   "trend_leg_trades": 154,
+   "trend_leg_win_rate": 0.6428571428571429,
+   "trend_leg_avg_win": 0.18753922501835615,
+   "trend_leg_avg_loss": -0.041236392529493016,
+   "bottoms": [
+    {
+     "peak": "2011-02-17",
+     "trough": "2011-08-19",
+     "entry": "2011-09-14",
+     "trading_days": 17,
+     "sox_rise_missed": 0.15141579330150412,
+     "soxl_rise_missed": 0.4845935978803968
+    },
+    {
+     "peak": "2020-02-19",
+     "trough": "2020-03-18",
+     "entry": "2020-04-15",
+     "trading_days": 19,
+     "sox_rise_missed": 0.28058661368137283,
+     "soxl_rise_missed": 0.7963382334173736
+    },
+    {
+     "peak": "2021-12-27",
+     "trough": "2022-10-14",
+     "entry": "2022-11-07",
+     "trading_days": 16,
+     "sox_rise_missed": 0.1333290353480685,
+     "soxl_rise_missed": 0.38383848298549594
+    },
+    {
+     "peak": "2024-07-10",
+     "trough": "2025-04-08",
+     "entry": "2025-05-08",
+     "trading_days": 21,
+     "sox_rise_missed": 0.24347870417866435,
+     "soxl_rise_missed": 0.655757520887162
+    },
+    {
+     "trough": "2026-11-20",
+     "days": null
+    }
+   ],
+   "avg_days_after_bottom": 18.25,
+   "avg_sox_rise_missed": 0.20220253662740245
+  },
+  "SMA 100": {
+   "cagr": 0.3053224706008997,
+   "maxdd": -0.4565848296912888,
+   "sharpe": 0.8935322113083561,
+   "time_invested": 0.7560570071258907,
+   "cagr_1st_half": 0.2488474765453217,
+   "cagr_2nd_half": 0.3643513593581753,
+   "last_12m": 1.1164796428983013,
+   "trend_leg_trades": 106,
+   "trend_leg_win_rate": 0.5849056603773585,
+   "trend_leg_avg_win": 0.28645723770878245,
+   "trend_leg_avg_loss": -0.03909827229556509,
+   "bottoms": [
+    {
+     "peak": "2011-02-17",
+     "trough": "2011-08-19",
+     "entry": "2011-09-14",
+     "trading_days": 17,
+     "sox_rise_missed": 0.15141579330150412,
+     "soxl_rise_missed": 0.4845935978803968
+    },
+    {
+     "peak": "2020-02-19",
+     "trough": "2020-03-18",
+     "entry": "2020-04-15",
+     "trading_days": 19,
+     "sox_rise_missed": 0.28058661368137283,
+     "soxl_rise_missed": 0.7963382334173736
+    },
+    {
+     "peak": "2021-12-27",
+     "trough": "2022-10-14",
+     "entry": "2022-11-10",
+     "trading_days": 19,
+     "sox_rise_missed": 0.23594098723216117,
+     "soxl_rise_missed": 0.7431457527241896
+    },
+    {
+     "peak": "2024-07-10",
+     "trough": "2025-04-08",
+     "entry": "2025-05-12",
+     "trading_days": 23,
+     "sox_rise_missed": 0.3418497797900779,
+     "soxl_rise_missed": 1.0763633240243569
+    },
+    {
+     "trough": "2026-11-20",
+     "days": null
+    }
+   ],
+   "avg_days_after_bottom": 19.5,
+   "avg_sox_rise_missed": 0.252448293501279
+  },
+  "SMA 150": {
+   "cagr": 0.3367556240765863,
+   "maxdd": -0.4248991433222683,
+   "sharpe": 0.9503184410771125,
+   "time_invested": 0.7819477434679335,
+   "cagr_1st_half": 0.27517233808612973,
+   "cagr_2nd_half": 0.40131301874248093,
+   "last_12m": 1.0989778068628993,
+   "trend_leg_trades": 84,
+   "trend_leg_win_rate": 0.5119047619047619,
+   "trend_leg_avg_win": 0.41943402048156775,
+   "trend_leg_avg_loss": -0.04443464989328239,
+   "bottoms": [
+    {
+     "peak": "2011-02-17",
+     "trough": "2011-08-19",
+     "entry": "2011-09-14",
+     "trading_days": 17,
+     "sox_rise_missed": 0.15141579330150412,
+     "soxl_rise_missed": 0.4845935978803968
+    },
+    {
+     "peak": "2020-02-19",
+     "trough": "2020-03-18",
+     "entry": "2020-04-15",
+     "trading_days": 19,
+     "sox_rise_missed": 0.28058661368137283,
+     "soxl_rise_missed": 0.7963382334173736
+    },
+    {
+     "peak": "2021-12-27",
+     "trough": "2022-10-14",
+     "entry": "2022-11-11",
+     "trading_days": 20,
+     "sox_rise_missed": 0.2740481590377992,
+     "soxl_rise_missed": 0.9076478285747733
+    },
+    {
+     "peak": "2024-07-10",
+     "trough": "2025-04-08",
+     "entry": "2025-05-13",
+     "trading_days": 24,
+     "sox_rise_missed": 0.38406770216561803,
+     "soxl_rise_missed": 1.2545452646094062
+    },
+    {
+     "trough": "2026-11-20",
+     "days": null
+    }
+   ],
+   "avg_days_after_bottom": 20.0,
+   "avg_sox_rise_missed": 0.27252956704657355
+  },
+  "SMA 200": {
+   "cagr": 0.33780549948149363,
+   "maxdd": -0.4211806324686933,
+   "sharpe": 0.9503193536839649,
+   "time_invested": 0.8061757719714965,
+   "cagr_1st_half": 0.2577052146634544,
+   "cagr_2nd_half": 0.4230071829048083,
+   "last_12m": 1.095653998430326,
+   "trend_leg_trades": 65,
+   "trend_leg_win_rate": 0.5846153846153846,
+   "trend_leg_avg_win": 0.4694636403723605,
+   "trend_leg_avg_loss": -0.03164249795251129,
+   "bottoms": [
+    {
+     "peak": "2011-02-17",
+     "trough": "2011-08-19",
+     "entry": "2011-09-14",
+     "trading_days": 17,
+     "sox_rise_missed": 0.15141579330150412,
+     "soxl_rise_missed": 0.4845935978803968
+    },
+    {
+     "peak": "2020-02-19",
+     "trough": "2020-03-18",
+     "entry": "2020-04-15",
+     "trading_days": 19,
+     "sox_rise_missed": 0.28058661368137283,
+     "soxl_rise_missed": 0.7963382334173736
+    },
+    {
+     "peak": "2021-12-27",
+     "trough": "2022-10-14",
+     "entry": "2022-11-11",
+     "trading_days": 20,
+     "sox_rise_missed": 0.2740481590377992,
+     "soxl_rise_missed": 0.9076478285747733
+    },
+    {
+     "peak": "2024-07-10",
+     "trough": "2025-04-08",
+     "entry": "2025-05-13",
+     "trading_days": 24,
+     "sox_rise_missed": 0.38406770216561803,
+     "soxl_rise_missed": 1.2545452646094062
+    },
+    {
+     "trough": "2026-11-20",
+     "days": null
+    }
+   ],
+   "avg_days_after_bottom": 20.0,
+   "avg_sox_rise_missed": 0.27252956704657355
+  }
+ },
+ "2002-2026 incl. synthetic": {
+  "bear_markets": [
+   [
+    "2002-03-08",
+    "2008-11-20"
+   ],
+   [
+    "2020-02-19",
+    "2020-03-18"
+   ],
+   [
+    "2021-12-27",
+    "2022-10-14"
+   ],
+   [
+    "2024-07-10",
+    "2025-04-08"
+   ],
+   [
+    "2026-06-22",
+    "2026-11-20"
+   ]
+  ],
+  "buy_hold_soxl": {
+   "cagr": -0.037362011085247615,
+   "maxdd": -0.9991679370937044,
+   "sharpe": 0.45468473690906747
+  },
+  "SMA 50": {
+   "cagr": 0.1598480124085786,
+   "maxdd": -0.5688528802311901,
+   "sharpe": 0.5553511015450528,
+   "time_invested": 0.6683673469387755,
+   "cagr_1st_half": 0.05022366460478578,
+   "cagr_2nd_half": 0.2809151585765939,
+   "last_12m": 1.0163795226875472,
+   "trend_leg_trades": 233,
+   "trend_leg_win_rate": 0.6180257510729614,
+   "trend_leg_avg_win": 0.17189321277238795,
+   "trend_leg_avg_loss": -0.037441827900879264,
+   "bottoms": [
+    {
+     "peak": "2002-03-08",
+     "trough": "2008-11-20",
+     "entry": "2008-12-16",
+     "trading_days": 17,
+     "sox_rise_missed": 0.29301888988235647,
+     "soxl_rise_missed": 0.9512143105955828
+    },
+    {
+     "peak": "2020-02-19",
+     "trough": "2020-03-18",
+     "entry": "2020-04-15",
+     "trading_days": 19,
+     "sox_rise_missed": 0.28058661368137283,
+     "soxl_rise_missed": 0.7963387326331435
+    },
+    {
+     "peak": "2021-12-27",
+     "trough": "2022-10-14",
+     "entry": "2022-11-07",
+     "trading_days": 16,
+     "sox_rise_missed": 0.1333290353480685,
+     "soxl_rise_missed": 0.3838385807060454
+    },
+    {
+     "peak": "2024-07-10",
+     "trough": "2025-04-08",
+     "entry": "2025-05-08",
+     "trading_days": 21,
+     "sox_rise_missed": 0.24347870417866435,
+     "soxl_rise_missed": 0.6557577130743202
+    },
+    {
+     "trough": "2026-11-20",
+     "days": null
+    }
+   ],
+   "avg_days_after_bottom": 18.25,
+   "avg_sox_rise_missed": 0.23760331077261554
+  },
+  "SMA 100": {
+   "cagr": 0.16960416789717003,
+   "maxdd": -0.6249768026904853,
+   "sharpe": 0.576750763837997,
+   "time_invested": 0.7150829081632653,
+   "cagr_1st_half": 0.040355685755628645,
+   "cagr_2nd_half": 0.3149098219892439,
+   "last_12m": 1.1164796428983013,
+   "trend_leg_trades": 156,
+   "trend_leg_win_rate": 0.5576923076923077,
+   "trend_leg_avg_win": 0.2621679158480766,
+   "trend_leg_avg_loss": -0.03764137194493489,
+   "bottoms": [
+    {
+     "peak": "2002-03-08",
+     "trough": "2008-11-20",
+     "entry": "2009-02-06",
+     "trading_days": 52,
+     "sox_rise_missed": 0.33773045173503435,
+     "soxl_rise_missed": 0.9319439111206638
+    },
+    {
+     "peak": "2020-02-19",
+     "trough": "2020-03-18",
+     "entry": "2020-04-15",
+     "trading_days": 19,
+     "sox_rise_missed": 0.28058661368137283,
+     "soxl_rise_missed": 0.7963387326331435
+    },
+    {
+     "peak": "2021-12-27",
+     "trough": "2022-10-14",
+     "entry": "2022-11-10",
+     "trading_days": 19,
+     "sox_rise_missed": 0.23594098723216117,
+     "soxl_rise_missed": 0.7431457345862795
+    },
+    {
+     "peak": "2024-07-10",
+     "trough": "2025-04-08",
+     "entry": "2025-05-12",
+     "trading_days": 23,
+     "sox_rise_missed": 0.3418497797900779,
+     "soxl_rise_missed": 1.0763635650320893
+    },
+    {
+     "trough": "2026-11-20",
+     "days": null
+    }
+   ],
+   "avg_days_after_bottom": 28.25,
+   "avg_sox_rise_missed": 0.29902695810966157
+  },
+  "SMA 150": {
+   "cagr": 0.1887447392270094,
+   "maxdd": -0.5683829608645232,
+   "sharpe": 0.6211221549306346,
+   "time_invested": 0.7444196428571429,
+   "cagr_1st_half": 0.05446553514580321,
+   "cagr_2nd_half": 0.34012351085945713,
+   "last_12m": 1.0989778068628993,
+   "trend_leg_trades": 122,
+   "trend_leg_win_rate": 0.48360655737704916,
+   "trend_leg_avg_win": 0.37425518502458294,
+   "trend_leg_avg_loss": -0.04627005614806893,
+   "bottoms": [
+    {
+     "peak": "2002-03-08",
+     "trough": "2008-11-20",
+     "entry": "2009-03-19",
+     "trading_days": 80,
+     "sox_rise_missed": 0.32103666322764934,
+     "soxl_rise_missed": 0.6764261617142246
+    },
+    {
+     "peak": "2020-02-19",
+     "trough": "2020-03-18",
+     "entry": "2020-04-15",
+     "trading_days": 19,
+     "sox_rise_missed": 0.28058661368137283,
+     "soxl_rise_missed": 0.7963387326331435
+    },
+    {
+     "peak": "2021-12-27",
+     "trough": "2022-10-14",
+     "entry": "2022-11-11",
+     "trading_days": 20,
+     "sox_rise_missed": 0.2740481590377992,
+     "soxl_rise_missed": 0.9076485282090152
+    },
+    {
+     "peak": "2024-07-10",
+     "trough": "2025-04-08",
+     "entry": "2025-05-13",
+     "trading_days": 24,
+     "sox_rise_missed": 0.38406770216561803,
+     "soxl_rise_missed": 1.2545457584431672
+    },
+    {
+     "trough": "2026-11-20",
+     "days": null
+    }
+   ],
+   "avg_days_after_bottom": 35.75,
+   "avg_sox_rise_missed": 0.31493478452810986
+  },
+  "SMA 200": {
+   "cagr": 0.18947655918042172,
+   "maxdd": -0.5917626043970661,
+   "sharpe": 0.6248259121033843,
+   "time_invested": 0.7557397959183674,
+   "cagr_1st_half": 0.04469422890567398,
+   "cagr_2nd_half": 0.35432401720240003,
+   "last_12m": 1.095653998430326,
+   "trend_leg_trades": 99,
+   "trend_leg_win_rate": 0.5656565656565656,
+   "trend_leg_avg_win": 0.37947347239920265,
+   "trend_leg_avg_loss": -0.04236399745030663,
+   "bottoms": [
+    {
+     "peak": "2002-03-08",
+     "trough": "2008-11-20",
+     "entry": "2009-03-19",
+     "trading_days": 80,
+     "sox_rise_missed": 0.32103666322764934,
+     "soxl_rise_missed": 0.6764261617142246
+    },
+    {
+     "peak": "2020-02-19",
+     "trough": "2020-03-18",
+     "entry": "2020-04-15",
+     "trading_days": 19,
+     "sox_rise_missed": 0.28058661368137283,
+     "soxl_rise_missed": 0.7963387326331435
+    },
+    {
+     "peak": "2021-12-27",
+     "trough": "2022-10-14",
+     "entry": "2022-11-11",
+     "trading_days": 20,
+     "sox_rise_missed": 0.2740481590377992,
+     "soxl_rise_missed": 0.9076485282090152
+    },
+    {
+     "peak": "2024-07-10",
+     "trough": "2025-04-08",
+     "entry": "2025-05-13",
+     "trading_days": 24,
+     "sox_rise_missed": 0.38406770216561803,
+     "soxl_rise_missed": 1.2545457584431672
+    },
+    {
+     "trough": "2026-11-20",
+     "days": null
+    }
+   ],
+   "avg_days_after_bottom": 35.75,
+   "avg_sox_rise_missed": 0.31493478452810986
+  }
+ }
+}
