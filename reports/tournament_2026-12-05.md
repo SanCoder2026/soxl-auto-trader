@@ -1,6 +1,6 @@
 # Tournament report — 2026-12-05
 
-Data through 2026-12-04 · 223 strategy configs competing
+Data through 2026-12-04 · 225 strategy configs competing
 
 **Capital allocated (since 2026-11-29, re-selected yearly):**
 - vol_breakout|n=20,surge=1.2,hold=20,trend=0,lag=1

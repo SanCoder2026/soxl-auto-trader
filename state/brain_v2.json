@@ -14,11 +14,25 @@
       "last_1y": 2.113
     },
     {
+      "cfg": "vol_breakout|n=20,surge=1.2,hold=20,trend=100,lag=1|proposed",
+      "score": 1.337,
+      "cagr_since_2010": 0.4559,
+      "maxdd": -0.4924,
+      "last_1y": 2.113
+    },
+    {
       "cfg": "vol_breakout|n=20,surge=1.2,hold=20,trend=200,lag=1",
       "score": 1.298,
       "cagr_since_2010": 0.4433,
       "maxdd": -0.4924,
       "last_1y": 2.113
+    },
+    {
+      "cfg": "vol_breakout|n=20,surge=1.2,hold=15,trend=0,lag=1|proposed",
+      "score": 1.287,
+      "cagr_since_2010": 0.4377,
+      "maxdd": -0.5268,
+      "last_1y": 3.0205
     },
     {
       "cfg": "vol_breakout|n=20,surge=1.35,hold=20,trend=0,lag=1|proposed",
@@ -131,20 +145,6 @@
       "cagr_since_2010": 0.2842,
       "maxdd": -0.7513,
       "last_1y": 0.8442
-    },
-    {
-      "cfg": "voltarget|n=150,target=0.8,short=0.0",
-      "score": 0.817,
-      "cagr_since_2010": 0.2729,
-      "maxdd": -0.7635,
-      "last_1y": 0.8187
-    },
-    {
-      "cfg": "overnight|n=200,vmax=1.0,size=0.5",
-      "score": 0.8,
-      "cagr_since_2010": 0.1417,
-      "maxdd": -0.3394,
-      "last_1y": 0.4345
     }
   ],
   "families": {
@@ -200,11 +200,11 @@
     }
   },
   "portfolio_stats_since_2010_IN_SAMPLE": {
-    "cagr": 0.3378054920157578,
-    "maxdd": -0.42118058024030935,
-    "sharpe": 0.9503193476889269,
-    "calmar": 0.802044319856863,
-    "final_x": 129.2900696158839
+    "cagr": 0.33780554314599653,
+    "maxdd": -0.4211807758716818,
+    "sharpe": 0.9503193763815022,
+    "calmar": 0.8020440687181635,
+    "final_x": 129.29015216866324
   },
   "target": {
     "daily": 0.0,
@@ -215,8 +215,8 @@
       "overnight|n=200,vmax=1.0,size=0.5": 0.0
     }
   },
-  "n_configs": 223,
-  "last_learn": "2026-12-05T09:01:00-05:00",
+  "n_configs": 225,
+  "last_learn": "2026-12-05T16:42:46-05:00",
   "data_through": "2026-12-04",
   "candidates": [
     {
@@ -247,6 +247,26 @@
         "hold": 20,
         "trend": 0,
         "lag": 2
+      }
+    },
+    {
+      "family": "vol_breakout",
+      "params": {
+        "n": 20,
+        "surge": 1.2,
+        "hold": 15,
+        "trend": 0,
+        "lag": 1
+      }
+    },
+    {
+      "family": "vol_breakout",
+      "params": {
+        "n": 20,
+        "surge": 1.2,
+        "hold": 20,
+        "trend": 100,
+        "lag": 1
       }
     }
   ],
