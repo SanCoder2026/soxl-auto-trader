@@ -128,6 +128,10 @@ def run_review() -> str | None:
     cfg = load_config()
     s = summary(cfg)
     d = now_et().date().isoformat()
+    wk = REPORTS / f"weekly_{d}.md"
+    if wk.exists() and wk.read_text().startswith("# Weekly AI review"):
+        print("[review] this week's Claude review already exists — no second Opus call")
+        return None
     if not (cfg["llm"]["enabled"] and has_claude()):
         print("[review] no ANTHROPIC_API_KEY — writing data-only weekly summary")
         (REPORTS / f"weekly_{d}.md").write_text(f"# Weekly summary {d}\n\n```json\n{json.dumps(s, indent=1, default=str)}\n```\n")
