@@ -168,6 +168,7 @@ def run_tournament(df: pd.DataFrame | None = None, force_reselect: bool = False)
                        "sma20_vs_sma200": round(float(f["sma20"].iloc[-1] / f["sma200"].iloc[-1] - 1), 4),
                        "vol20": round(float(f["vol20"].iloc[-1]), 3), "vol20_pct": round(float(f["vol20_pct"].iloc[-1]), 3),
                        "vix": round(float(f["vix"].iloc[-1]), 2), "date": str(f["c"].index[-1].date())}
+    brain["shadow"] = shadow_league(cache, brain, port, scores)
     brain["n_configs"] = len(cache)
     brain["last_learn"] = now_et().isoformat(timespec="seconds")
     brain["data_through"] = str(R.index[-1].date())
@@ -178,6 +179,35 @@ def run_tournament(df: pd.DataFrame | None = None, force_reselect: bool = False)
     eq.resample("ME").last().to_csv(STATE / "tournament_equity_monthly.csv")
     _report(brain)
     return brain
+
+
+SHADOW_START = "2026-11-30"  # paper trading start: every config is "traded" in shadow from here, on live data
+
+
+def shadow_league(cache, brain, port, scores) -> dict:
+    """Daily evolution without overfitting: every config in the library (plus Claude's proposals) runs in shadow on
+    live data since paper trading began. Nothing changes the money until the yearly re-selection, but the record
+    of what would have worked accumulates every day and is logged."""
+    start = pd.Timestamp(SHADOW_START)
+    fwd = {c: float((1 + v["ret"][v["ret"].index >= start]).prod() - 1) for c, v in cache.items()}
+    live = float((1 + port[port.index >= start]).prod() - 1)
+    ranked = sorted(fwd.items(), key=lambda x: x[1], reverse=True)
+    beat = sum(1 for _, r in ranked if r > live + 1e-9)
+    by_fam = {}
+    for c, r in ranked:
+        by_fam.setdefault(cache[c]["fam"], (c, r))
+    days = int((port.index >= start).sum())
+    out = {"since": SHADOW_START, "days": days, "live_blend": round(live, 4), "configs": len(fwd),
+           "beating_live": beat, "top5": [{"cfg": c, "ret": round(r, 4)} for c, r in ranked[:5]],
+           "best_by_family": {f: {"cfg": c, "ret": round(r, 4)} for f, (c, r) in by_fam.items()},
+           "proposals": {c: round(r, 4) for c, r in fwd.items() if c.endswith("|proposed")}}
+    prev = brain.get("shadow", {})
+    if days and prev.get("days") != days:
+        log_learning("shadow", f"Day {days} of live shadow test: live blend {live:+.1%}; {beat}/{len(fwd)} configs did better; "
+                     f"best {ranked[0][0]} {ranked[0][1]:+.1%}; best per family: "
+                     + ", ".join(f"{f} {r:+.1%}" for f, (c, r) in sorted(by_fam.items(), key=lambda x: -x[1][1])[:4]),
+                     {"top5": out["top5"]})
+    return out
 
 
 def _report(b):
