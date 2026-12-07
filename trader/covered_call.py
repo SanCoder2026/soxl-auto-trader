@@ -273,7 +273,7 @@ def run(shares=SHARES):
             lp = res["picks"].get(n)
             if lp:
                 L.append(f"| {n} | | ${lp['strike']:.2f} ({lp['otm_pct']:+.0%}) | {vm['assigned_at_live'][n]:.0%} |")
-        # Santosh's rule: the HIGHEST of (model, history, Monday-morning price +45%), rounded up to a listed strike
+        # Santosh's rule: the HIGHEST of (model, history, Monday-morning price +42%), rounded up to a listed strike
         floor45 = float(math.ceil(res["price"] * (1 + RULE_PCT)))  # Santosh: next whole dollar above +42%
         strikes = sorted(res.get("listed_strikes", []))
         L += ["", f"**Final picks — highest of model, history and Santosh's +{RULE_PCT:.0%} line (${floor45:.0f}):**", ""]
@@ -406,7 +406,7 @@ def sigma_chart(res, png_path):
 
 def manage(spec: str, rule_pct: float | None = None, near: float = 0.10):
     """Santosh's weekly covered-call management rules (RULE_PCT, now 42%), applied to today's OPEN:
-      * SOXL fell: roll DOWN (same expiry) to today's open x 1.45 if that strike is lower and the roll pays a credit.
+      * SOXL fell: roll DOWN (same expiry) to today's open x 1.42 (rounded up to a whole dollar) if that strike is lower and the roll pays a credit.
       * SOXL open within 10% of a strike: roll diagonally UP-AND-OUT to next week's expiry at today's open x 1.45
         (highest listed strike that still nets a credit or about even).
       * otherwise: hold.
@@ -426,9 +426,26 @@ def manage(spec: str, rule_pct: float | None = None, near: float = 0.10):
     c1, c2 = ch1.set_index("strike"), ch2.set_index("strike")
     rule_pct = RULE_PCT if rule_pct is None else rule_pct
     target = float(math.ceil(op * (1 + rule_pct)))  # next whole dollar above the line
+    # Brakes on rolling DOWN (research cc3, Dec 7 2026). The only assignment in 16 years of the 42% routine came
+    # after a midweek roll-down into NVIDIA's May 2023 earnings week; blocking roll-downs in chip-earnings/FOMC
+    # weeks removed it at ~6% less premium. Santosh also chose no roll-downs on Thursday/Friday.
+    monday = now.date() - timedelta(days=now.weekday())
+    ev = _events(monday, fri)
+    big_ev = [e for e in ev if "FOMC" in e or e.split()[0] in ("NVDA", "AVGO", "AMD", "MU")]
+    late = now.weekday() >= 3
+    h = tk.history(period="6mo", auto_adjust=True)["Close"]
+    rv = float(np.log(h).diff().tail(20).std() * math.sqrt(252))
+    dd60 = float(h.iloc[-1] / h.tail(60).max() - 1)
+    rebound = rv >= 1.2 or dd60 <= -0.40
+    brake = late or bool(big_ev)
     L = [f"# Covered-call management {now:%a %b %d %H:%M} ET", "",
          f"SOXL open ${op:.2f} · now ${S:.2f} · your +{rule_pct:.0%} line from today's open: **${target:.2f}** · "
          f"this expiry {exp1}, next {exp2}", "",
+         ("**Roll-downs paused today:** " + ("Thursday/Friday rule; " if late else "") +
+          (f"big event this week ({'; '.join(big_ev)})" if big_ev else "") if brake else "Roll-downs allowed today."),
+         (f"**Rebound-risk warning:** 20-day vol {rv:.0%}, SOXL {dd60:+.0%} from its 60-day high. Weeks like this "
+          "produced most of SOXL's +30% weeks (16% of such weeks vs 1.4% otherwise); watch the 10% roll-up trigger closely."
+          if rebound else f"Rebound risk normal (20-day vol {rv:.0%}, {dd60:+.0%} from 60-day high)."), "",
          "| Leg | Contracts | Open vs strike | Rule says | Suggested trade | Net credit |", "|---|---|---|---|---|---|"]
     total = 0.0
     for part in spec.split(","):
@@ -444,7 +461,9 @@ def manage(spec: str, rule_pct: float | None = None, near: float = 0.10):
             cr = (float(c2.loc[pick, "bid"]) - buy) * 100 * n; total += cr
             L.append(f"| ${k:g} | {n} | {gap:+.0%} | within {near:.0%} → roll UP & OUT | buy back ${k:g} ({exp1}) at {buy:.2f}, "
                      f"sell ${pick:g} ({exp2}) at {c2.loc[pick, 'bid']:.2f} | ${cr:+,.0f} |")
-        elif target < k:  # fell: roll down to the new +45% line, same expiry, only for a credit
+        elif target < k and brake:
+            L.append(f"| ${k:g} | {n} | {gap:+.0%} | stay put (roll-down paused) | — | |")
+        elif target < k:  # fell: roll down to the new +42% line, same expiry, only for a credit
             dn = c1[(c1.index >= target) & (c1.index < k) & (c1["bid"] > 0)].sort_index()
             if not len(dn):
                 L.append(f"| ${k:g} | {n} | {gap:+.0%} | hold | no lower strike quoted above ${target:.2f} | |"); continue
