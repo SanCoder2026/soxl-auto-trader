@@ -170,7 +170,25 @@ def pick_soxl(now, shares=SHARES):
                            market_p_assign=float(row["p_itm"]), hist_strike=float(k_hist),
                            iv=float(row["iv"]), oi=int(row.get("openInterest") or 0),
                            contracts=int(contracts), income=income, yield_wk=float(row["mid"] / S))
-    return dict(time=now.isoformat(), price=S, rv20=rv20, expiry=str(exp_used), years=T, regime=regime,
+    # Santosh's own rule: sell just beyond the 2-sigma weekly range. Two sigmas: the option market's (ATM implied vol)
+    # and SOXL's actual recent swings (20-day realized). Strike = first listed strike at/above S*exp(2*sigma_week).
+    atm = ch.iloc[(ch["strike"] - S).abs().argsort()[:2]]
+    iv_atm = float(atm["iv"].mean()) if len(atm) else rv20
+    zt_all = (_z_table().get("all") or Z_DEFAULT["all"])
+    for name, sig in (("2σ (option IV)", iv_atm), ("2σ (actual swings)", rv20)):
+        k2 = S * math.exp(2 * sig * math.sqrt(T))
+        ok = ch[ch["strike"] >= k2].sort_values("strike")
+        if not len(ok):
+            continue
+        row = ok.iloc[0]
+        z_hist = math.log(row["strike"] / S) / sig_w
+        p_hist = float(1 - ncdf(z_hist * 1.2816 / zt_all.get("0.9", 1.3)))
+        picks[name] = dict(target=p_hist, strike=float(row["strike"]), otm_pct=float(row["otm_pct"]),
+                           bid=float(row["bid"]), ask=float(row["ask"]), mid=float(row["mid"]),
+                           market_p_assign=float(row["p_itm"]), hist_strike=float(k2), iv=float(row["iv"]),
+                           oi=int(row.get("openInterest") or 0), contracts=int(contracts),
+                           income=float(row["mid"] * 100 * contracts), yield_wk=float(row["mid"] / S), sigma=sig)
+    return dict(time=now.isoformat(), price=S, rv20=rv20, iv_atm=iv_atm, expiry=str(exp_used), years=T, regime=regime,
                 uptrend=bool(uptrend), lastwk=lastwk, above_sma50=bool(S > sma50), events=ev, picks=picks)
 
 
@@ -220,7 +238,7 @@ def run(shares=SHARES):
         res["note"] = "Run outside market hours: bids/asks are stale, treat as a dry run."
     core.write_json(core.STATE / "cc_pick.json", res)
     L = [f"# Covered-call pick — week of {now:%b %d, %Y}", "",
-         f"SOXL ${res['price']:.2f} at {now:%H:%M} ET · expiry {res['expiry']} · 20-day vol {res['rv20']:.0%} · "
+         f"SOXL ${res['price']:.2f} at {now:%H:%M} ET · expiry {res['expiry']} · 20-day vol {res['rv20']:.0%} · option IV {res.get('iv_atm', 0):.0%} · "
          f"regime: {res['regime']}", ""]
     if res.get("note"):
         L += ["**" + res["note"] + "**", ""]
@@ -228,7 +246,7 @@ def run(shares=SHARES):
     L += ["", "| Pick | Strike | Above price | Chance assigned (market) | Premium (mid) | Income for "
           f"{shares // 100} contracts | Weekly yield |", "|---|---|---|---|---|---|---|"]
     for n, p in res["picks"].items():
-        L.append(f"| {n} (~{p['target']:.0%}) | ${p['strike']:.2f} | +{p['otm_pct']:.1%} | {p['market_p_assign']:.0%} | "
+        L.append(f"| {n} (~{p['target']:.0%} by history) | ${p['strike']:.2f} | +{p['otm_pct']:.1%} | {p['market_p_assign']:.0%} | "
                  f"${p['mid']:.2f} (bid {p['bid']:.2f}) | ${p['income']:,.0f} | {p['yield_wk']:.2%} |")
     L += ["", "Place a limit order at or near the mid, not at market. If SOXL closes within ~3% of your strike on "
           "Wed/Thu, consider rolling up-and-out for a credit.", "", "## Other weekly covered-call candidates (~15% assignment chance)", "",
