@@ -191,7 +191,7 @@ def pick_soxl(now, shares=SHARES):
                            market_p_assign=float(row["p_itm"]), hist_strike=float(k2), iv=float(row["iv"]),
                            oi=int(row.get("openInterest") or 0), contracts=int(contracts),
                            income=float(row["mid"] * 100 * contracts), yield_wk=float(row["mid"] / S), sigma=sig)
-    return dict(time=now.isoformat(), price=S, rv20=rv20, iv_atm=iv_atm, expiry=str(exp_used), years=T, regime=regime,
+    return dict(listed_strikes=[float(x) for x in ch["strike"]], time=now.isoformat(), price=S, rv20=rv20, iv_atm=iv_atm, expiry=str(exp_used), years=T, regime=regime,
                 uptrend=bool(uptrend), lastwk=lastwk, above_sma50=bool(S > sma50), events=ev, picks=picks)
 
 
@@ -272,13 +272,20 @@ def run(shares=SHARES):
             lp = res["picks"].get(n)
             if lp:
                 L.append(f"| {n} | | ${lp['strike']:.2f} ({lp['otm_pct']:+.0%}) | {vm['assigned_at_live'][n]:.0%} |")
-        L += ["", "**Final picks (Santosh's rule: the HIGHER of model and history):**", ""]
+        # Santosh's rule: the HIGHEST of (model, history, Monday-morning price +45%), rounded up to a listed strike
+        floor45 = res["price"] * 1.45
+        strikes = sorted(res.get("listed_strikes", []))
+        L += ["", f"**Final picks — highest of model, history and Santosh's +45% line (${floor45:.2f}):**", ""]
         fin = {}
         for n in ("Income", "Balanced", "Safe"):
             lp = res["picks"].get(n)
-            k = max(vm["strikes"][n], lp["strike"] if lp else 0)
-            fin[n] = k
-            L.append(f"- {n}: ${k:.2f} ({k / res['price'] - 1:+.0%})" + (" — model" if lp and lp["strike"] >= vm["strikes"][n] else " — history"))
+            cands = {"model": lp["strike"] if lp else 0, "history": vm["strikes"][n], "+45% rule": floor45}
+            src = max(cands, key=cands.get)
+            k = cands[src]
+            up = [x for x in strikes if x >= k - 1e-9]
+            k = up[0] if up else k
+            fin[n] = {"strike": k, "from": src}
+            L.append(f"- {n}: ${k:.2f} ({k / res['price'] - 1:+.0%}) — set by {src}")
         res["final"] = fin
         core.write_json(core.STATE / "cc_pick.json", res)
         L += ["", f"Chart: reports/cc_sigma_{now:%Y-%m-%d}.png"]
