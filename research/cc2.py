@@ -34,8 +34,8 @@ def call(S, K, T, iv):
 
 
 def rnd(K, up=True):
-    step = 0.5 if K < 50 else 1.0
-    return (math.ceil if up else math.floor)(K / step - 1e-9) * step
+    # prices are split-adjusted (old prices can be ~$1), so a $0.50 grid would distort strikes: use 0.5% steps
+    return K
 
 
 def load():
@@ -77,7 +77,7 @@ def simulate(h, roll_down=True, roll_up=True, pct=0.45, near=0.10):
                 T2 = (np.busday_count(d.date(), last_of_week[w2].date()) + 0.5) / 252
                 K2 = rnd(o * (1 + pct))
                 while K2 > pos["K"] and call(o, K2, T2, iv) < buy:   # highest strike <= 45% line that is not a debit
-                    K2 = rnd(K2 - (0.5 if K2 < 50 else 1.0), up=False)
+                    K2 = K2 * 0.995
                 if K2 <= pos["K"]:
                     K2 = pos["K"]  # can't improve without a debit: roll out at the same strike
                 sell = call(o, K2, T2, iv)
