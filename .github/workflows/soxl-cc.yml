@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       roll: { description: "optional roll check, e.g. '60:5,62:5 -5'", default: "" }
+      manage: { description: "optional: apply Santosh's management rules to strikes, e.g. '60:5,62:5'", default: "" }
 concurrency: { group: soxl-bot-state, cancel-in-progress: false }
 permissions: { contents: write }
 env: { JOB: cc }
@@ -45,7 +46,8 @@ jobs:
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          if [ -n "${{ inputs.roll }}" ]; then python -m trader.cli cc-roll ${{ inputs.roll }}; else
+          if [ -n "${{ inputs.manage }}" ]; then python -m trader.cli cc-manage "${{ inputs.manage }}";
+          elif [ -n "${{ inputs.roll }}" ]; then python -m trader.cli cc-roll ${{ inputs.roll }}; else
           python -m trader.cli cc
           TZ=America/New_York date +%G-%V > data/state/cc_week.txt; fi
       - if: steps.keys.outputs.ok == '1' && steps.gate.outputs.open == '1'

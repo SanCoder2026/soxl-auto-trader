@@ -401,3 +401,61 @@ def sigma_chart(res, png_path):
                 strikes={n: S * (1 + q / 100) for n, q in emp.items()},
                 assigned_at_live={n: float((mv > p["otm_pct"] * 100).mean()) for n, p in res["picks"].items()},
                 share_above_2sd=float((mv > mu + 2 * sd).mean()))
+
+
+def manage(spec: str, rule_pct: float = 0.45, near: float = 0.10):
+    """Santosh's weekly covered-call management rules, applied to today's OPEN:
+      * SOXL fell: roll DOWN (same expiry) to today's open x 1.45 if that strike is lower and the roll pays a credit.
+      * SOXL open within 10% of a strike: roll diagonally UP-AND-OUT to next week's expiry at today's open x 1.45
+        (highest listed strike that still nets a credit or about even).
+      * otherwise: hold.
+    spec "60:5,62:5" (strike:contracts). Writes reports/cc_manage_<date>.md."""
+    import yfinance as yf
+    now = datetime.now(ET)
+    tk = yf.Ticker("SOXL")
+    try:
+        bars = tk.history(period="1d", interval="1m")
+        op = float(bars["Open"].iloc[0])
+    except Exception:
+        op = float(tk.fast_info["open"])
+    S = float(tk.fast_info["last_price"])
+    fri = _friday(now)
+    exp1, ch1 = _chain(tk, fri)
+    exp2, ch2 = _chain(tk, fri + timedelta(days=7))
+    c1, c2 = ch1.set_index("strike"), ch2.set_index("strike")
+    target = op * (1 + rule_pct)
+    L = [f"# Covered-call management {now:%a %b %d %H:%M} ET", "",
+         f"SOXL open ${op:.2f} · now ${S:.2f} · your +{rule_pct:.0%} line from today's open: **${target:.2f}** · "
+         f"this expiry {exp1}, next {exp2}", "",
+         "| Leg | Contracts | Open vs strike | Rule says | Suggested trade | Net credit |", "|---|---|---|---|---|---|"]
+    total = 0.0
+    for part in spec.split(","):
+        k, n = part.split(":"); k = float(k); n = int(n)
+        gap = k / op - 1
+        buy = float(c1.loc[k, "ask"]) if k in c1.index and c1.loc[k, "ask"] > 0 else float(c1.loc[k, "mid"]) if k in c1.index else float("nan")
+        if gap <= near:  # within 10%: roll up and out
+            up = c2[(c2.index >= target) & (c2["bid"] > 0)].sort_index()
+            ok = up[up["bid"] >= buy - 0.02] if len(up) else up  # credit or about even
+            pick = ok.index.max() if len(ok) else (up.index.min() if len(up) else None)
+            if pick is None:
+                L.append(f"| ${k:g} | {n} | {gap:+.0%} | roll up & out | no next-week strike ≥ ${target:.2f} quoted | |"); continue
+            cr = (float(c2.loc[pick, "bid"]) - buy) * 100 * n; total += cr
+            L.append(f"| ${k:g} | {n} | {gap:+.0%} | within {near:.0%} → roll UP & OUT | buy back ${k:g} ({exp1}) at {buy:.2f}, "
+                     f"sell ${pick:g} ({exp2}) at {c2.loc[pick, 'bid']:.2f} | ${cr:+,.0f} |")
+        elif target < k:  # fell: roll down to the new +45% line, same expiry, only for a credit
+            dn = c1[(c1.index >= target) & (c1.index < k) & (c1["bid"] > 0)].sort_index()
+            if not len(dn):
+                L.append(f"| ${k:g} | {n} | {gap:+.0%} | hold | no lower strike quoted above ${target:.2f} | |"); continue
+            pick = dn.index.min()
+            cr = (float(c1.loc[pick, "bid"]) - buy) * 100 * n
+            if cr <= 0:
+                L.append(f"| ${k:g} | {n} | {gap:+.0%} | hold (roll-down pays nothing) | ${k:g}→${pick:g} would net ${cr:+,.0f} | |"); continue
+            total += cr
+            L.append(f"| ${k:g} | {n} | {gap:+.0%} | SOXL fell → roll DOWN | buy back ${k:g} at {buy:.2f}, sell ${pick:g} at "
+                     f"{c1.loc[pick, 'bid']:.2f} (same expiry) | ${cr:+,.0f} |")
+        else:
+            L.append(f"| ${k:g} | {n} | {gap:+.0%} | hold | — | |")
+    L += ["", f"Total net credit if all suggested trades are done: ${total:+,.0f}. Prices use bid/ask (conservative); "
+          "a limit at the mid usually fills better."]
+    (core.REPORTS / f"cc_manage_{now:%Y-%m-%d}.md").write_text("\n".join(L) + "\n")
+    print("\n".join(L))
