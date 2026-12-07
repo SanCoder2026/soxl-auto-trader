@@ -236,6 +236,11 @@ def run(shares=SHARES):
     res["screen"] = scr.head(10).to_dict("records") if len(scr) else []
     if not (9 * 60 + 30 <= now.hour * 60 + now.minute <= 16 * 60) or now.weekday() > 4:
         res["note"] = "Run outside market hours: bids/asks are stale, treat as a dry run."
+    try:
+        png = core.REPORTS / f"cc_sigma_{now:%Y-%m-%d}.png"
+        res["vol_matched"] = sigma_chart(res, png)
+    except Exception as e:
+        print("[cc] sigma chart failed:", e)
     core.write_json(core.STATE / "cc_pick.json", res)
     L = [f"# Covered-call pick — week of {now:%b %d, %Y}", "",
          f"SOXL ${res['price']:.2f} at {now:%H:%M} ET · expiry {res['expiry']} · 20-day vol {res['rv20']:.0%} · option IV {res.get('iv_atm', 0):.0%} · "
@@ -248,6 +253,23 @@ def run(shares=SHARES):
     for n, p in res["picks"].items():
         L.append(f"| {n} (~{p['target']:.0%} by history) | ${p['strike']:.2f} | +{p['otm_pct']:.1%} | {p['market_p_assign']:.0%} | "
                  f"${p['mid']:.2f} (bid {p['bid']:.2f}) | ${p['income']:,.0f} | {p['yield_wk']:.2%} |")
+    vm = res.get("vol_matched")
+    if vm:
+        L += ["", f"## Check against history: {vm['n']} SOXL weeks with similar volatility "
+              f"({vm['rv_lo']:.0%}–{vm['rv_hi']:.0%})", "",
+              f"Monday open → Friday close in those weeks: average {vm['mean']:+.1f}%, sigma {vm['sd']:.1f}%; "
+              f"{vm['share_above_2sd']:.0%} of weeks closed above +2σ.", "",
+              "| Level | History-percentile strike | Live pick strike | How often a live-pick strike was beaten in those weeks |",
+              "|---|---|---|---|"]
+        for n in ("Income", "Balanced", "Safe"):
+            lp = res["picks"].get(n)
+            L.append(f"| {n} | ${vm['strikes'][n]:.2f} ({vm['pct'][n]:+.0f}%) | "
+                     + (f"${lp['strike']:.2f} ({lp['otm_pct']:+.0%}) | {vm['assigned_at_live'][n]:.0%} |" if lp else "n/a | |"))
+        for n in ("2σ (option IV)", "2σ (actual swings)"):
+            lp = res["picks"].get(n)
+            if lp:
+                L.append(f"| {n} | | ${lp['strike']:.2f} ({lp['otm_pct']:+.0%}) | {vm['assigned_at_live'][n]:.0%} |")
+        L += ["", f"Chart: reports/cc_sigma_{now:%Y-%m-%d}.png"]
     L += ["", "Place a limit order at or near the mid, not at market. If SOXL closes within ~3% of your strike on "
           "Wed/Thu, consider rolling up-and-out for a credit.", "", "## Other weekly covered-call candidates (~15% assignment chance)", "",
           "| Ticker | Price | Strike | Above | Weekly yield | Chance assigned | 1-yr return | Above 200-day | 100 shares cost |",
@@ -298,3 +320,65 @@ def roll_check(spec: str, shift: float = -5.0, cap_p: float = 0.10):
          "|---|---|---|---|---|---|", *rows, "", f"Total net credit if all rolled: ${tot_credit:+,.0f}"]
     (core.REPORTS / f"roll_check_{now:%Y-%m-%d}.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
+
+
+def vol_matched_weeks(rv_now: float, n_weeks: int = 120):
+    """SOXL weeks since 2010 whose starting 20-day volatility was closest to today's.
+    Move = first trading day's OPEN -> last trading day's CLOSE (the user's Monday-sell, Friday-expiry window)."""
+    import yfinance as yf
+    h = yf.Ticker("SOXL").history(start="2010-03-01", auto_adjust=True)
+    h.index = h.index.tz_localize(None)
+    lr = np.log(h["Close"]).diff()
+    rv = lr.rolling(20).std() * math.sqrt(252)
+    wk = h.index.to_period("W-FRI")
+    rows = []
+    for p, g in h.groupby(wk):
+        if len(g) < 3:
+            continue
+        prev = rv[rv.index < g.index[0]]
+        if not len(prev) or pd.isna(prev.iloc[-1]):
+            continue
+        rows.append(dict(week=g.index[0].date(), rv=float(prev.iloc[-1]),
+                         move=float(g["Close"].iloc[-1] / g["Open"].iloc[0] - 1),
+                         high=float(g["High"].max() / g["Open"].iloc[0] - 1)))
+    W = pd.DataFrame(rows)
+    W["dist"] = (np.log(W["rv"]) - math.log(rv_now)).abs()
+    M = W.nsmallest(n_weeks, "dist").sort_values("week")
+    return W, M
+
+
+def sigma_chart(res, png_path):
+    """Histogram of Monday-open -> Friday-close moves in similar-volatility weeks, with sigma bands and both sets of picks."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    S, rv_now = res["price"], res["rv20"]
+    W, M = vol_matched_weeks(rv_now)
+    mv = M["move"] * 100
+    mu, sd = float(mv.mean()), float(mv.std())
+    emp = {"Income": float(np.percentile(mv, 85)), "Balanced": float(np.percentile(mv, 90)),
+           "Safe": float(np.percentile(mv, 95))}
+    fig, ax = plt.subplots(figsize=(8, 4.2), dpi=130)
+    ax.hist(mv, bins=30, color="#9db4d6", edgecolor="white")
+    for k, ls in ((1, ":"), (2, "--")):
+        for sgn in (-1, 1):
+            ax.axvline(mu + sgn * k * sd, color="#555", ls=ls, lw=1)
+        ax.text(mu + k * sd, ax.get_ylim()[1] * 0.97, f"+{k}σ\n{mu + k * sd:+.0f}%", ha="center", va="top", fontsize=7, color="#333")
+    colors = {"Income": "#2a9d8f", "Balanced": "#e9a03b", "Safe": "#d1495b"}
+    for n, q in emp.items():
+        ax.axvline(q, color=colors[n], lw=2, alpha=0.6)
+    for n, p in res["picks"].items():
+        if n in colors:
+            ax.axvline(p["otm_pct"] * 100, color=colors[n], lw=2, ls="-.")
+    ax.set_title(f"SOXL Mon open → Fri close, {len(M)} weeks with 20-day vol near today's {rv_now:.0%} "
+                 f"(range {M['rv'].min():.0%}–{M['rv'].max():.0%})", fontsize=8)
+    ax.set_xlabel("weekly move %  ·  solid = history-percentile strike, dash-dot = live pick", fontsize=8)
+    ax.set_ylabel("weeks", fontsize=8)
+    from matplotlib.lines import Line2D
+    ax.legend(handles=[Line2D([], [], color=c, lw=2, label=n) for n, c in colors.items()], fontsize=7, loc="upper left")
+    fig.tight_layout(); fig.savefig(png_path); plt.close(fig)
+    return dict(n=len(M), rv_lo=float(M["rv"].min()), rv_hi=float(M["rv"].max()), mean=mu, sd=sd,
+                pct={n: q for n, q in emp.items()},
+                strikes={n: S * (1 + q / 100) for n, q in emp.items()},
+                assigned_at_live={n: float((mv > p["otm_pct"] * 100).mean()) for n, p in res["picks"].items()},
+                share_above_2sd=float((mv > mu + 2 * sd).mean()))
