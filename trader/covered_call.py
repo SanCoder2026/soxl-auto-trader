@@ -24,7 +24,7 @@ import pandas as pd
 from . import core
 
 ET = ZoneInfo("America/New_York")
-SHARES = 1800
+SHARES = 1900  # Santosh added 100 shares (Dec 2026); plan: grow to 2000
 RULE_PCT = 0.42  # Santosh's rule (changed from 45% on Dec 7 2026): strike = next whole dollar above open x 1.42
 TARGETS = {"Safe": 0.05, "Balanced": 0.10, "Income": 0.15}
 SCREEN = ["TQQQ", "QQQ", "SPY", "NVDA", "AMD", "AVGO", "MU", "TSLA", "PLTR", "META", "AMZN", "AAPL", "MSFT",
