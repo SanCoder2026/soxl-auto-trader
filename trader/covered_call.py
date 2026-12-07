@@ -172,10 +172,13 @@ def pick_soxl(now, shares=SHARES):
                            contracts=int(contracts), income=income, yield_wk=float(row["mid"] / S))
     # Santosh's own rule: sell just beyond the 2-sigma weekly range. Two sigmas: the option market's (ATM implied vol)
     # and SOXL's actual recent swings (20-day realized). Strike = first listed strike at/above S*exp(2*sigma_week).
-    atm = ch.iloc[(ch["strike"] - S).abs().argsort()[:2]]
-    iv_atm = float(atm["iv"].mean()) if len(atm) else rv20
+    atm = ch[ch["bid"] > 0]
+    atm = atm.iloc[(atm["strike"] - S).abs().argsort()[:2]] if len(atm) else atm
+    iv_atm = float(atm["iv"].mean()) if len(atm) else float("nan")
     zt_all = (_z_table().get("all") or Z_DEFAULT["all"])
     for name, sig in (("2σ (option IV)", iv_atm), ("2σ (actual swings)", rv20)):
+        if not (sig == sig) or sig < 0.25 * rv20:  # no live quotes (pre-market) -> IV unreliable, skip
+            continue
         k2 = S * math.exp(2 * sig * math.sqrt(T))
         ok = ch[ch["strike"] >= k2].sort_values("strike")
         if not len(ok):
@@ -243,7 +246,7 @@ def run(shares=SHARES):
         print("[cc] sigma chart failed:", e)
     core.write_json(core.STATE / "cc_pick.json", res)
     L = [f"# Covered-call pick — week of {now:%b %d, %Y}", "",
-         f"SOXL ${res['price']:.2f} at {now:%H:%M} ET · expiry {res['expiry']} · 20-day vol {res['rv20']:.0%} · option IV {res.get('iv_atm', 0):.0%} · "
+         f"SOXL ${res['price']:.2f} at {now:%H:%M} ET · expiry {res['expiry']} · 20-day vol {res['rv20']:.0%} · option IV {res.get('iv_atm') or float('nan'):.0%} · "
          f"regime: {res['regime']}", ""]
     if res.get("note"):
         L += ["**" + res["note"] + "**", ""]
