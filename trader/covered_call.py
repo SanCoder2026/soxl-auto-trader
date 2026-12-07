@@ -25,6 +25,7 @@ from . import core
 
 ET = ZoneInfo("America/New_York")
 SHARES = 1800
+RULE_PCT = 0.42  # Santosh's rule (changed from 45% on Dec 7 2026): strike = next whole dollar above open x 1.42
 TARGETS = {"Safe": 0.05, "Balanced": 0.10, "Income": 0.15}
 SCREEN = ["TQQQ", "QQQ", "SPY", "NVDA", "AMD", "AVGO", "MU", "TSLA", "PLTR", "META", "AMZN", "AAPL", "MSFT",
           "COIN", "MSTR", "HOOD", "IBIT", "SLV", "GLD", "SMH", "SOXX", "UPRO", "TNA", "TSLL", "NVDL", "ARM", "SMCI"]
@@ -273,13 +274,13 @@ def run(shares=SHARES):
             if lp:
                 L.append(f"| {n} | | ${lp['strike']:.2f} ({lp['otm_pct']:+.0%}) | {vm['assigned_at_live'][n]:.0%} |")
         # Santosh's rule: the HIGHEST of (model, history, Monday-morning price +45%), rounded up to a listed strike
-        floor45 = res["price"] * 1.45
+        floor45 = float(math.ceil(res["price"] * (1 + RULE_PCT)))  # Santosh: next whole dollar above +42%
         strikes = sorted(res.get("listed_strikes", []))
-        L += ["", f"**Final picks — highest of model, history and Santosh's +45% line (${floor45:.2f}):**", ""]
+        L += ["", f"**Final picks — highest of model, history and Santosh's +{RULE_PCT:.0%} line (${floor45:.0f}):**", ""]
         fin = {}
         for n in ("Income", "Balanced", "Safe"):
             lp = res["picks"].get(n)
-            cands = {"model": lp["strike"] if lp else 0, "history": vm["strikes"][n], "+45% rule": floor45}
+            cands = {"model": lp["strike"] if lp else 0, "history": vm["strikes"][n], f"+{RULE_PCT:.0%} rule": floor45}
             src = max(cands, key=cands.get)
             k = cands[src]
             up = [x for x in strikes if x >= k - 1e-9]
@@ -403,8 +404,8 @@ def sigma_chart(res, png_path):
                 share_above_2sd=float((mv > mu + 2 * sd).mean()))
 
 
-def manage(spec: str, rule_pct: float = 0.45, near: float = 0.10):
-    """Santosh's weekly covered-call management rules, applied to today's OPEN:
+def manage(spec: str, rule_pct: float | None = None, near: float = 0.10):
+    """Santosh's weekly covered-call management rules (RULE_PCT, now 42%), applied to today's OPEN:
       * SOXL fell: roll DOWN (same expiry) to today's open x 1.45 if that strike is lower and the roll pays a credit.
       * SOXL open within 10% of a strike: roll diagonally UP-AND-OUT to next week's expiry at today's open x 1.45
         (highest listed strike that still nets a credit or about even).
@@ -423,7 +424,8 @@ def manage(spec: str, rule_pct: float = 0.45, near: float = 0.10):
     exp1, ch1 = _chain(tk, fri)
     exp2, ch2 = _chain(tk, fri + timedelta(days=7))
     c1, c2 = ch1.set_index("strike"), ch2.set_index("strike")
-    target = op * (1 + rule_pct)
+    rule_pct = RULE_PCT if rule_pct is None else rule_pct
+    target = float(math.ceil(op * (1 + rule_pct)))  # next whole dollar above the line
     L = [f"# Covered-call management {now:%a %b %d %H:%M} ET", "",
          f"SOXL open ${op:.2f} · now ${S:.2f} · your +{rule_pct:.0%} line from today's open: **${target:.2f}** · "
          f"this expiry {exp1}, next {exp2}", "",
