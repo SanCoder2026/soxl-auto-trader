@@ -272,6 +272,15 @@ def run(shares=SHARES):
             lp = res["picks"].get(n)
             if lp:
                 L.append(f"| {n} | | ${lp['strike']:.2f} ({lp['otm_pct']:+.0%}) | {vm['assigned_at_live'][n]:.0%} |")
+        L += ["", "**Final picks (Santosh's rule: the HIGHER of model and history):**", ""]
+        fin = {}
+        for n in ("Income", "Balanced", "Safe"):
+            lp = res["picks"].get(n)
+            k = max(vm["strikes"][n], lp["strike"] if lp else 0)
+            fin[n] = k
+            L.append(f"- {n}: ${k:.2f} ({k / res['price'] - 1:+.0%})" + (" — model" if lp and lp["strike"] >= vm["strikes"][n] else " — history"))
+        res["final"] = fin
+        core.write_json(core.STATE / "cc_pick.json", res)
         L += ["", f"Chart: reports/cc_sigma_{now:%Y-%m-%d}.png"]
     L += ["", "Place a limit order at or near the mid, not at market. If SOXL closes within ~3% of your strike on "
           "Wed/Thu, consider rolling up-and-out for a credit.", "", "## Other weekly covered-call candidates (~15% assignment chance)", "",
