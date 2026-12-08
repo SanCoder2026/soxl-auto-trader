@@ -41,6 +41,14 @@ def other_heartbeat_running():
     return [r["id"] for r in runs if str(r["id"]) != RUN_ID]
 
 
+def newer_heartbeat_running():
+    """Newest heartbeat wins: an older one that sees a newer one steps aside (a stalled run can't block restarts)."""
+    try:
+        return [i for i in other_heartbeat_running() if RUN_ID and int(i) > int(RUN_ID)]
+    except Exception:
+        return []
+
+
 def due(t: datetime):
     """Workflows due at minute t (ET). Weekday 0=Mon."""
     wd, hm = t.weekday(), t.hour * 60 + t.minute
@@ -64,7 +72,7 @@ def due(t: datetime):
 def main():
     others = other_heartbeat_running()
     if others:
-        print("another heartbeat is already running:", others, "- exiting"); return
+        print("older heartbeat(s) still listed as running:", others, "- taking over (newest wins)")
     start = time.time()
     t = datetime.now(ET).replace(second=0, microsecond=0)
     while time.time() - start < LIFE:
@@ -72,11 +80,14 @@ def main():
         wait = (t - datetime.now(ET)).total_seconds()
         if wait > 0:
             time.sleep(wait)
-        for wf, inp in due(t):
+        todo = due(t)
+        if todo and newer_heartbeat_running():
+            print("a newer heartbeat is running - exiting"); return
+        for wf, inp in todo:
             if wf == "soxl-cc.yml" and t.weekday() == 1:
                 continue  # Tuesday cc only via its own cron backup (Mon holiday)
             dispatch(wf, inp)
-    if not other_heartbeat_running():
+    if not newer_heartbeat_running():
         dispatch("soxl-heartbeat.yml")
 
 
