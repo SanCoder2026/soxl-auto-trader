@@ -29,7 +29,9 @@ def hourly():
     frames = []
     for y in range(2016, 2027):
         r = StockBarsRequest(symbol_or_symbols="SOXL", timeframe=TimeFrame.Hour, start=pd.Timestamp(f"{y}-01-01", tz="UTC"),
-                             end=pd.Timestamp(f"{y + 1}-01-01", tz="UTC"), adjustment=Adjustment.ALL, feed=DataFeed.SIP)
+                             end=min(pd.Timestamp(f"{y + 1}-01-01", tz="UTC"),
+                                     pd.Timestamp.now(tz="UTC") - pd.Timedelta(minutes=20)),  # free SIP: 15-min delay
+                             adjustment=Adjustment.ALL, feed=DataFeed.SIP)
         df = c.get_stock_bars(r).df
         if len(df):
             frames.append(df.reset_index())
