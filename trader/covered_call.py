@@ -105,8 +105,8 @@ def _events(start, end) -> list[str]:
         import events
         f = events.fomc_days(pd.bdate_range(start - timedelta(days=3), end + timedelta(days=3)))
         for d in pd.to_datetime(f.get("gap_day", pd.Series(dtype="datetime64[ns]"))):
-            # gap_day = first session after the decision; decision is the prior business day
-            dec = (d - pd.offsets.BDay(1)).date()
+            # events.fomc_days marks the decision day itself (2pm statement; verified vs federalreserve.gov Dec 8-9 2026)
+            dec = d.date()
             if start <= dec <= end:
                 out.append(f"FOMC decision {dec:%a %b %d}")
     except Exception as e:
