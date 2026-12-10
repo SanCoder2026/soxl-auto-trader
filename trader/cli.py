@@ -65,7 +65,8 @@ def main():
         run()
     elif cmd == "cc-roll":  # e.g. cc-roll 60:5,62:5 -5
         from .covered_call import roll_check
-        roll_check(sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else -5.0)
+        roll_check(sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else -5.0,
+                   out=len(sys.argv) > 4 and sys.argv[4] == "out")
     elif cmd == "signals":  # nightly indicator-vs-price tracker (no orders)
         from .signal_tracker import run as track
         track()
