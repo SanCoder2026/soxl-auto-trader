@@ -1,10 +1,10 @@
-# Roll check Thu Dec 10 09:53 ET
+# Roll check Thu Dec 10 09:54 ET
 
-SOXL $36.45 · expiry 2026-12-11 · 20-day vol 262% · week σ left 23%
+SOXL $36.50 · expiry 2026-12-11 · 20-day vol 262% · week σ left 23%
 
 | Roll | Contracts | Prices (ask/bid) | Net credit | Chance assigned (market) | Chance assigned (SOXL history) |
 |---|---|---|---|---|---|
-| 49 → 44 | 4 | buy back 0.10, sell 0.17 | $+28 | 2% → 7% | 8% → 19% |
-| 48 → 43 | 4 | buy back 0.07, sell 0.21 | $+56 | 2% → 9% | 10% → 22% |
+| 50 → 44 | 3 | buy back 0.03, sell 0.17 | $+42 | 1% → 7% | 7% → 19% |
+| 47 → 41 | 4 | buy back 0.08, sell 0.55 | $+188 | 3% → 18% | 12% → 29% |
 
-Total net credit if all rolled: $+84
+Total net credit if all rolled: $+230
