@@ -1,11 +1,11 @@
-# Roll check Fri Dec 11 09:53 ET
+# Roll check Fri Dec 11 09:54 ET
 
-SOXL $31.86 · buy back 2026-12-11 · sell 2026-12-18 (NEXT WEEK) · 20-day vol 267% · σ left 16%
+SOXL $32.03 · buy back 2026-12-11 · sell 2026-12-18 (NEXT WEEK) · 20-day vol 267% · σ left 16%
 
 | Roll | Contracts | Prices (ask/bid) | Net credit | Chance assigned (market) | Chance assigned (SOXL history) |
 |---|---|---|---|---|---|
-| 43 → 42 | 4 | buy back 0.02, sell 0.52 | $+200 | 1% → 10% | 2% → 24% |
-| 44 → 43 | 7 | buy back 0.05, sell 0.44 | $+273 | 2% → 9% | 2% → 22% |
-| 45 → 44 | 8 | buy back 0.05, sell 0.37 | $+256 | 2% → 7% | 1% → 20% |
+| 43 → 46 | 4 | buy back 0.02, sell 0.26 | $+96 | 1% → 5% | 3% → 17% |
+| 44 → 47 | 7 | buy back 0.02, sell 0.21 | $+133 | 1% → 4% | 2% → 16% |
+| 45 → 48 | 8 | buy back 0.02, sell 0.17 | $+120 | 1% → 4% | 1% → 15% |
 
-Total net credit if all rolled: $+729
+Total net credit if all rolled: $+349
