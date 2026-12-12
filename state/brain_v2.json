@@ -150,13 +150,13 @@
   "families": {
     "cross": {
       "champion": "cross|a=20,b=200,short=0.0",
-      "score": 0.789,
+      "score": 0.788,
       "last_1y": 0.1328
     },
     "dual": {
       "champion": "dual|n_long=200,n_short=50,mom_n=20,short=0.5",
       "score": 0.502,
-      "last_1y": 0.5638
+      "last_1y": 0.5595
     },
     "mom": {
       "champion": "mom|n=60,short=0.0",
@@ -166,7 +166,7 @@
     "overnight": {
       "champion": "overnight|n=200,vmax=1.0,size=0.5",
       "score": 0.799,
-      "last_1y": 0.4289
+      "last_1y": 0.4287
     },
     "rsi_dip": {
       "champion": "rsi_dip|lo=20,n_trend=100,hold=10",
@@ -200,11 +200,11 @@
     }
   },
   "portfolio_stats_since_2010_IN_SAMPLE": {
-    "cagr": 0.33741100882599606,
-    "maxdd": -0.42118073239572773,
-    "sharpe": 0.9497536668941421,
-    "calmar": 0.8011074174897812,
-    "final_x": 129.39892349062586
+    "cagr": 0.33740638060933015,
+    "maxdd": -0.4211809224682933,
+    "sharpe": 0.9497439279012966,
+    "calmar": 0.8010960672957125,
+    "final_x": 129.39143378631837
   },
   "target": {
     "daily": 0.0,
@@ -216,7 +216,7 @@
     }
   },
   "n_configs": 225,
-  "last_learn": "2026-12-11T13:16:51-05:00",
+  "last_learn": "2026-12-11T21:15:41-05:00",
   "data_through": "2026-12-11",
   "candidates": [
     {
@@ -272,25 +272,25 @@
   ],
   "v1_retired_logged": true,
   "market": {
-    "sox": 9191.33,
-    "sma200": 10996.26,
-    "sox_vs_sma200": -0.1641,
-    "sma20_vs_sma200": -0.151,
-    "vol20": 0.891,
+    "sox": 9167.84,
+    "sma200": 10996.14,
+    "sox_vs_sma200": -0.1663,
+    "sma20_vs_sma200": -0.1511,
+    "vol20": 0.889,
     "vol20_pct": 0.967,
-    "vix": 23.1,
+    "vix": 23.25,
     "date": "2026-12-11"
   },
   "shadow": {
     "since": "2026-11-30",
     "days": 10,
-    "live_blend": 0.0017,
+    "live_blend": 0.0016,
     "configs": 225,
-    "beating_live": 2,
+    "beating_live": 114,
     "top5": [
       {
         "cfg": "cross|a=50,b=200,short=1.0",
-        "ret": 0.6109
+        "ret": 0.6014
       },
       {
         "cfg": "cross|a=50,b=200,short=0.0",
@@ -312,7 +312,7 @@
     "best_by_family": {
       "cross": {
         "cfg": "cross|a=50,b=200,short=1.0",
-        "ret": 0.6109
+        "ret": 0.6014
       },
       "sma": {
         "cfg": "sma|n=50,short=0.0",
@@ -338,17 +338,17 @@
         "cfg": "voltarget|n=50,target=0.4,short=0.0",
         "ret": 0.0017
       },
-      "overnight": {
-        "cfg": "overnight|n=0,vmax=0.7,size=0.5",
-        "ret": 0.0017
-      },
       "vol_breakout": {
         "cfg": "vol_breakout|n=20,surge=1.2,hold=5,trend=0,lag=1",
         "ret": 0.0017
       },
+      "overnight": {
+        "cfg": "overnight|n=0,vmax=0.7,size=0.5",
+        "ret": 0.0015
+      },
       "dual": {
         "cfg": "dual|n_long=100,n_short=50,mom_n=60,short=0.5",
-        "ret": -0.027
+        "ret": -0.0297
       }
     },
     "proposals": {
