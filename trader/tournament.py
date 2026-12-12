@@ -32,6 +32,23 @@ ALL_FAMILIES = {**lab.FAMILIES, "overnight": (lab2.s_overnight, lab2.OVERNIGHT),
 TRAIN_START = "2010-03-12"
 
 
+def s_season(f, a, b, trend=0):
+    """Calendar window (research month2, Dec 12 2026): long SOXL from month a through month b (wraps the year).
+    Oct/Nov->Feb was the only window picked on SOX 1994-2009 that held up on 2010-2026 (SOXL Oct->Feb up 14/16 yrs)
+    but every window lagged buy-and-hold and kept -57..-83% drops. trend=200 also requires SOX above its 200-day avg."""
+    idx = f["c"].index
+    nxt = (idx + pd.offsets.BDay(1)).month  # position set at close t earns day t+1 -> use t+1's month
+    inw = (nxt >= a) & (nxt <= b) if a <= b else (nxt >= a) | (nxt <= b)
+    pos = pd.Series(np.where(inw, 1.0, 0.0), index=idx)
+    if trend:
+        pos = pos.where(f["c"] > f[f"sma{trend}"], 0.0)
+    return pos
+
+
+# Shadow-only: scored and tracked live every day, but never eligible for real capital until Santosh's review.
+SHADOW_ONLY = {"season": (s_season, {"a": [9, 10, 11], "b": [12, 2, 5], "trend": [0, 200]})}
+
+
 def load_market(df: pd.DataFrame | None = None):
     df = lab.load() if df is None else df
     R = lab.build_returns(df)
@@ -50,7 +67,7 @@ def load_market(df: pd.DataFrame | None = None):
 
 
 def positions(fam: str, cfg: dict, f) -> pd.Series:
-    fn = ALL_FAMILIES[fam][0]
+    fn = {**ALL_FAMILIES, **SHADOW_ONLY}[fam][0]
     return fn(f, **cfg).reindex(f["c"].index).fillna(0)
 
 
@@ -76,6 +93,11 @@ def build_cache(f, R, extra: list | None = None):
         for cfg in lab.grid(params):
             k = lab.key(fam, cfg)
             cache[k] = {"fam": fam, "ret": returns(fam, positions(fam, cfg, f), R), "neighbors": lab.neighbors(fam, cfg, params)}
+    for fam, (fn, params) in SHADOW_ONLY.items():
+        for cfg in lab.grid(params):
+            k = lab.key(fam, cfg)
+            cache[k] = {"fam": fam, "ret": returns(fam, positions(fam, cfg, f), R),
+                        "neighbors": lab.neighbors(fam, cfg, params), "shadow_only": True}
     for c in extra or []:  # Claude/LLM-proposed candidates: same families, new parameter values
         try:
             fam, cfg = c["family"], c["params"]
@@ -96,6 +118,7 @@ def score_all(cache) -> dict:
 
 
 def select(cache, scores, k=3) -> list[str]:
+    cache = {k: v for k, v in cache.items() if not v.get("shadow_only")}  # shadow-only families never get capital
     fams = sorted({v["fam"] for v in cache.values()})
     champ = {fm: max((x for x in cache if cache[x]["fam"] == fm), key=scores.get) for fm in fams}
     return sorted(champ.values(), key=scores.get, reverse=True)[:k], champ

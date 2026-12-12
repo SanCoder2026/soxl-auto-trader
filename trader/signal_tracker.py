@@ -42,6 +42,18 @@ def indicators(df, R, f) -> pd.DataFrame:
         X["Volume surge (vs 20d)"] = f["vratio20"]
     X["Overnight gap (SOXL)"] = R["on_bull"]
     X["Day return (SOXL)"] = R["r_bull"]
+    # calendar (research month1/month2, Dec 12 2026): Oct-Feb was the only seasonal window that held out of sample;
+    # Mar/Apr/Jun/Sep were the weak months on SOXL and/or SOX. Month of the NEXT day (the one being predicted).
+    nm = pd.Series((X.index + pd.offsets.BDay(1)).month, index=X.index)
+    X["Winter window (Oct-Feb)"] = nm.isin([10, 11, 12, 1, 2]).astype(float)
+    X["Weak month (Mar/Apr/Jun/Sep)"] = nm.isin([3, 4, 6, 9]).astype(float)
+    # live-only: options flow (trader/flow_watch.py), starts Dec 2026
+    try:
+        fw = pd.read_csv(STATE / "flow_watch.csv", index_col=0, parse_dates=True)
+        X["Unusual call buying (live)"] = fw["unusual"].reindex(X.index)
+        X["Call $ vs 20-day avg (live)"] = (fw["call_dv"] / fw["call_avg20"]).reindex(X.index)
+    except Exception:
+        pass
     # live-only: Claude news score (daily mean), starts when the bot started reading news
     try:
         n = pd.read_csv(STATE / "news.csv")

@@ -29,6 +29,9 @@ RULE_PCT = 0.42  # Santosh's rule (changed from 45% on Dec 7 2026): strike = nex
 TARGETS = {"Safe": 0.05, "Balanced": 0.10, "Income": 0.15}
 SCREEN = ["TQQQ", "QQQ", "SPY", "NVDA", "AMD", "AVGO", "MU", "TSLA", "PLTR", "META", "AMZN", "AAPL", "MSFT",
           "COIN", "MSTR", "HOOD", "IBIT", "SLV", "GLD", "SMH", "SOXX", "UPRO", "TNA", "TSLL", "NVDL", "ARM", "SMCI"]
+# CPI release days (8:30am ET), from the BLS schedule (bls.gov/schedule/news_release/cpi.htm), checked Dec 12 2026.
+CPI_DAYS = ["2026-12-10", "2027-01-13", "2027-02-11", "2027-03-10", "2027-04-13", "2027-05-12", "2027-06-10",
+            "2027-07-14", "2027-08-11", "2027-09-14", "2027-10-14", "2027-11-10", "2027-12-10"]
 CHIPS = ["NVDA", "AVGO", "AMD", "MU", "TSM", "ASML", "QCOM", "INTC", "TXN", "AMAT", "LRCX", "KLAC", "MRVL", "ARM"]
 # Fallback empirical z quantiles (weekly log move / weekly 20d-vol) if research/cc1 output is missing
 Z_DEFAULT = {"all": {"0.85": 1.05, "0.9": 1.3, "0.95": 1.7}}
@@ -111,6 +114,10 @@ def _events(start, end) -> list[str]:
                 out.append(f"FOMC decision {dec:%a %b %d}")
     except Exception as e:
         print("[cc] fomc lookup failed:", e)
+    for d in CPI_DAYS:
+        d = pd.Timestamp(d).date()
+        if start <= d <= end:
+            out.append(f"CPI report {d:%a %b %d} 8:30am")
     return out
 
 
@@ -444,6 +451,11 @@ def manage(spec: str, rule_pct: float | None = None, near: float = 0.10):
     rv = float(np.log(h).diff().tail(20).std() * math.sqrt(252))
     dd60 = float(h.iloc[-1] / h.tail(60).max() - 1)
     rebound = rv >= 1.2 or dd60 <= -0.40
+    # CPI: the report lands at 8:30am, before the open. Don't roll DOWN the day before it (a hot/cool print can gap
+    # SOXL 5-10% at the open); on CPI day itself the open already reflects the number, so the normal rule applies.
+    cpi_eve = any(pd.Timestamp(d).date() == (now + timedelta(days=3 if now.weekday() == 4 else 1)).date() for d in CPI_DAYS)
+    if cpi_eve:
+        big_ev = big_ev + ["CPI report tomorrow 8:30am"]
     brake = late or bool(big_ev)
     L = [f"# Covered-call management {now:%a %b %d %H:%M} ET", "",
          f"SOXL open ${op:.2f} · now ${S:.2f} · your +{rule_pct:.0%} line from today's open: **${target:.2f}** · "
