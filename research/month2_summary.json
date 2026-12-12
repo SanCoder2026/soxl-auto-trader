@@ -1,0 +1,3467 @@
+{
+ "high_low": {
+  "SOX": {
+   "high_month": {
+    "Jan": 4,
+    "Feb": 1,
+    "Mar": 4,
+    "Apr": 0,
+    "May": 1,
+    "Jun": 2,
+    "Jul": 2,
+    "Aug": 1,
+    "Sep": 1,
+    "Oct": 0,
+    "Nov": 1,
+    "Dec": 15
+   },
+   "low_month": {
+    "Jan": 7,
+    "Feb": 3,
+    "Mar": 5,
+    "Apr": 2,
+    "May": 0,
+    "Jun": 0,
+    "Jul": 3,
+    "Aug": 2,
+    "Sep": 2,
+    "Oct": 4,
+    "Nov": 3,
+    "Dec": 1
+   },
+   "years": [
+    [
+     1995,
+     "Sep",
+     "Jan",
+     "low first"
+    ],
+    [
+     1996,
+     "Dec",
+     "Jul",
+     "low first"
+    ],
+    [
+     1997,
+     "Aug",
+     "Jan",
+     "low first"
+    ],
+    [
+     1998,
+     "Dec",
+     "Oct",
+     "low first"
+    ],
+    [
+     1999,
+     "Dec",
+     "Mar",
+     "low first"
+    ],
+    [
+     2000,
+     "Mar",
+     "Nov",
+     "high first"
+    ],
+    [
+     2001,
+     "Jan",
+     "Sep",
+     "high first"
+    ],
+    [
+     2002,
+     "Mar",
+     "Oct",
+     "high first"
+    ],
+    [
+     2003,
+     "Dec",
+     "Feb",
+     "low first"
+    ],
+    [
+     2004,
+     "Jan",
+     "Sep",
+     "high first"
+    ],
+    [
+     2005,
+     "Dec",
+     "Apr",
+     "low first"
+    ],
+    [
+     2006,
+     "Jan",
+     "Jul",
+     "high first"
+    ],
+    [
+     2007,
+     "Jul",
+     "Nov",
+     "high first"
+    ],
+    [
+     2008,
+     "May",
+     "Nov",
+     "high first"
+    ],
+    [
+     2009,
+     "Dec",
+     "Mar",
+     "low first"
+    ],
+    [
+     2010,
+     "Dec",
+     "Aug",
+     "low first"
+    ],
+    [
+     2011,
+     "Feb",
+     "Oct",
+     "high first"
+    ],
+    [
+     2012,
+     "Mar",
+     "Jul",
+     "high first"
+    ],
+    [
+     2013,
+     "Dec",
+     "Jan",
+     "low first"
+    ],
+    [
+     2014,
+     "Dec",
+     "Feb",
+     "low first"
+    ],
+    [
+     2015,
+     "Jun",
+     "Aug",
+     "high first"
+    ],
+    [
+     2016,
+     "Dec",
+     "Feb",
+     "low first"
+    ],
+    [
+     2017,
+     "Nov",
+     "Jan",
+     "low first"
+    ],
+    [
+     2018,
+     "Mar",
+     "Dec",
+     "high first"
+    ],
+    [
+     2019,
+     "Dec",
+     "Jan",
+     "low first"
+    ],
+    [
+     2020,
+     "Dec",
+     "Mar",
+     "low first"
+    ],
+    [
+     2021,
+     "Dec",
+     "Mar",
+     "low first"
+    ],
+    [
+     2022,
+     "Jan",
+     "Oct",
+     "high first"
+    ],
+    [
+     2023,
+     "Dec",
+     "Jan",
+     "low first"
+    ],
+    [
+     2024,
+     "Jul",
+     "Jan",
+     "low first"
+    ],
+    [
+     2025,
+     "Dec",
+     "Apr",
+     "low first"
+    ],
+    [
+     2026,
+     "Jun",
+     "Mar",
+     "low first"
+    ]
+   ]
+  },
+  "SOXL": {
+   "high_month": {
+    "Jan": 1,
+    "Feb": 1,
+    "Mar": 2,
+    "Apr": 1,
+    "May": 0,
+    "Jun": 2,
+    "Jul": 1,
+    "Aug": 0,
+    "Sep": 0,
+    "Oct": 1,
+    "Nov": 1,
+    "Dec": 7
+   },
+   "low_month": {
+    "Jan": 4,
+    "Feb": 2,
+    "Mar": 2,
+    "Apr": 1,
+    "May": 0,
+    "Jun": 0,
+    "Jul": 1,
+    "Aug": 3,
+    "Sep": 0,
+    "Oct": 2,
+    "Nov": 1,
+    "Dec": 1
+   },
+   "years": [
+    [
+     2010,
+     "Apr",
+     "Aug",
+     "high first"
+    ],
+    [
+     2011,
+     "Feb",
+     "Oct",
+     "high first"
+    ],
+    [
+     2012,
+     "Mar",
+     "Jul",
+     "high first"
+    ],
+    [
+     2013,
+     "Dec",
+     "Jan",
+     "low first"
+    ],
+    [
+     2014,
+     "Dec",
+     "Feb",
+     "low first"
+    ],
+    [
+     2015,
+     "Jun",
+     "Aug",
+     "high first"
+    ],
+    [
+     2016,
+     "Dec",
+     "Feb",
+     "low first"
+    ],
+    [
+     2017,
+     "Nov",
+     "Jan",
+     "low first"
+    ],
+    [
+     2018,
+     "Mar",
+     "Dec",
+     "high first"
+    ],
+    [
+     2019,
+     "Dec",
+     "Jan",
+     "low first"
+    ],
+    [
+     2020,
+     "Dec",
+     "Mar",
+     "low first"
+    ],
+    [
+     2021,
+     "Dec",
+     "Mar",
+     "low first"
+    ],
+    [
+     2022,
+     "Jan",
+     "Oct",
+     "high first"
+    ],
+    [
+     2023,
+     "Dec",
+     "Jan",
+     "low first"
+    ],
+    [
+     2024,
+     "Jul",
+     "Aug",
+     "high first"
+    ],
+    [
+     2025,
+     "Oct",
+     "Apr",
+     "low first"
+    ],
+    [
+     2026,
+     "Jun",
+     "Nov",
+     "high first"
+    ]
+   ]
+  }
+ },
+ "windows": [
+  {
+   "win": "Jan->Jan",
+   "months": 1,
+   "sox_94_09": {
+    "n": 15,
+    "win": 53.3,
+    "median": 1.2,
+    "avg": 4.7,
+    "worst": -12.0,
+    "worst_dd": -19.1,
+    "med_dd": -4.5
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 58.8,
+    "median": 3.7,
+    "avg": 2.0,
+    "worst": -13.2,
+    "worst_dd": -20.8,
+    "med_dd": -3.3
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 62.5,
+    "median": 8.4,
+    "avg": 8.6,
+    "worst": -35.4,
+    "worst_dd": -52.1,
+    "med_dd": -8.0
+   }
+  },
+  {
+   "win": "Jan->Feb",
+   "months": 2,
+   "sox_94_09": {
+    "n": 15,
+    "win": 60.0,
+    "median": 0.9,
+    "avg": 6.1,
+    "worst": -14.7,
+    "worst_dd": -19.1,
+    "med_dd": -6.0
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 70.6,
+    "median": 8.0,
+    "avg": 5.2,
+    "worst": -13.7,
+    "worst_dd": -20.8,
+    "med_dd": -3.4
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 75.0,
+    "median": 21.3,
+    "avg": 17.7,
+    "worst": -40.6,
+    "worst_dd": -54.3,
+    "med_dd": -10.5
+   }
+  },
+  {
+   "win": "Jan->Mar",
+   "months": 3,
+   "sox_94_09": {
+    "n": 15,
+    "win": 60.0,
+    "median": 4.0,
+    "avg": 7.3,
+    "worst": -15.7,
+    "worst_dd": -19.1,
+    "med_dd": -7.9
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 82.4,
+    "median": 5.4,
+    "avg": 6.0,
+    "worst": -19.4,
+    "worst_dd": -34.2,
+    "med_dd": -3.4
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 75.0,
+    "median": 16.7,
+    "avg": 17.3,
+    "worst": -66.7,
+    "worst_dd": -81.2,
+    "med_dd": -12.8
+   }
+  },
+  {
+   "win": "Jan->Apr",
+   "months": 4,
+   "sox_94_09": {
+    "n": 15,
+    "win": 80.0,
+    "median": 7.6,
+    "avg": 12.5,
+    "worst": -12.7,
+    "worst_dd": -21.3,
+    "med_dd": -7.9
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 64.7,
+    "median": 8.5,
+    "avg": 7.3,
+    "worst": -26.5,
+    "worst_dd": -34.2,
+    "med_dd": -3.4
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 62.5,
+    "median": 22.2,
+    "avg": 22.0,
+    "worst": -67.8,
+    "worst_dd": -81.2,
+    "med_dd": -12.8
+   }
+  },
+  {
+   "win": "Jan->May",
+   "months": 5,
+   "sox_94_09": {
+    "n": 15,
+    "win": 66.7,
+    "median": 3.8,
+    "avg": 12.5,
+    "worst": -8.8,
+    "worst_dd": -21.3,
+    "med_dd": -10.6
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 70.6,
+    "median": 9.4,
+    "avg": 12.6,
+    "worst": -22.0,
+    "worst_dd": -34.2,
+    "med_dd": -3.4
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 75.0,
+    "median": 21.6,
+    "avg": 44.3,
+    "worst": -64.0,
+    "worst_dd": -81.2,
+    "med_dd": -12.8
+   }
+  },
+  {
+   "win": "Jan->Jun",
+   "months": 6,
+   "sox_94_09": {
+    "n": 15,
+    "win": 53.3,
+    "median": 6.7,
+    "avg": 12.9,
+    "worst": -25.8,
+    "worst_dd": -31.3,
+    "med_dd": -11.9
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 76.5,
+    "median": 10.4,
+    "avg": 15.1,
+    "worst": -35.7,
+    "worst_dd": -36.7,
+    "med_dd": -5.5
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 68.8,
+    "median": 24.7,
+    "avg": 55.9,
+    "worst": -81.0,
+    "worst_dd": -82.0,
+    "med_dd": -17.3
+   }
+  },
+  {
+   "win": "Jan->Jul",
+   "months": 7,
+   "sox_94_09": {
+    "n": 15,
+    "win": 60.0,
+    "median": 6.2,
+    "avg": 14.8,
+    "worst": -36.6,
+    "worst_dd": -41.7,
+    "med_dd": -13.1
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 76.5,
+    "median": 14.5,
+    "avg": 15.1,
+    "worst": -25.3,
+    "worst_dd": -39.9,
+    "med_dd": -5.5
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 68.8,
+    "median": 42.2,
+    "avg": 39.6,
+    "worst": -71.2,
+    "worst_dd": -84.7,
+    "med_dd": -17.3
+   }
+  },
+  {
+   "win": "Jan->Aug",
+   "months": 8,
+   "sox_94_09": {
+    "n": 15,
+    "win": 53.3,
+    "median": 5.9,
+    "avg": 16.5,
+    "worst": -42.5,
+    "worst_dd": -45.8,
+    "med_dd": -13.1
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 76.5,
+    "median": 20.5,
+    "avg": 14.2,
+    "worst": -32.6,
+    "worst_dd": -39.9,
+    "med_dd": -5.5
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 68.8,
+    "median": 38.6,
+    "avg": 36.6,
+    "worst": -79.6,
+    "worst_dd": -84.7,
+    "med_dd": -19.3
+   }
+  },
+  {
+   "win": "Feb->Feb",
+   "months": 1,
+   "sox_94_09": {
+    "n": 15,
+    "win": 40.0,
+    "median": -2.4,
+    "avg": 2.0,
+    "worst": -26.1,
+    "worst_dd": -27.8,
+    "med_dd": -4.5
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 82.4,
+    "median": 2.3,
+    "avg": 2.8,
+    "worst": -5.0,
+    "worst_dd": -11.0,
+    "med_dd": -2.1
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 68.8,
+    "median": 6.6,
+    "avg": 7.3,
+    "worst": -17.0,
+    "worst_dd": -31.2,
+    "med_dd": -7.3
+   }
+  },
+  {
+   "win": "Feb->Mar",
+   "months": 2,
+   "sox_94_09": {
+    "n": 15,
+    "win": 53.3,
+    "median": 1.2,
+    "avg": 3.1,
+    "worst": -25.6,
+    "worst_dd": -29.6,
+    "med_dd": -8.4
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 64.7,
+    "median": 5.8,
+    "avg": 3.6,
+    "worst": -15.8,
+    "worst_dd": -31.2,
+    "med_dd": -3.2
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 62.5,
+    "median": 15.7,
+    "avg": 5.9,
+    "worst": -61.6,
+    "worst_dd": -78.3,
+    "med_dd": -16.2
+   }
+  },
+  {
+   "win": "Feb->Apr",
+   "months": 3,
+   "sox_94_09": {
+    "n": 15,
+    "win": 53.3,
+    "median": 7.1,
+    "avg": 8.2,
+    "worst": -13.8,
+    "worst_dd": -38.0,
+    "med_dd": -8.4
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 70.6,
+    "median": 5.2,
+    "avg": 4.7,
+    "worst": -16.7,
+    "worst_dd": -31.2,
+    "med_dd": -4.5
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 56.2,
+    "median": 8.9,
+    "avg": 7.4,
+    "worst": -51.5,
+    "worst_dd": -78.3,
+    "med_dd": -18.2
+   }
+  },
+  {
+   "win": "Feb->May",
+   "months": 4,
+   "sox_94_09": {
+    "n": 15,
+    "win": 60.0,
+    "median": 6.2,
+    "avg": 8.7,
+    "worst": -18.2,
+    "worst_dd": -38.0,
+    "med_dd": -10.3
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 76.5,
+    "median": 12.1,
+    "avg": 9.9,
+    "worst": -11.6,
+    "worst_dd": -31.2,
+    "med_dd": -6.1
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 56.2,
+    "median": 25.6,
+    "avg": 27.6,
+    "worst": -45.8,
+    "worst_dd": -78.3,
+    "med_dd": -23.1
+   }
+  },
+  {
+   "win": "Feb->Jun",
+   "months": 5,
+   "sox_94_09": {
+    "n": 15,
+    "win": 60.0,
+    "median": 3.7,
+    "avg": 8.5,
+    "worst": -30.7,
+    "worst_dd": -38.0,
+    "med_dd": -11.0
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 76.5,
+    "median": 12.7,
+    "avg": 12.0,
+    "worst": -27.1,
+    "worst_dd": -31.2,
+    "med_dd": -6.1
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 68.8,
+    "median": 24.7,
+    "avg": 35.9,
+    "worst": -71.4,
+    "worst_dd": -78.3,
+    "med_dd": -23.9
+   }
+  },
+  {
+   "win": "Feb->Jul",
+   "months": 6,
+   "sox_94_09": {
+    "n": 15,
+    "win": 53.3,
+    "median": 8.5,
+    "avg": 10.5,
+    "worst": -40.8,
+    "worst_dd": -45.5,
+    "med_dd": -14.4
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 76.5,
+    "median": 14.9,
+    "avg": 12.2,
+    "worst": -15.3,
+    "worst_dd": -31.9,
+    "med_dd": -6.1
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 62.5,
+    "median": 32.3,
+    "avg": 24.4,
+    "worst": -56.7,
+    "worst_dd": -78.3,
+    "med_dd": -23.9
+   }
+  },
+  {
+   "win": "Feb->Aug",
+   "months": 7,
+   "sox_94_09": {
+    "n": 15,
+    "win": 53.3,
+    "median": 8.1,
+    "avg": 12.3,
+    "worst": -46.3,
+    "worst_dd": -49.4,
+    "med_dd": -14.4
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 70.6,
+    "median": 16.5,
+    "avg": 11.3,
+    "worst": -23.6,
+    "worst_dd": -31.9,
+    "med_dd": -9.3
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 68.8,
+    "median": 24.4,
+    "avg": 23.0,
+    "worst": -69.4,
+    "worst_dd": -78.3,
+    "med_dd": -29.2
+   }
+  },
+  {
+   "win": "Feb->Sep",
+   "months": 8,
+   "sox_94_09": {
+    "n": 15,
+    "win": 60.0,
+    "median": 8.7,
+    "avg": 7.3,
+    "worst": -57.4,
+    "worst_dd": -58.6,
+    "med_dd": -17.8
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 76.5,
+    "median": 18.1,
+    "avg": 13.0,
+    "worst": -34.2,
+    "worst_dd": -34.2,
+    "med_dd": -9.3
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 68.8,
+    "median": 21.5,
+    "avg": 27.8,
+    "worst": -80.6,
+    "worst_dd": -80.9,
+    "med_dd": -29.2
+   }
+  },
+  {
+   "win": "Mar->Mar",
+   "months": 1,
+   "sox_94_09": {
+    "n": 15,
+    "win": 40.0,
+    "median": -0.6,
+    "avg": 1.6,
+    "worst": -5.6,
+    "worst_dd": -10.8,
+    "med_dd": -4.7
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 64.7,
+    "median": 2.2,
+    "avg": 0.3,
+    "worst": -12.6,
+    "worst_dd": -28.6,
+    "med_dd": -5.3
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 52.9,
+    "median": 4.9,
+    "avg": -2.7,
+    "worst": -56.4,
+    "worst_dd": -75.4,
+    "med_dd": -16.5
+   }
+  },
+  {
+   "win": "Mar->Apr",
+   "months": 2,
+   "sox_94_09": {
+    "n": 15,
+    "win": 73.3,
+    "median": 3.9,
+    "avg": 6.9,
+    "worst": -11.8,
+    "worst_dd": -25.3,
+    "med_dd": -6.8
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 52.9,
+    "median": 0.2,
+    "avg": 1.4,
+    "worst": -14.6,
+    "worst_dd": -29.7,
+    "med_dd": -8.4
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 41.2,
+    "median": -9.1,
+    "avg": -0.7,
+    "worst": -48.6,
+    "worst_dd": -75.4,
+    "med_dd": -24.1
+   }
+  },
+  {
+   "win": "Mar->May",
+   "months": 3,
+   "sox_94_09": {
+    "n": 15,
+    "win": 60.0,
+    "median": 8.9,
+    "avg": 7.6,
+    "worst": -18.0,
+    "worst_dd": -29.8,
+    "med_dd": -10.5
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 70.6,
+    "median": 4.1,
+    "avg": 6.5,
+    "worst": -13.5,
+    "worst_dd": -29.7,
+    "med_dd": -10.2
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 47.1,
+    "median": -2.4,
+    "avg": 16.9,
+    "worst": -39.0,
+    "worst_dd": -75.4,
+    "med_dd": -31.7
+   }
+  },
+  {
+   "win": "Mar->Jun",
+   "months": 4,
+   "sox_94_09": {
+    "n": 15,
+    "win": 53.3,
+    "median": 5.8,
+    "avg": 7.1,
+    "worst": -24.1,
+    "worst_dd": -29.8,
+    "med_dd": -10.5
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 64.7,
+    "median": 7.3,
+    "avg": 8.6,
+    "worst": -25.2,
+    "worst_dd": -29.7,
+    "med_dd": -10.2
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 58.8,
+    "median": 9.8,
+    "avg": 23.2,
+    "worst": -67.8,
+    "worst_dd": -75.4,
+    "med_dd": -31.9
+   }
+  },
+  {
+   "win": "Mar->Jul",
+   "months": 5,
+   "sox_94_09": {
+    "n": 15,
+    "win": 53.3,
+    "median": 6.5,
+    "avg": 9.0,
+    "worst": -35.2,
+    "worst_dd": -40.4,
+    "med_dd": -13.5
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 76.5,
+    "median": 9.5,
+    "avg": 8.9,
+    "worst": -15.8,
+    "worst_dd": -30.2,
+    "med_dd": -10.3
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 64.7,
+    "median": 6.0,
+    "avg": 13.3,
+    "worst": -51.3,
+    "worst_dd": -75.4,
+    "med_dd": -32.0
+   }
+  },
+  {
+   "win": "Mar->Aug",
+   "months": 6,
+   "sox_94_09": {
+    "n": 15,
+    "win": 60.0,
+    "median": 6.2,
+    "avg": 10.3,
+    "worst": -41.2,
+    "worst_dd": -44.6,
+    "med_dd": -13.5
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 70.6,
+    "median": 9.6,
+    "avg": 8.1,
+    "worst": -22.6,
+    "worst_dd": -30.2,
+    "med_dd": -10.5
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 58.8,
+    "median": 14.7,
+    "avg": 10.7,
+    "worst": -65.5,
+    "worst_dd": -75.4,
+    "med_dd": -32.3
+   }
+  },
+  {
+   "win": "Mar->Sep",
+   "months": 7,
+   "sox_94_09": {
+    "n": 15,
+    "win": 53.3,
+    "median": 1.2,
+    "avg": 5.5,
+    "worst": -53.4,
+    "worst_dd": -54.7,
+    "med_dd": -15.6
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 76.5,
+    "median": 14.1,
+    "avg": 9.7,
+    "worst": -32.5,
+    "worst_dd": -32.5,
+    "med_dd": -10.5
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 52.9,
+    "median": 16.6,
+    "avg": 16.7,
+    "worst": -78.2,
+    "worst_dd": -78.5,
+    "med_dd": -32.3
+   }
+  },
+  {
+   "win": "Mar->Oct",
+   "months": 8,
+   "sox_94_09": {
+    "n": 15,
+    "win": 40.0,
+    "median": -1.1,
+    "avg": 4.5,
+    "worst": -42.2,
+    "worst_dd": -59.0,
+    "med_dd": -25.0
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 70.6,
+    "median": 10.7,
+    "avg": 10.8,
+    "worst": -30.3,
+    "worst_dd": -38.9,
+    "med_dd": -10.6
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 58.8,
+    "median": 14.6,
+    "avg": 15.6,
+    "worst": -78.0,
+    "worst_dd": -84.7,
+    "med_dd": -44.8
+   }
+  },
+  {
+   "win": "Apr->Apr",
+   "months": 1,
+   "sox_94_09": {
+    "n": 15,
+    "win": 66.7,
+    "median": 5.8,
+    "avg": 5.3,
+    "worst": -11.7,
+    "worst_dd": -26.1,
+    "med_dd": -2.7
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 35.3,
+    "median": -1.0,
+    "avg": 1.3,
+    "worst": -15.5,
+    "worst_dd": -20.3,
+    "med_dd": -5.2
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 35.3,
+    "median": -7.9,
+    "avg": 4.5,
+    "worst": -43.1,
+    "worst_dd": -54.0,
+    "med_dd": -15.3
+   }
+  },
+  {
+   "win": "Apr->May",
+   "months": 2,
+   "sox_94_09": {
+    "n": 15,
+    "win": 73.3,
+    "median": 4.7,
+    "avg": 6.0,
+    "worst": -20.0,
+    "worst_dd": -30.5,
+    "med_dd": -5.8
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 64.7,
+    "median": 4.1,
+    "avg": 6.6,
+    "worst": -15.7,
+    "worst_dd": -20.3,
+    "med_dd": -7.1
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 64.7,
+    "median": 4.0,
+    "avg": 24.9,
+    "worst": -41.6,
+    "worst_dd": -54.8,
+    "med_dd": -22.0
+   }
+  },
+  {
+   "win": "Apr->Jun",
+   "months": 3,
+   "sox_94_09": {
+    "n": 15,
+    "win": 60.0,
+    "median": 7.0,
+    "avg": 5.4,
+    "worst": -34.9,
+    "worst_dd": -39.7,
+    "med_dd": -5.8
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 64.7,
+    "median": 2.9,
+    "avg": 8.8,
+    "worst": -26.0,
+    "worst_dd": -27.2,
+    "med_dd": -9.2
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 64.7,
+    "median": 4.7,
+    "avg": 33.5,
+    "worst": -66.4,
+    "worst_dd": -68.3,
+    "med_dd": -27.9
+   }
+  },
+  {
+   "win": "Apr->Jul",
+   "months": 4,
+   "sox_94_09": {
+    "n": 15,
+    "win": 53.3,
+    "median": 7.1,
+    "avg": 7.2,
+    "worst": -44.4,
+    "worst_dd": -48.9,
+    "med_dd": -9.9
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 70.6,
+    "median": 6.3,
+    "avg": 9.0,
+    "worst": -14.1,
+    "worst_dd": -30.9,
+    "med_dd": -9.2
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 64.7,
+    "median": 10.8,
+    "avg": 21.9,
+    "worst": -49.2,
+    "worst_dd": -73.0,
+    "med_dd": -27.9
+   }
+  },
+  {
+   "win": "Apr->Aug",
+   "months": 5,
+   "sox_94_09": {
+    "n": 15,
+    "win": 60.0,
+    "median": 3.2,
+    "avg": 8.4,
+    "worst": -49.6,
+    "worst_dd": -52.5,
+    "med_dd": -9.9
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 70.6,
+    "median": 6.4,
+    "avg": 8.3,
+    "worst": -22.5,
+    "worst_dd": -30.9,
+    "med_dd": -10.7
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 64.7,
+    "median": 14.0,
+    "avg": 21.0,
+    "worst": -64.0,
+    "worst_dd": -73.0,
+    "med_dd": -30.1
+   }
+  },
+  {
+   "win": "Apr->Sep",
+   "months": 6,
+   "sox_94_09": {
+    "n": 15,
+    "win": 53.3,
+    "median": 6.3,
+    "avg": 3.8,
+    "worst": -60.0,
+    "worst_dd": -61.1,
+    "med_dd": -14.7
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 70.6,
+    "median": 7.0,
+    "avg": 10.0,
+    "worst": -33.2,
+    "worst_dd": -33.2,
+    "med_dd": -10.7
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 58.8,
+    "median": 5.6,
+    "avg": 27.7,
+    "worst": -77.2,
+    "worst_dd": -77.5,
+    "med_dd": -30.1
+   }
+  },
+  {
+   "win": "Apr->Oct",
+   "months": 7,
+   "sox_94_09": {
+    "n": 15,
+    "win": 46.7,
+    "median": -0.6,
+    "avg": 2.9,
+    "worst": -50.4,
+    "worst_dd": -64.8,
+    "med_dd": -21.2
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 70.6,
+    "median": 8.3,
+    "avg": 11.2,
+    "worst": -31.0,
+    "worst_dd": -39.5,
+    "med_dd": -10.8
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 52.9,
+    "median": 19.0,
+    "avg": 26.9,
+    "worst": -77.1,
+    "worst_dd": -84.0,
+    "med_dd": -30.6
+   }
+  },
+  {
+   "win": "Apr->Nov",
+   "months": 8,
+   "sox_94_09": {
+    "n": 15,
+    "win": 53.3,
+    "median": 2.5,
+    "avg": 6.9,
+    "worst": -54.6,
+    "worst_dd": -64.8,
+    "med_dd": -21.2
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 70.6,
+    "median": 16.3,
+    "avg": 15.8,
+    "worst": -18.2,
+    "worst_dd": -39.5,
+    "med_dd": -10.8
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 52.9,
+    "median": 27.7,
+    "avg": 42.2,
+    "worst": -64.5,
+    "worst_dd": -84.0,
+    "med_dd": -44.9
+   }
+  },
+  {
+   "win": "May->May",
+   "months": 1,
+   "sox_94_09": {
+    "n": 16,
+    "win": 62.5,
+    "median": 3.0,
+    "avg": 0.7,
+    "worst": -17.9,
+    "worst_dd": -29.9,
+    "med_dd": -6.1
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 76.5,
+    "median": 7.7,
+    "avg": 5.1,
+    "worst": -17.5,
+    "worst_dd": -18.0,
+    "med_dd": -3.1
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 76.5,
+    "median": 25.3,
+    "avg": 16.0,
+    "worst": -45.4,
+    "worst_dd": -46.6,
+    "med_dd": -8.6
+   }
+  },
+  {
+   "win": "May->Jun",
+   "months": 2,
+   "sox_94_09": {
+    "n": 16,
+    "win": 50.0,
+    "median": 0.4,
+    "avg": 0.0,
+    "worst": -26.3,
+    "worst_dd": -31.8,
+    "med_dd": -7.3
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 64.7,
+    "median": 5.8,
+    "avg": 6.8,
+    "worst": -12.9,
+    "worst_dd": -18.0,
+    "med_dd": -3.1
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 64.7,
+    "median": 17.2,
+    "avg": 20.6,
+    "worst": -41.4,
+    "worst_dd": -46.6,
+    "med_dd": -8.6
+   }
+  },
+  {
+   "win": "May->Jul",
+   "months": 3,
+   "sox_94_09": {
+    "n": 16,
+    "win": 50.0,
+    "median": -2.7,
+    "avg": 1.5,
+    "worst": -37.1,
+    "worst_dd": -42.1,
+    "med_dd": -11.9
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 70.6,
+    "median": 7.7,
+    "avg": 7.6,
+    "worst": -14.1,
+    "worst_dd": -18.7,
+    "med_dd": -3.3
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 58.8,
+    "median": 17.7,
+    "avg": 19.5,
+    "worst": -39.1,
+    "worst_dd": -52.9,
+    "med_dd": -12.3
+   }
+  },
+  {
+   "win": "May->Aug",
+   "months": 4,
+   "sox_94_09": {
+    "n": 16,
+    "win": 50.0,
+    "median": -0.3,
+    "avg": 3.1,
+    "worst": -42.9,
+    "worst_dd": -46.2,
+    "med_dd": -12.7
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 64.7,
+    "median": 10.6,
+    "avg": 6.8,
+    "worst": -21.0,
+    "worst_dd": -27.8,
+    "med_dd": -3.3
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 58.8,
+    "median": 7.8,
+    "avg": 17.7,
+    "worst": -55.9,
+    "worst_dd": -65.7,
+    "med_dd": -26.3
+   }
+  },
+  {
+   "win": "May->Sep",
+   "months": 5,
+   "sox_94_09": {
+    "n": 16,
+    "win": 50.0,
+    "median": -3.7,
+    "avg": -1.3,
+    "worst": -54.7,
+    "worst_dd": -55.9,
+    "med_dd": -16.3
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 64.7,
+    "median": 10.8,
+    "avg": 8.0,
+    "worst": -24.8,
+    "worst_dd": -27.8,
+    "med_dd": -3.3
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 64.7,
+    "median": 18.9,
+    "avg": 21.5,
+    "worst": -62.9,
+    "worst_dd": -65.7,
+    "med_dd": -26.3
+   }
+  },
+  {
+   "win": "May->Oct",
+   "months": 6,
+   "sox_94_09": {
+    "n": 16,
+    "win": 43.8,
+    "median": -6.8,
+    "avg": -1.3,
+    "worst": -43.9,
+    "worst_dd": -60.2,
+    "med_dd": -16.3
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 64.7,
+    "median": 6.9,
+    "avg": 9.5,
+    "worst": -18.8,
+    "worst_dd": -28.8,
+    "med_dd": -6.5
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 52.9,
+    "median": 2.5,
+    "avg": 25.5,
+    "worst": -60.0,
+    "worst_dd": -72.1,
+    "med_dd": -32.5
+   }
+  },
+  {
+   "win": "May->Nov",
+   "months": 7,
+   "sox_94_09": {
+    "n": 16,
+    "win": 50.0,
+    "median": -0.2,
+    "avg": 2.1,
+    "worst": -54.2,
+    "worst_dd": -60.2,
+    "med_dd": -19.9
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 64.7,
+    "median": 9.3,
+    "avg": 14.3,
+    "worst": -17.2,
+    "worst_dd": -28.8,
+    "med_dd": -9.2
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 52.9,
+    "median": 14.5,
+    "avg": 41.2,
+    "worst": -68.1,
+    "worst_dd": -80.2,
+    "med_dd": -32.5
+   }
+  },
+  {
+   "win": "May->Dec",
+   "months": 8,
+   "sox_94_09": {
+    "n": 16,
+    "win": 50.0,
+    "median": -0.7,
+    "avg": 3.4,
+    "worst": -50.8,
+    "worst_dd": -60.2,
+    "med_dd": -19.9
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 68.8,
+    "median": 18.5,
+    "avg": 17.8,
+    "worst": -19.1,
+    "worst_dd": -28.8,
+    "med_dd": -7.8
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 62.5,
+    "median": 51.4,
+    "avg": 57.6,
+    "worst": -58.2,
+    "worst_dd": -72.1,
+    "med_dd": -30.5
+   }
+  },
+  {
+   "win": "Jun->Jun",
+   "months": 1,
+   "sox_94_09": {
+    "n": 16,
+    "win": 31.2,
+    "median": -2.1,
+    "avg": -0.7,
+    "worst": -17.8,
+    "worst_dd": -24.0,
+    "med_dd": -7.8
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 52.9,
+    "median": 4.2,
+    "avg": 1.4,
+    "worst": -18.0,
+    "worst_dd": -19.3,
+    "med_dd": -4.8
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 52.9,
+    "median": 9.3,
+    "avg": 3.3,
+    "worst": -48.2,
+    "worst_dd": -51.1,
+    "med_dd": -14.0
+   }
+  },
+  {
+   "win": "Jun->Jul",
+   "months": 2,
+   "sox_94_09": {
+    "n": 16,
+    "win": 56.2,
+    "median": 0.9,
+    "avg": 0.2,
+    "worst": -29.8,
+    "worst_dd": -35.4,
+    "med_dd": -9.1
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 58.8,
+    "median": 0.7,
+    "avg": 2.4,
+    "worst": -13.7,
+    "worst_dd": -23.4,
+    "med_dd": -6.5
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 52.9,
+    "median": 1.0,
+    "avg": 4.8,
+    "worst": -47.2,
+    "worst_dd": -58.4,
+    "med_dd": -19.8
+   }
+  },
+  {
+   "win": "Jun->Aug",
+   "months": 3,
+   "sox_94_09": {
+    "n": 16,
+    "win": 56.2,
+    "median": 6.2,
+    "avg": 1.5,
+    "worst": -36.3,
+    "worst_dd": -40.0,
+    "med_dd": -10.6
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 58.8,
+    "median": 1.8,
+    "avg": 1.5,
+    "worst": -18.8,
+    "worst_dd": -27.5,
+    "med_dd": -6.7
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 52.9,
+    "median": 2.8,
+    "avg": 2.5,
+    "worst": -51.8,
+    "worst_dd": -64.2,
+    "med_dd": -19.8
+   }
+  },
+  {
+   "win": "Jun->Sep",
+   "months": 4,
+   "sox_94_09": {
+    "n": 16,
+    "win": 50.0,
+    "median": 0.1,
+    "avg": -3.2,
+    "worst": -49.5,
+    "worst_dd": -50.9,
+    "med_dd": -12.4
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 52.9,
+    "median": 1.5,
+    "avg": 2.6,
+    "worst": -26.0,
+    "worst_dd": -27.5,
+    "med_dd": -6.7
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 52.9,
+    "median": 1.3,
+    "avg": 5.7,
+    "worst": -64.9,
+    "worst_dd": -65.4,
+    "med_dd": -20.1
+   }
+  },
+  {
+   "win": "Jun->Oct",
+   "months": 5,
+   "sox_94_09": {
+    "n": 16,
+    "win": 43.8,
+    "median": -2.2,
+    "avg": -2.9,
+    "worst": -42.3,
+    "worst_dd": -55.6,
+    "med_dd": -14.4
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 58.8,
+    "median": 5.2,
+    "avg": 4.3,
+    "worst": -23.5,
+    "worst_dd": -33.0,
+    "med_dd": -9.2
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 52.9,
+    "median": 4.4,
+    "avg": 11.4,
+    "worst": -64.6,
+    "worst_dd": -75.4,
+    "med_dd": -28.9
+   }
+  },
+  {
+   "win": "Jun->Nov",
+   "months": 6,
+   "sox_94_09": {
+    "n": 16,
+    "win": 56.2,
+    "median": 4.6,
+    "avg": 0.6,
+    "worst": -52.3,
+    "worst_dd": -59.7,
+    "med_dd": -17.5
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 64.7,
+    "median": 8.4,
+    "avg": 8.9,
+    "worst": -25.7,
+    "worst_dd": -36.0,
+    "med_dd": -9.2
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 64.7,
+    "median": 19.3,
+    "avg": 25.7,
+    "worst": -81.8,
+    "worst_dd": -88.7,
+    "med_dd": -28.9
+   }
+  },
+  {
+   "win": "Jun->Dec",
+   "months": 7,
+   "sox_94_09": {
+    "n": 16,
+    "win": 50.0,
+    "median": -3.0,
+    "avg": 2.1,
+    "worst": -48.9,
+    "worst_dd": -59.7,
+    "med_dd": -19.9
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 68.8,
+    "median": 14.2,
+    "avg": 13.2,
+    "worst": -18.8,
+    "worst_dd": -33.0,
+    "med_dd": -8.3
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 68.8,
+    "median": 40.7,
+    "avg": 42.0,
+    "worst": -61.5,
+    "worst_dd": -75.4,
+    "med_dd": -26.1
+   }
+  },
+  {
+   "win": "Jun->Jan",
+   "months": 8,
+   "sox_94_09": {
+    "n": 16,
+    "win": 43.8,
+    "median": -4.0,
+    "avg": 6.4,
+    "worst": -49.9,
+    "worst_dd": -59.7,
+    "med_dd": -25.9
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 68.8,
+    "median": 13.3,
+    "avg": 16.8,
+    "worst": -18.0,
+    "worst_dd": -33.0,
+    "med_dd": -8.3
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 68.8,
+    "median": 37.8,
+    "avg": 53.8,
+    "worst": -51.3,
+    "worst_dd": -75.4,
+    "med_dd": -26.1
+   }
+  },
+  {
+   "win": "Jul->Jul",
+   "months": 1,
+   "sox_94_09": {
+    "n": 16,
+    "win": 50.0,
+    "median": 0.8,
+    "avg": 0.6,
+    "worst": -14.6,
+    "worst_dd": -21.4,
+    "med_dd": -4.9
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 64.7,
+    "median": 1.7,
+    "avg": 1.3,
+    "worst": -17.5,
+    "worst_dd": -23.9,
+    "med_dd": -5.0
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 64.7,
+    "median": 2.7,
+    "avg": 3.2,
+    "worst": -51.8,
+    "worst_dd": -61.5,
+    "med_dd": -15.0
+   }
+  },
+  {
+   "win": "Jul->Aug",
+   "months": 2,
+   "sox_94_09": {
+    "n": 16,
+    "win": 56.2,
+    "median": 1.4,
+    "avg": 1.8,
+    "worst": -23.5,
+    "worst_dd": -27.0,
+    "med_dd": -8.7
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 52.9,
+    "median": 1.1,
+    "avg": 0.2,
+    "worst": -15.9,
+    "worst_dd": -23.9,
+    "med_dd": -7.4
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 52.9,
+    "median": 3.4,
+    "avg": -1.4,
+    "worst": -52.6,
+    "worst_dd": -61.5,
+    "med_dd": -21.4
+   }
+  },
+  {
+   "win": "Jul->Sep",
+   "months": 3,
+   "sox_94_09": {
+    "n": 16,
+    "win": 56.2,
+    "median": 3.0,
+    "avg": -2.7,
+    "worst": -40.1,
+    "worst_dd": -44.9,
+    "med_dd": -10.1
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 52.9,
+    "median": 0.0,
+    "avg": 1.1,
+    "worst": -17.6,
+    "worst_dd": -23.9,
+    "med_dd": -7.4
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 47.1,
+    "median": -0.2,
+    "avg": 0.2,
+    "worst": -50.1,
+    "worst_dd": -61.5,
+    "med_dd": -22.2
+   }
+  },
+  {
+   "win": "Jul->Oct",
+   "months": 4,
+   "sox_94_09": {
+    "n": 16,
+    "win": 56.2,
+    "median": 3.4,
+    "avg": -2.3,
+    "worst": -35.0,
+    "worst_dd": -47.2,
+    "med_dd": -11.9
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 52.9,
+    "median": 0.4,
+    "avg": 2.8,
+    "worst": -22.1,
+    "worst_dd": -23.9,
+    "med_dd": -10.6
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 47.1,
+    "median": -3.0,
+    "avg": 4.8,
+    "worst": -67.6,
+    "worst_dd": -70.4,
+    "med_dd": -29.0
+   }
+  },
+  {
+   "win": "Jul->Nov",
+   "months": 5,
+   "sox_94_09": {
+    "n": 16,
+    "win": 50.0,
+    "median": 2.4,
+    "avg": 1.8,
+    "worst": -52.9,
+    "worst_dd": -54.7,
+    "med_dd": -17.0
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 64.7,
+    "median": 8.6,
+    "avg": 7.4,
+    "worst": -31.2,
+    "worst_dd": -40.7,
+    "med_dd": -10.6
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 58.8,
+    "median": 18.5,
+    "avg": 19.1,
+    "worst": -83.3,
+    "worst_dd": -89.6,
+    "med_dd": -29.0
+   }
+  },
+  {
+   "win": "Jul->Dec",
+   "months": 6,
+   "sox_94_09": {
+    "n": 16,
+    "win": 50.0,
+    "median": -2.5,
+    "avg": 2.8,
+    "worst": -49.4,
+    "worst_dd": -54.7,
+    "med_dd": -20.8
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 68.8,
+    "median": 13.5,
+    "avg": 11.6,
+    "worst": -11.4,
+    "worst_dd": -21.6,
+    "med_dd": -9.3
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 62.5,
+    "median": 35.4,
+    "avg": 31.9,
+    "worst": -50.4,
+    "worst_dd": -57.6,
+    "med_dd": -27.1
+   }
+  },
+  {
+   "win": "Jul->Jan",
+   "months": 7,
+   "sox_94_09": {
+    "n": 16,
+    "win": 50.0,
+    "median": -0.8,
+    "avg": 7.1,
+    "worst": -43.4,
+    "worst_dd": -54.7,
+    "med_dd": -23.4
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 75.0,
+    "median": 14.0,
+    "avg": 15.3,
+    "worst": -10.8,
+    "worst_dd": -21.6,
+    "med_dd": -9.3
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 75.0,
+    "median": 22.3,
+    "avg": 44.1,
+    "worst": -51.0,
+    "worst_dd": -57.6,
+    "med_dd": -27.1
+   }
+  },
+  {
+   "win": "Jul->Feb",
+   "months": 8,
+   "sox_94_09": {
+    "n": 16,
+    "win": 56.2,
+    "median": 5.4,
+    "avg": 11.1,
+    "worst": -52.5,
+    "worst_dd": -54.7,
+    "med_dd": -23.4
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 87.5,
+    "median": 14.9,
+    "avg": 18.7,
+    "worst": -12.9,
+    "worst_dd": -21.6,
+    "med_dd": -9.3
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 68.8,
+    "median": 30.9,
+    "avg": 56.0,
+    "worst": -58.8,
+    "worst_dd": -61.9,
+    "med_dd": -28.7
+   }
+  },
+  {
+   "win": "Aug->Aug",
+   "months": 1,
+   "sox_94_09": {
+    "n": 16,
+    "win": 56.2,
+    "median": 1.3,
+    "avg": 1.0,
+    "worst": -24.2,
+    "worst_dd": -24.2,
+    "med_dd": -6.1
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 58.8,
+    "median": 0.9,
+    "avg": -1.0,
+    "worst": -12.8,
+    "worst_dd": -16.9,
+    "med_dd": -6.5
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 52.9,
+    "median": 3.0,
+    "avg": -3.9,
+    "worst": -35.9,
+    "worst_dd": -46.0,
+    "med_dd": -17.8
+   }
+  },
+  {
+   "win": "Aug->Sep",
+   "months": 2,
+   "sox_94_09": {
+    "n": 16,
+    "win": 56.2,
+    "median": 0.1,
+    "avg": -4.0,
+    "worst": -39.7,
+    "worst_dd": -44.5,
+    "med_dd": -6.5
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 52.9,
+    "median": 0.6,
+    "avg": 0.1,
+    "worst": -21.6,
+    "worst_dd": -21.6,
+    "med_dd": -6.5
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 47.1,
+    "median": -2.1,
+    "avg": -1.2,
+    "worst": -54.2,
+    "worst_dd": -54.8,
+    "med_dd": -17.8
+   }
+  },
+  {
+   "win": "Aug->Oct",
+   "months": 3,
+   "sox_94_09": {
+    "n": 16,
+    "win": 37.5,
+    "median": -4.8,
+    "avg": -3.2,
+    "worst": -29.7,
+    "worst_dd": -44.5,
+    "med_dd": -14.4
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 58.8,
+    "median": 2.6,
+    "avg": 1.6,
+    "worst": -19.0,
+    "worst_dd": -29.0,
+    "med_dd": -8.3
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 58.8,
+    "median": 5.4,
+    "avg": 1.6,
+    "worst": -53.9,
+    "worst_dd": -67.9,
+    "med_dd": -29.2
+   }
+  },
+  {
+   "win": "Aug->Nov",
+   "months": 4,
+   "sox_94_09": {
+    "n": 16,
+    "win": 62.5,
+    "median": 1.9,
+    "avg": 1.1,
+    "worst": -46.0,
+    "worst_dd": -50.8,
+    "med_dd": -17.6
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 58.8,
+    "median": 5.9,
+    "avg": 5.8,
+    "worst": -14.6,
+    "worst_dd": -29.0,
+    "med_dd": -10.3
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 58.8,
+    "median": 16.6,
+    "avg": 12.0,
+    "worst": -62.7,
+    "worst_dd": -76.8,
+    "med_dd": -29.2
+   }
+  },
+  {
+   "win": "Aug->Dec",
+   "months": 5,
+   "sox_94_09": {
+    "n": 16,
+    "win": 56.2,
+    "median": 2.5,
+    "avg": 2.0,
+    "worst": -42.0,
+    "worst_dd": -50.8,
+    "med_dd": -17.6
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 68.8,
+    "median": 12.0,
+    "avg": 8.8,
+    "worst": -15.5,
+    "worst_dd": -29.0,
+    "med_dd": -9.9
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 68.8,
+    "median": 36.8,
+    "avg": 22.7,
+    "worst": -49.8,
+    "worst_dd": -67.9,
+    "med_dd": -28.2
+   }
+  },
+  {
+   "win": "Aug->Jan",
+   "months": 6,
+   "sox_94_09": {
+    "n": 16,
+    "win": 50.0,
+    "median": 0.5,
+    "avg": 6.4,
+    "worst": -38.9,
+    "worst_dd": -50.8,
+    "med_dd": -22.1
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 75.0,
+    "median": 8.6,
+    "avg": 12.3,
+    "worst": -7.0,
+    "worst_dd": -29.0,
+    "med_dd": -9.9
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 62.5,
+    "median": 18.3,
+    "avg": 32.5,
+    "worst": -35.4,
+    "worst_dd": -67.9,
+    "med_dd": -28.2
+   }
+  },
+  {
+   "win": "Aug->Feb",
+   "months": 7,
+   "sox_94_09": {
+    "n": 16,
+    "win": 56.2,
+    "median": 7.6,
+    "avg": 10.1,
+    "worst": -45.5,
+    "worst_dd": -50.8,
+    "med_dd": -22.1
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 81.2,
+    "median": 13.9,
+    "avg": 15.5,
+    "worst": -7.3,
+    "worst_dd": -29.0,
+    "med_dd": -9.9
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 68.8,
+    "median": 43.8,
+    "avg": 43.2,
+    "worst": -45.7,
+    "worst_dd": -67.9,
+    "med_dd": -29.7
+   }
+  },
+  {
+   "win": "Aug->Mar",
+   "months": 8,
+   "sox_94_09": {
+    "n": 16,
+    "win": 56.2,
+    "median": 2.7,
+    "avg": 11.5,
+    "worst": -45.2,
+    "worst_dd": -50.8,
+    "med_dd": -22.1
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 87.5,
+    "median": 13.7,
+    "avg": 15.6,
+    "worst": -17.0,
+    "worst_dd": -29.0,
+    "med_dd": -11.9
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 68.8,
+    "median": 39.2,
+    "avg": 37.4,
+    "worst": -61.8,
+    "worst_dd": -68.5,
+    "med_dd": -38.2
+   }
+  },
+  {
+   "win": "Sep->Sep",
+   "months": 1,
+   "sox_94_09": {
+    "n": 16,
+    "win": 50.0,
+    "median": 0.2,
+    "avg": -4.6,
+    "worst": -33.6,
+    "worst_dd": -38.9,
+    "med_dd": -5.3
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 52.9,
+    "median": 1.2,
+    "avg": 1.5,
+    "worst": -11.6,
+    "worst_dd": -11.6,
+    "med_dd": -5.1
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 47.1,
+    "median": -0.1,
+    "avg": 3.9,
+    "worst": -31.8,
+    "worst_dd": -32.7,
+    "med_dd": -15.3
+   }
+  },
+  {
+   "win": "Sep->Oct",
+   "months": 2,
+   "sox_94_09": {
+    "n": 16,
+    "win": 43.8,
+    "median": -2.3,
+    "avg": -3.4,
+    "worst": -35.7,
+    "worst_dd": -47.8,
+    "med_dd": -11.4
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 52.9,
+    "median": 0.6,
+    "avg": 3.3,
+    "worst": -13.9,
+    "worst_dd": -19.9,
+    "med_dd": -7.6
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 52.9,
+    "median": 0.9,
+    "avg": 8.3,
+    "worst": -39.2,
+    "worst_dd": -52.2,
+    "med_dd": -23.4
+   }
+  },
+  {
+   "win": "Sep->Nov",
+   "months": 3,
+   "sox_94_09": {
+    "n": 16,
+    "win": 62.5,
+    "median": 2.1,
+    "avg": 1.4,
+    "worst": -53.4,
+    "worst_dd": -55.2,
+    "med_dd": -12.9
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 76.5,
+    "median": 9.6,
+    "avg": 7.5,
+    "worst": -16.4,
+    "worst_dd": -28.0,
+    "med_dd": -7.7
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 70.6,
+    "median": 29.2,
+    "avg": 18.9,
+    "worst": -62.7,
+    "worst_dd": -76.8,
+    "med_dd": -23.4
+   }
+  },
+  {
+   "win": "Sep->Dec",
+   "months": 4,
+   "sox_94_09": {
+    "n": 16,
+    "win": 56.2,
+    "median": 2.6,
+    "avg": 2.4,
+    "worst": -50.0,
+    "worst_dd": -55.2,
+    "med_dd": -12.9
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 75.0,
+    "median": 12.6,
+    "avg": 10.7,
+    "worst": -17.2,
+    "worst_dd": -23.6,
+    "med_dd": -7.7
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 68.8,
+    "median": 34.4,
+    "avg": 30.1,
+    "worst": -49.4,
+    "worst_dd": -59.8,
+    "med_dd": -23.1
+   }
+  },
+  {
+   "win": "Sep->Jan",
+   "months": 5,
+   "sox_94_09": {
+    "n": 16,
+    "win": 56.2,
+    "median": 2.8,
+    "avg": 7.0,
+    "worst": -41.0,
+    "worst_dd": -55.2,
+    "med_dd": -12.9
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 87.5,
+    "median": 14.5,
+    "avg": 14.3,
+    "worst": -8.9,
+    "worst_dd": -23.6,
+    "med_dd": -7.9
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 75.0,
+    "median": 32.4,
+    "avg": 41.4,
+    "worst": -35.4,
+    "worst_dd": -59.8,
+    "med_dd": -26.0
+   }
+  },
+  {
+   "win": "Sep->Feb",
+   "months": 6,
+   "sox_94_09": {
+    "n": 16,
+    "win": 56.2,
+    "median": 7.8,
+    "avg": 10.1,
+    "worst": -53.1,
+    "worst_dd": -55.2,
+    "med_dd": -12.9
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 81.2,
+    "median": 16.7,
+    "avg": 17.6,
+    "worst": -5.8,
+    "worst_dd": -23.6,
+    "med_dd": -7.9
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 81.2,
+    "median": 42.1,
+    "avg": 52.4,
+    "worst": -37.9,
+    "worst_dd": -59.8,
+    "med_dd": -27.7
+   }
+  },
+  {
+   "win": "Sep->Mar",
+   "months": 7,
+   "sox_94_09": {
+    "n": 16,
+    "win": 62.5,
+    "median": 5.7,
+    "avg": 11.6,
+    "worst": -52.7,
+    "worst_dd": -55.3,
+    "med_dd": -12.9
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 81.2,
+    "median": 20.9,
+    "avg": 17.7,
+    "worst": -15.6,
+    "worst_dd": -23.6,
+    "med_dd": -10.6
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 75.0,
+    "median": 46.3,
+    "avg": 46.7,
+    "worst": -56.3,
+    "worst_dd": -64.2,
+    "med_dd": -30.6
+   }
+  },
+  {
+   "win": "Sep->Apr",
+   "months": 8,
+   "sox_94_09": {
+    "n": 16,
+    "win": 56.2,
+    "median": 6.6,
+    "avg": 15.4,
+    "worst": -42.5,
+    "worst_dd": -60.6,
+    "med_dd": -12.9
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 87.5,
+    "median": 15.4,
+    "avg": 19.6,
+    "worst": -16.4,
+    "worst_dd": -33.0,
+    "med_dd": -10.6
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 81.2,
+    "median": 26.4,
+    "avg": 58.5,
+    "worst": -66.7,
+    "worst_dd": -80.2,
+    "med_dd": -30.6
+   }
+  },
+  {
+   "win": "Oct->Oct",
+   "months": 1,
+   "sox_94_09": {
+    "n": 16,
+    "win": 56.2,
+    "median": 0.6,
+    "avg": 1.6,
+    "worst": -21.9,
+    "worst_dd": -34.0,
+    "med_dd": -10.1
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 58.8,
+    "median": 1.8,
+    "avg": 1.4,
+    "worst": -15.5,
+    "worst_dd": -18.3,
+    "med_dd": -4.4
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 47.1,
+    "median": -1.9,
+    "avg": 3.0,
+    "worst": -48.1,
+    "worst_dd": -52.7,
+    "med_dd": -13.3
+   }
+  },
+  {
+   "win": "Oct->Nov",
+   "months": 2,
+   "sox_94_09": {
+    "n": 16,
+    "win": 62.5,
+    "median": 6.4,
+    "avg": 6.5,
+    "worst": -36.9,
+    "worst_dd": -45.4,
+    "med_dd": -11.9
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 76.5,
+    "median": 8.3,
+    "avg": 5.9,
+    "worst": -25.4,
+    "worst_dd": -35.7,
+    "med_dd": -4.4
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 76.5,
+    "median": 20.7,
+    "avg": 15.8,
+    "worst": -73.3,
+    "worst_dd": -83.4,
+    "med_dd": -16.0
+   }
+  },
+  {
+   "win": "Oct->Dec",
+   "months": 3,
+   "sox_94_09": {
+    "n": 16,
+    "win": 68.8,
+    "median": 9.5,
+    "avg": 7.0,
+    "worst": -32.3,
+    "worst_dd": -45.4,
+    "med_dd": -11.9
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 87.5,
+    "median": 8.6,
+    "avg": 9.4,
+    "worst": -15.7,
+    "worst_dd": -22.2,
+    "med_dd": -4.4
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 81.2,
+    "median": 23.5,
+    "avg": 26.1,
+    "worst": -46.4,
+    "worst_dd": -57.4,
+    "med_dd": -14.6
+   }
+  },
+  {
+   "win": "Oct->Jan",
+   "months": 4,
+   "sox_94_09": {
+    "n": 16,
+    "win": 62.5,
+    "median": 6.7,
+    "avg": 11.7,
+    "worst": -32.1,
+    "worst_dd": -45.4,
+    "med_dd": -11.9
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 87.5,
+    "median": 13.4,
+    "avg": 12.9,
+    "worst": -7.2,
+    "worst_dd": -22.2,
+    "med_dd": -5.0
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 81.2,
+    "median": 39.9,
+    "avg": 36.2,
+    "worst": -31.5,
+    "worst_dd": -57.4,
+    "med_dd": -18.0
+   }
+  },
+  {
+   "win": "Oct->Feb",
+   "months": 5,
+   "sox_94_09": {
+    "n": 16,
+    "win": 68.8,
+    "median": 11.8,
+    "avg": 14.7,
+    "worst": -36.4,
+    "worst_dd": -45.4,
+    "med_dd": -11.9
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 87.5,
+    "median": 15.2,
+    "avg": 16.2,
+    "worst": -8.0,
+    "worst_dd": -22.2,
+    "med_dd": -5.0
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 87.5,
+    "median": 46.8,
+    "avg": 47.6,
+    "worst": -37.7,
+    "worst_dd": -57.4,
+    "med_dd": -19.9
+   }
+  },
+  {
+   "win": "Oct->Mar",
+   "months": 6,
+   "sox_94_09": {
+    "n": 16,
+    "win": 68.8,
+    "median": 10.4,
+    "avg": 16.8,
+    "worst": -36.0,
+    "worst_dd": -45.4,
+    "med_dd": -11.9
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 87.5,
+    "median": 16.6,
+    "avg": 16.6,
+    "worst": -17.5,
+    "worst_dd": -22.2,
+    "med_dd": -7.9
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 75.0,
+    "median": 40.9,
+    "avg": 45.4,
+    "worst": -56.1,
+    "worst_dd": -69.1,
+    "med_dd": -25.7
+   }
+  },
+  {
+   "win": "Oct->Apr",
+   "months": 7,
+   "sox_94_09": {
+    "n": 16,
+    "win": 68.8,
+    "median": 8.5,
+    "avg": 20.5,
+    "worst": -25.1,
+    "worst_dd": -46.7,
+    "med_dd": -11.9
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 87.5,
+    "median": 16.5,
+    "avg": 17.8,
+    "worst": -18.3,
+    "worst_dd": -34.6,
+    "med_dd": -8.4
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 81.2,
+    "median": 51.5,
+    "avg": 48.9,
+    "worst": -66.6,
+    "worst_dd": -80.1,
+    "med_dd": -25.7
+   }
+  },
+  {
+   "win": "Oct->May",
+   "months": 8,
+   "sox_94_09": {
+    "n": 16,
+    "win": 62.5,
+    "median": 10.3,
+    "avg": 20.6,
+    "worst": -32.0,
+    "worst_dd": -46.7,
+    "med_dd": -11.9
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 81.2,
+    "median": 19.9,
+    "avg": 24.8,
+    "worst": -8.1,
+    "worst_dd": -34.6,
+    "med_dd": -8.4
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 75.0,
+    "median": 60.5,
+    "avg": 82.3,
+    "worst": -55.5,
+    "worst_dd": -80.1,
+    "med_dd": -25.7
+   }
+  },
+  {
+   "win": "Nov->Nov",
+   "months": 1,
+   "sox_94_09": {
+    "n": 16,
+    "win": 62.5,
+    "median": 4.4,
+    "avg": 3.4,
+    "worst": -27.6,
+    "worst_dd": -30.4,
+    "med_dd": -3.0
+   },
+   "sox_10_26": {
+    "n": 17,
+    "win": 70.6,
+    "median": 2.4,
+    "avg": 4.0,
+    "worst": -12.3,
+    "worst_dd": -24.5,
+    "med_dd": -3.2
+   },
+   "soxl_10_26": {
+    "n": 17,
+    "win": 70.6,
+    "median": 5.6,
+    "avg": 11.0,
+    "worst": -50.2,
+    "worst_dd": -69.0,
+    "med_dd": -10.0
+   }
+  },
+  {
+   "win": "Nov->Dec",
+   "months": 2,
+   "sox_94_09": {
+    "n": 16,
+    "win": 56.2,
+    "median": 2.0,
+    "avg": 4.1,
+    "worst": -22.3,
+    "worst_dd": -30.4,
+    "med_dd": -3.2
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 68.8,
+    "median": 5.0,
+    "avg": 6.6,
+    "worst": -4.6,
+    "worst_dd": -16.1,
+    "med_dd": -3.4
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 62.5,
+    "median": 14.5,
+    "avg": 19.7,
+    "worst": -18.0,
+    "worst_dd": -43.2,
+    "med_dd": -10.3
+   }
+  },
+  {
+   "win": "Nov->Jan",
+   "months": 3,
+   "sox_94_09": {
+    "n": 16,
+    "win": 43.8,
+    "median": -0.7,
+    "avg": 8.5,
+    "worst": -26.7,
+    "worst_dd": -35.7,
+    "med_dd": -6.5
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 93.8,
+    "median": 8.0,
+    "avg": 10.0,
+    "worst": -7.4,
+    "worst_dd": -16.1,
+    "med_dd": -4.5
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 81.2,
+    "median": 19.9,
+    "avg": 29.0,
+    "worst": -24.6,
+    "worst_dd": -43.2,
+    "med_dd": -16.1
+   }
+  },
+  {
+   "win": "Nov->Feb",
+   "months": 4,
+   "sox_94_09": {
+    "n": 16,
+    "win": 75.0,
+    "median": 5.4,
+    "avg": 11.1,
+    "worst": -27.0,
+    "worst_dd": -35.7,
+    "med_dd": -6.5
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 81.2,
+    "median": 11.5,
+    "avg": 13.3,
+    "worst": -6.2,
+    "worst_dd": -16.7,
+    "med_dd": -5.5
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 81.2,
+    "median": 33.7,
+    "avg": 41.6,
+    "worst": -25.7,
+    "worst_dd": -45.5,
+    "med_dd": -17.8
+   }
+  },
+  {
+   "win": "Nov->Mar",
+   "months": 5,
+   "sox_94_09": {
+    "n": 16,
+    "win": 62.5,
+    "median": 1.5,
+    "avg": 12.9,
+    "worst": -30.9,
+    "worst_dd": -35.7,
+    "med_dd": -7.7
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 81.2,
+    "median": 15.4,
+    "avg": 13.8,
+    "worst": -14.3,
+    "worst_dd": -26.0,
+    "med_dd": -6.8
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 68.8,
+    "median": 40.7,
+    "avg": 40.9,
+    "worst": -53.4,
+    "worst_dd": -73.7,
+    "med_dd": -21.3
+   }
+  },
+  {
+   "win": "Nov->Apr",
+   "months": 6,
+   "sox_94_09": {
+    "n": 16,
+    "win": 68.8,
+    "median": 10.8,
+    "avg": 17.2,
+    "worst": -19.1,
+    "worst_dd": -38.8,
+    "med_dd": -8.4
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 75.0,
+    "median": 16.9,
+    "avg": 14.8,
+    "worst": -15.6,
+    "worst_dd": -32.0,
+    "med_dd": -6.8
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 68.8,
+    "median": 47.0,
+    "avg": 41.6,
+    "worst": -60.1,
+    "worst_dd": -76.3,
+    "med_dd": -21.8
+   }
+  },
+  {
+   "win": "Nov->May",
+   "months": 7,
+   "sox_94_09": {
+    "n": 16,
+    "win": 68.8,
+    "median": 7.0,
+    "avg": 16.8,
+    "worst": -19.3,
+    "worst_dd": -38.8,
+    "med_dd": -8.4
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 81.2,
+    "median": 17.0,
+    "avg": 21.3,
+    "worst": -10.4,
+    "worst_dd": -32.0,
+    "med_dd": -6.8
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 75.0,
+    "median": 49.5,
+    "avg": 68.6,
+    "worst": -48.0,
+    "worst_dd": -76.3,
+    "med_dd": -21.8
+   }
+  },
+  {
+   "win": "Nov->Jun",
+   "months": 8,
+   "sox_94_09": {
+    "n": 16,
+    "win": 62.5,
+    "median": 5.7,
+    "avg": 17.6,
+    "worst": -31.4,
+    "worst_dd": -38.8,
+    "med_dd": -10.0
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 93.8,
+    "median": 20.1,
+    "avg": 24.4,
+    "worst": -26.1,
+    "worst_dd": -32.0,
+    "med_dd": -6.8
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 68.8,
+    "median": 33.9,
+    "avg": 80.0,
+    "worst": -72.5,
+    "worst_dd": -76.3,
+    "med_dd": -21.8
+   }
+  },
+  {
+   "win": "Dec->Dec",
+   "months": 1,
+   "sox_94_09": {
+    "n": 16,
+    "win": 56.2,
+    "median": 0.9,
+    "avg": 0.8,
+    "worst": -22.6,
+    "worst_dd": -23.5,
+    "med_dd": -3.1
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 68.8,
+    "median": 1.6,
+    "avg": 1.0,
+    "worst": -10.6,
+    "worst_dd": -16.6,
+    "med_dd": -4.0
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 62.5,
+    "median": 3.1,
+    "avg": 2.5,
+    "worst": -31.1,
+    "worst_dd": -43.2,
+    "med_dd": -11.5
+   }
+  },
+  {
+   "win": "Dec->Jan",
+   "months": 2,
+   "sox_94_09": {
+    "n": 16,
+    "win": 56.2,
+    "median": 0.8,
+    "avg": 4.9,
+    "worst": -27.3,
+    "worst_dd": -30.0,
+    "med_dd": -6.0
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 75.0,
+    "median": 5.6,
+    "avg": 4.4,
+    "worst": -10.6,
+    "worst_dd": -19.2,
+    "med_dd": -4.2
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 68.8,
+    "median": 15.2,
+    "avg": 11.7,
+    "worst": -34.0,
+    "worst_dd": -51.0,
+    "med_dd": -13.4
+   }
+  },
+  {
+   "win": "Dec->Feb",
+   "months": 3,
+   "sox_94_09": {
+    "n": 16,
+    "win": 62.5,
+    "median": 2.9,
+    "avg": 6.8,
+    "worst": -20.3,
+    "worst_dd": -30.8,
+    "med_dd": -6.0
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 75.0,
+    "median": 9.1,
+    "avg": 7.4,
+    "worst": -12.0,
+    "worst_dd": -19.2,
+    "med_dd": -5.0
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 75.0,
+    "median": 25.2,
+    "avg": 21.4,
+    "worst": -39.3,
+    "worst_dd": -53.3,
+    "med_dd": -18.0
+   }
+  },
+  {
+   "win": "Dec->Mar",
+   "months": 4,
+   "sox_94_09": {
+    "n": 16,
+    "win": 62.5,
+    "median": 2.4,
+    "avg": 8.7,
+    "worst": -22.8,
+    "worst_dd": -30.8,
+    "med_dd": -6.0
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 75.0,
+    "median": 9.8,
+    "avg": 7.7,
+    "worst": -13.9,
+    "worst_dd": -28.3,
+    "med_dd": -5.0
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 75.0,
+    "median": 24.4,
+    "avg": 19.2,
+    "worst": -57.2,
+    "worst_dd": -75.8,
+    "med_dd": -18.0
+   }
+  },
+  {
+   "win": "Dec->Apr",
+   "months": 5,
+   "sox_94_09": {
+    "n": 16,
+    "win": 68.8,
+    "median": 7.1,
+    "avg": 13.6,
+    "worst": -16.2,
+    "worst_dd": -30.8,
+    "med_dd": -6.7
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 75.0,
+    "median": 11.8,
+    "avg": 9.1,
+    "worst": -25.1,
+    "worst_dd": -31.6,
+    "med_dd": -5.0
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 62.5,
+    "median": 30.1,
+    "avg": 24.6,
+    "worst": -67.1,
+    "worst_dd": -75.8,
+    "med_dd": -18.6
+   }
+  },
+  {
+   "win": "Dec->May",
+   "months": 6,
+   "sox_94_09": {
+    "n": 16,
+    "win": 68.8,
+    "median": 2.2,
+    "avg": 12.9,
+    "worst": -10.8,
+    "worst_dd": -30.8,
+    "med_dd": -9.4
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 81.2,
+    "median": 10.1,
+    "avg": 15.3,
+    "worst": -20.5,
+    "worst_dd": -31.6,
+    "med_dd": -5.0
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 68.8,
+    "median": 25.5,
+    "avg": 51.1,
+    "worst": -63.2,
+    "worst_dd": -75.8,
+    "med_dd": -18.6
+   }
+  },
+  {
+   "win": "Dec->Jun",
+   "months": 7,
+   "sox_94_09": {
+    "n": 16,
+    "win": 50.0,
+    "median": 1.5,
+    "avg": 13.4,
+    "worst": -25.3,
+    "worst_dd": -30.9,
+    "med_dd": -12.6
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 87.5,
+    "median": 15.0,
+    "avg": 18.4,
+    "worst": -34.4,
+    "worst_dd": -35.5,
+    "med_dd": -5.0
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 62.5,
+    "median": 14.7,
+    "avg": 62.4,
+    "worst": -80.6,
+    "worst_dd": -81.6,
+    "med_dd": -18.6
+   }
+  },
+  {
+   "win": "Dec->Jul",
+   "months": 8,
+   "sox_94_09": {
+    "n": 16,
+    "win": 62.5,
+    "median": 7.7,
+    "avg": 15.5,
+    "worst": -36.2,
+    "worst_dd": -41.3,
+    "med_dd": -13.6
+   },
+   "sox_10_26": {
+    "n": 16,
+    "win": 81.2,
+    "median": 19.8,
+    "avg": 17.8,
+    "worst": -23.8,
+    "worst_dd": -38.7,
+    "med_dd": -6.5
+   },
+   "soxl_10_26": {
+    "n": 16,
+    "win": 68.8,
+    "median": 39.1,
+    "avg": 40.9,
+    "worst": -70.6,
+    "worst_dd": -84.4,
+    "med_dd": -22.9
+   }
+  }
+ ],
+ "strategies": {
+  "Mar->May + Sep->Nov": {
+   "total_x": 5.07,
+   "cagr": 11.4,
+   "max_dd": -81.2,
+   "yrs_up": "10",
+   "years": 15,
+   "by_year": {
+    "2011": -12.9,
+    "2012": -48.8,
+    "2013": 76.3,
+    "2014": 39.2,
+    "2015": 53.5,
+    "2016": 73.3,
+    "2017": 93.8,
+    "2018": -36.9,
+    "2019": 20.2,
+    "2020": 5.9,
+    "2021": 30.9,
+    "2022": -35.1,
+    "2023": 34.1,
+    "2024": -16.3,
+    "2025": 17.2
+   }
+  },
+  "Mar->Jul + Sep->Nov": {
+   "total_x": 12.14,
+   "cagr": 18.1,
+   "max_dd": -82.8,
+   "yrs_up": "9",
+   "years": 15,
+   "by_year": {
+    "2011": -42.5,
+    "2012": -44.6,
+    "2013": 82.9,
+    "2014": 43.0,
+    "2015": -1.4,
+    "2016": 121.1,
+    "2017": 86.5,
+    "2018": -39.8,
+    "2019": 95.8,
+    "2020": 55.7,
+    "2021": 49.8,
+    "2022": -48.2,
+    "2023": 80.5,
+    "2024": -23.4,
+    "2025": 81.7
+   }
+  },
+  "Apr->May + Oct->Nov": {
+   "total_x": 16.05,
+   "cagr": 20.3,
+   "max_dd": -63.9,
+   "yrs_up": "10",
+   "years": 15,
+   "by_year": {
+    "2011": 23.1,
+    "2012": -46.7,
+    "2013": 38.6,
+    "2014": 23.4,
+    "2015": 71.8,
+    "2016": 27.9,
+    "2017": 54.1,
+    "2018": -23.5,
+    "2019": -5.8,
+    "2020": 179.0,
+    "2021": 54.6,
+    "2022": -3.3,
+    "2023": 42.1,
+    "2024": -20.2,
+    "2025": 24.1
+   }
+  },
+  "Oct->Nov + Feb->May": {
+   "total_x": 22.56,
+   "cagr": 23.1,
+   "max_dd": -82.5,
+   "yrs_up": "10",
+   "years": 15,
+   "by_year": {
+    "2011": 16.3,
+    "2012": -37.9,
+    "2013": 55.8,
+    "2014": 71.8,
+    "2015": 99.8,
+    "2016": 69.5,
+    "2017": 82.2,
+    "2018": -32.9,
+    "2019": 27.1,
+    "2020": -3.4,
+    "2021": 76.6,
+    "2022": -17.6,
+    "2023": 73.1,
+    "2024": 15.6,
+    "2025": -21.1
+   }
+  },
+  "Oct->Dec + Feb->May": {
+   "total_x": 27.27,
+   "cagr": 24.7,
+   "max_dd": -82.7,
+   "yrs_up": "11",
+   "years": 15,
+   "by_year": {
+    "2011": 6.0,
+    "2012": -33.3,
+    "2013": 79.8,
+    "2014": 71.6,
+    "2015": 86.1,
+    "2016": 81.9,
+    "2017": 72.6,
+    "2018": -47.6,
+    "2019": 57.9,
+    "2020": 10.9,
+    "2021": 85.8,
+    "2022": -42.1,
+    "2023": 138.9,
+    "2024": 12.7,
+    "2025": -19.6
+   }
+  },
+  "buy&hold 2011-2025": {
+   "total_x": 54.37,
+   "cagr": 30.5,
+   "max_dd": -90.5
+  }
+ }
+}
