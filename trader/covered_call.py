@@ -215,8 +215,11 @@ def screen(now, target_p=0.15):
             if exp_used is None or (exp_used - expiry).days > 0 or (expiry - exp_used).days > 2:
                 continue  # no weekly expiring this week
             T = _years_left(now, exp_used)
-            ch = ch[(ch["strike"] > S) & (ch["mid"] > 0)].copy()
-            ch["iv"] = _iv_col(ch, S, T)
+            # Only strikes with a real bid, and only IVs solved from those mids: yfinance's own impliedVolatility
+            # is often near zero at the open, which made 1%-OTM strikes show a 1-3% assignment chance (Dec 14 fix).
+            ch = ch[(ch["strike"] > S) & (ch["bid"] > 0) & (ch["mid"] > 0)].copy()
+            ch["iv"] = [implied_vol(m, S, k, T) for k, m in zip(ch["strike"], ch["mid"])]
+            ch = ch[ch["iv"].notna() & (ch["iv"] > 0.05)]
             ch["p"] = [p_itm(S, k, T, iv) for k, iv in zip(ch["strike"], ch["iv"])]
             ok = ch[ch["p"] <= target_p].sort_values("strike")
             if not len(ok):
