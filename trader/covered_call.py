@@ -284,7 +284,13 @@ def run(shares=SHARES):
             if lp:
                 L.append(f"| {n} | | ${lp['strike']:.2f} ({lp['otm_pct']:+.0%}) | {vm['assigned_at_live'][n]:.0%} |")
         # Santosh's rule: the HIGHEST of (model, history, Monday-morning price +42%), rounded up to a listed strike
-        floor45 = float(math.ceil(res["price"] * (1 + RULE_PCT)))  # Santosh: next whole dollar above +42%
+        # Santosh's rule uses MONDAY'S OPEN, not the price when the report runs (Dec 14: open $33.82 -> $49, not $51)
+        try:
+            import yfinance as yf
+            base = float(yf.Ticker("SOXL").fast_info["open"]) or res["price"]
+        except Exception:
+            base = res["price"]
+        floor45 = float(math.ceil(base * (1 + RULE_PCT)))  # next whole dollar above open x 1.42
         strikes = sorted(res.get("listed_strikes", []))
         L += ["", f"**Final picks — highest of model, history and Santosh's +{RULE_PCT:.0%} line (${floor45:.0f}):**", ""]
         fin = {}
