@@ -128,10 +128,18 @@ def run_review() -> str | None:
     cfg = load_config()
     s = summary(cfg)
     d = now_et().date().isoformat()
-    wk = REPORTS / f"weekly_{d}.md"
-    if wk.exists() and wk.read_text().startswith("# Weekly AI review"):
-        print("[review] this week's Claude review already exists — no second Opus call")
-        return None
+    # One Opus review per week: GitHub's cron can fire hours late (Dec 13: the Sat 9am cron ran at Sun 00:29 after the
+    # heartbeat had already run it), so check every review written in the last 5 days, not just today's file.
+    from datetime import date as _date, timedelta as _td
+    today = now_et().date()
+    for wk in REPORTS.glob("weekly_*.md"):
+        try:
+            wd = _date.fromisoformat(wk.stem.split("_", 1)[1])
+        except ValueError:
+            continue
+        if today - _td(days=5) <= wd <= today and wk.read_text().startswith("# Weekly AI review"):
+            print(f"[review] Claude review already written {wd} — no second Opus call this week")
+            return None
     if not (cfg["llm"]["enabled"] and has_claude()):
         print("[review] no ANTHROPIC_API_KEY — writing data-only weekly summary")
         (REPORTS / f"weekly_{d}.md").write_text(f"# Weekly summary {d}\n\n```json\n{json.dumps(s, indent=1, default=str)}\n```\n")
