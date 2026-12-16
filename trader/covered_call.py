@@ -25,7 +25,8 @@ from . import core
 
 ET = ZoneInfo("America/New_York")
 SHARES = 1900  # Santosh added 100 shares (Dec 2026); plan: grow to 2000
-RULE_PCT = 0.42  # Santosh's rule (changed from 45% on Dec 7 2026): strike = next whole dollar above open x 1.42
+RULE_PCT = 0.35  # Santosh's rule: strike = next whole dollar above open x 1.35 (45% -> 42% Dec 7; -> 35% Dec 15 2026,
+#                 research cc4: 35% + 10% roll-up trigger had 0 assignments 2010-2026 and ~30% more premium than 42%)
 TARGETS = {"Safe": 0.05, "Balanced": 0.10, "Income": 0.15}
 SCREEN = ["TQQQ", "QQQ", "SPY", "NVDA", "AMD", "AVGO", "MU", "TSLA", "PLTR", "META", "AMZN", "AAPL", "MSFT",
           "COIN", "MSTR", "HOOD", "IBIT", "SLV", "GLD", "SMH", "SOXX", "UPRO", "TNA", "TSLL", "NVDL", "ARM", "SMCI"]
@@ -283,14 +284,14 @@ def run(shares=SHARES):
             lp = res["picks"].get(n)
             if lp:
                 L.append(f"| {n} | | ${lp['strike']:.2f} ({lp['otm_pct']:+.0%}) | {vm['assigned_at_live'][n]:.0%} |")
-        # Santosh's rule: the HIGHEST of (model, history, Monday-morning price +42%), rounded up to a listed strike
+        # Santosh's rule: the HIGHEST of (model, history, Monday-morning open +RULE_PCT), rounded up to a listed strike
         # Santosh's rule uses MONDAY'S OPEN, not the price when the report runs (Dec 14: open $33.82 -> $49, not $51)
         try:
             import yfinance as yf
             base = float(yf.Ticker("SOXL").fast_info["open"]) or res["price"]
         except Exception:
             base = res["price"]
-        floor45 = float(math.ceil(base * (1 + RULE_PCT)))  # next whole dollar above open x 1.42
+        floor45 = float(math.ceil(base * (1 + RULE_PCT)))  # next whole dollar above open x (1+RULE_PCT)
         strikes = sorted(res.get("listed_strikes", []))
         L += ["", f"**Final picks — highest of model, history and Santosh's +{RULE_PCT:.0%} line (${floor45:.0f}):**", ""]
         fin = {}
@@ -428,9 +429,9 @@ def sigma_chart(res, png_path):
 
 
 def manage(spec: str, rule_pct: float | None = None, near: float = 0.10):
-    """Santosh's weekly covered-call management rules (RULE_PCT, now 42%), applied to today's OPEN:
-      * SOXL fell: roll DOWN (same expiry) to today's open x 1.42 (rounded up to a whole dollar) if that strike is lower and the roll pays a credit.
-      * SOXL open within 10% of a strike: roll diagonally UP-AND-OUT to next week's expiry at today's open x 1.45
+    """Santosh's weekly covered-call management rules (RULE_PCT, now 35%), applied to today's OPEN:
+      * SOXL fell: roll DOWN (same expiry) to today's open x (1+RULE_PCT) (rounded up to a whole dollar) if that strike is lower and the roll pays a credit.
+      * SOXL open within 10% of a strike: roll diagonally UP-AND-OUT to next week's expiry at today's open x (1+RULE_PCT)
         (highest listed strike that still nets a credit or about even).
       * otherwise: hold.
     spec "60:5,62:5" (strike:contracts). Writes reports/cc_manage_<date>.md."""
@@ -491,7 +492,7 @@ def manage(spec: str, rule_pct: float | None = None, near: float = 0.10):
                      f"sell ${pick:g} ({exp2}) at {c2.loc[pick, 'bid']:.2f} | ${cr:+,.0f} |")
         elif target < k and brake:
             L.append(f"| ${k:g} | {n} | {gap:+.0%} | stay put (roll-down paused) | — | |")
-        elif target < k:  # fell: roll down to the new +42% line, same expiry, only for a credit
+        elif target < k:  # fell: roll down to the new +RULE_PCT line, same expiry, only for a credit
             dn = c1[(c1.index >= target) & (c1.index < k) & (c1["bid"] > 0)].sort_index()
             if not len(dn):
                 L.append(f"| ${k:g} | {n} | {gap:+.0%} | hold | no lower strike quoted above ${target:.2f} | |"); continue
