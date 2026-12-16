@@ -1,0 +1,222 @@
+{
+ "2010|0.35|0.05": {
+  "weeks_sold": 813,
+  "assigned": 1,
+  "roll_up": 59,
+  "roll_down": 617,
+  "prem_pct_wk": 0.13971129282096337,
+  "assigned_dates": [
+   "2023-05-26 close 22.41 > 21.01"
+  ]
+ },
+ "2010|0.35|0.10": {
+  "weeks_sold": 791,
+  "assigned": 0,
+  "roll_up": 81,
+  "roll_down": 623,
+  "prem_pct_wk": 0.15332630920580298,
+  "assigned_dates": []
+ },
+ "2010|0.38|0.05": {
+  "weeks_sold": 823,
+  "assigned": 1,
+  "roll_up": 49,
+  "roll_down": 618,
+  "prem_pct_wk": 0.12411378900122852,
+  "assigned_dates": [
+   "2023-05-26 close 22.41 > 21.48"
+  ]
+ },
+ "2010|0.38|0.10": {
+  "weeks_sold": 807,
+  "assigned": 0,
+  "roll_up": 65,
+  "roll_down": 621,
+  "prem_pct_wk": 0.12994141846509494,
+  "assigned_dates": []
+ },
+ "2010|0.40|0.05": {
+  "weeks_sold": 825,
+  "assigned": 2,
+  "roll_up": 47,
+  "roll_down": 621,
+  "prem_pct_wk": 0.11754830986195137,
+  "assigned_dates": [
+   "2022-11-11 close 12.88 > 12.65",
+   "2023-05-26 close 22.41 > 21.79"
+  ]
+ },
+ "2010|0.40|0.10": {
+  "weeks_sold": 813,
+  "assigned": 0,
+  "roll_up": 59,
+  "roll_down": 623,
+  "prem_pct_wk": 0.12302152941910294,
+  "assigned_dates": []
+ },
+ "2010|0.42|0.05": {
+  "weeks_sold": 832,
+  "assigned": 3,
+  "roll_up": 40,
+  "roll_down": 626,
+  "prem_pct_wk": 0.1160424263269506,
+  "assigned_dates": [
+   "2022-11-11 close 12.88 > 12.83",
+   "2023-05-26 close 22.41 > 22.10",
+   "2025-04-25 close 12.29 > 12.26"
+  ]
+ },
+ "2010|0.42|0.10": {
+  "weeks_sold": 816,
+  "assigned": 1,
+  "roll_up": 56,
+  "roll_down": 628,
+  "prem_pct_wk": 0.11643778275820499,
+  "assigned_dates": [
+   "2023-05-26 close 22.41 > 22.10"
+  ]
+ },
+ "2020|0.35|0.05": {
+  "weeks_sold": 315,
+  "assigned": 1,
+  "roll_up": 49,
+  "roll_down": 226,
+  "prem_pct_wk": 0.3304514486951228,
+  "assigned_dates": [
+   "2023-05-26 close 22.41 > 21.01"
+  ]
+ },
+ "2020|0.35|0.10": {
+  "weeks_sold": 295,
+  "assigned": 0,
+  "roll_up": 69,
+  "roll_down": 230,
+  "prem_pct_wk": 0.3781619908705762,
+  "assigned_dates": []
+ },
+ "2020|0.38|0.05": {
+  "weeks_sold": 320,
+  "assigned": 1,
+  "roll_up": 44,
+  "roll_down": 227,
+  "prem_pct_wk": 0.29884345402735496,
+  "assigned_dates": [
+   "2023-05-26 close 22.41 > 21.48"
+  ]
+ },
+ "2020|0.38|0.10": {
+  "weeks_sold": 307,
+  "assigned": 0,
+  "roll_up": 57,
+  "roll_down": 229,
+  "prem_pct_wk": 0.32036197485927964,
+  "assigned_dates": []
+ },
+ "2020|0.40|0.05": {
+  "weeks_sold": 322,
+  "assigned": 2,
+  "roll_up": 42,
+  "roll_down": 229,
+  "prem_pct_wk": 0.285954774742973,
+  "assigned_dates": [
+   "2022-11-11 close 12.88 > 12.65",
+   "2023-05-26 close 22.41 > 21.79"
+  ]
+ },
+ "2020|0.40|0.10": {
+  "weeks_sold": 313,
+  "assigned": 0,
+  "roll_up": 51,
+  "roll_down": 230,
+  "prem_pct_wk": 0.3031714151722666,
+  "assigned_dates": []
+ },
+ "2020|0.42|0.05": {
+  "weeks_sold": 326,
+  "assigned": 3,
+  "roll_up": 38,
+  "roll_down": 232,
+  "prem_pct_wk": 0.2842198686815337,
+  "assigned_dates": [
+   "2022-11-11 close 12.88 > 12.83",
+   "2023-05-26 close 22.41 > 22.10",
+   "2025-04-25 close 12.29 > 12.26"
+  ]
+ },
+ "2020|0.42|0.10": {
+  "weeks_sold": 316,
+  "assigned": 1,
+  "roll_up": 48,
+  "roll_down": 233,
+  "prem_pct_wk": 0.2885247922613067,
+  "assigned_dates": [
+   "2023-05-26 close 22.41 > 22.10"
+  ]
+ },
+ "2024|0.35|0.05": {
+  "weeks_sold": 113,
+  "assigned": 0,
+  "roll_up": 42,
+  "roll_down": 87,
+  "prem_pct_wk": 0.5090200319984833,
+  "assigned_dates": []
+ },
+ "2024|0.35|0.10": {
+  "weeks_sold": 110,
+  "assigned": 0,
+  "roll_up": 45,
+  "roll_down": 88,
+  "prem_pct_wk": 0.5678338223050585,
+  "assigned_dates": []
+ },
+ "2024|0.38|0.05": {
+  "weeks_sold": 113,
+  "assigned": 0,
+  "roll_up": 42,
+  "roll_down": 87,
+  "prem_pct_wk": 0.500983467279935,
+  "assigned_dates": []
+ },
+ "2024|0.38|0.10": {
+  "weeks_sold": 113,
+  "assigned": 0,
+  "roll_up": 42,
+  "roll_down": 89,
+  "prem_pct_wk": 0.5231038633454714,
+  "assigned_dates": []
+ },
+ "2024|0.40|0.05": {
+  "weeks_sold": 114,
+  "assigned": 0,
+  "roll_up": 41,
+  "roll_down": 88,
+  "prem_pct_wk": 0.5039723648933365,
+  "assigned_dates": []
+ },
+ "2024|0.40|0.10": {
+  "weeks_sold": 113,
+  "assigned": 0,
+  "roll_up": 42,
+  "roll_down": 91,
+  "prem_pct_wk": 0.5279844855408079,
+  "assigned_dates": []
+ },
+ "2024|0.42|0.05": {
+  "weeks_sold": 118,
+  "assigned": 1,
+  "roll_up": 37,
+  "roll_down": 91,
+  "prem_pct_wk": 0.5249775800815717,
+  "assigned_dates": [
+   "2025-04-25 close 12.29 > 12.26"
+  ]
+ },
+ "2024|0.42|0.10": {
+  "weeks_sold": 113,
+  "assigned": 0,
+  "roll_up": 42,
+  "roll_down": 92,
+  "prem_pct_wk": 0.5288795524075245,
+  "assigned_dates": []
+ }
+}
