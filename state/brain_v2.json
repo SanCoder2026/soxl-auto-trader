@@ -100,23 +100,23 @@
     {
       "cfg": "season|a=11,b=5,trend=0",
       "score": 0.917,
-      "cagr_since_2010": 0.3273,
+      "cagr_since_2010": 0.3275,
       "maxdd": -0.8283,
-      "last_1y": 1.1337
+      "last_1y": 1.1396
     },
     {
       "cfg": "season|a=10,b=5,trend=0",
       "score": 0.909,
-      "cagr_since_2010": 0.3299,
-      "maxdd": -0.8165,
-      "last_1y": 0.1082
+      "cagr_since_2010": 0.3301,
+      "maxdd": -0.816,
+      "last_1y": 0.1112
     },
     {
       "cfg": "season|a=9,b=5,trend=0",
       "score": 0.908,
-      "cagr_since_2010": 0.3328,
+      "cagr_since_2010": 0.333,
       "maxdd": -0.8308,
-      "last_1y": 0.4488
+      "last_1y": 0.4527
     },
     {
       "cfg": "vol_breakout|n=20,surge=1.2,hold=10,trend=0,lag=1",
@@ -156,7 +156,7 @@
     "dual": {
       "champion": "dual|n_long=200,n_short=50,mom_n=20,short=0.5",
       "score": 0.51,
-      "last_1y": 0.9821
+      "last_1y": 0.9793
     },
     "mom": {
       "champion": "mom|n=60,short=0.0",
@@ -166,7 +166,7 @@
     "overnight": {
       "champion": "overnight|n=200,vmax=1.0,size=0.5",
       "score": 0.799,
-      "last_1y": 0.4831
+      "last_1y": 0.4829
     },
     "rsi_dip": {
       "champion": "rsi_dip|lo=20,n_trend=100,hold=10",
@@ -200,11 +200,11 @@
     }
   },
   "portfolio_stats_since_2010_IN_SAMPLE": {
-    "cagr": 0.33725369433419106,
-    "maxdd": -0.4211804248531993,
-    "sharpe": 0.9495276045171039,
-    "calmar": 0.8007344938970975,
-    "final_x": 129.44278931579728
+    "cagr": 0.3372492140335168,
+    "maxdd": -0.4211804150133851,
+    "sharpe": 0.9495182449165895,
+    "calmar": 0.800723875118455,
+    "final_x": 129.4355322204289
   },
   "target": {
     "daily": 0.0,
@@ -216,7 +216,7 @@
     }
   },
   "n_configs": 243,
-  "last_learn": "2026-12-15T16:45:13-05:00",
+  "last_learn": "2026-12-15T21:15:42-05:00",
   "data_through": "2026-12-15",
   "candidates": [
     {
@@ -286,11 +286,11 @@
     "days": 12,
     "live_blend": 0.002,
     "configs": 243,
-    "beating_live": 66,
+    "beating_live": 187,
     "top5": [
       {
         "cfg": "cross|a=50,b=200,short=1.0",
-        "ret": 0.8228
+        "ret": 0.8176
       },
       {
         "cfg": "cross|a=50,b=200,short=0.0",
@@ -298,52 +298,48 @@
       },
       {
         "cfg": "sma|n=50,short=0.5",
-        "ret": 0.0361
+        "ret": 0.0346
       },
       {
         "cfg": "sma|n=100,short=0.5",
-        "ret": 0.0361
+        "ret": 0.0346
       },
       {
         "cfg": "sma|n=150,short=0.5",
-        "ret": 0.0361
+        "ret": 0.0346
       }
     ],
     "best_by_family": {
       "cross": {
         "cfg": "cross|a=50,b=200,short=1.0",
-        "ret": 0.8228
+        "ret": 0.8176
       },
       "sma": {
         "cfg": "sma|n=50,short=0.5",
-        "ret": 0.0361
+        "ret": 0.0346
       },
       "mom": {
         "cfg": "mom|n=60,short=0.5",
-        "ret": 0.0361
+        "ret": 0.0346
       },
       "trend_vol": {
         "cfg": "trend_vol|n=50,vmax=0.5,short=0.5",
-        "ret": 0.0361
+        "ret": 0.0346
       },
       "trend_vix": {
         "cfg": "trend_vix|n=50,vix_max=20,short=0.5",
-        "ret": 0.0361
+        "ret": 0.0346
       },
       "dual": {
         "cfg": "dual|n_long=100,n_short=50,mom_n=60,short=0.5",
-        "ret": 0.0361
+        "ret": 0.0346
       },
       "voltarget": {
         "cfg": "voltarget|n=50,target=0.8,short=0.5",
-        "ret": 0.0166
+        "ret": 0.0162
       },
       "rsi_dip": {
         "cfg": "rsi_dip|lo=5,n_trend=100,hold=3",
-        "ret": 0.002
-      },
-      "overnight": {
-        "cfg": "overnight|n=0,vmax=0.7,size=0.5",
         "ret": 0.002
       },
       "vol_breakout": {
@@ -353,6 +349,10 @@
       "season": {
         "cfg": "season|a=9,b=12,trend=200",
         "ret": 0.002
+      },
+      "overnight": {
+        "cfg": "overnight|n=0,vmax=0.7,size=0.5",
+        "ret": 0.0018
       }
     },
     "proposals": {

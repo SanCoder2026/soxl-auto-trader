@@ -19,4 +19,4 @@ Target now: daily +0% · overnight-only +0% (+ = SOXL, − = SOXS)
 - trend_vol: `trend_vol|n=150,vmax=0.85,short=0.0` · 0.70 · +9.2%
 - trend_vix: `trend_vix|n=200,vix_max=40,short=0.0` · 0.70 · +85.6%
 - mom: `mom|n=60,short=0.0` · 0.66 · +14.3%
-- dual: `dual|n_long=200,n_short=50,mom_n=20,short=0.5` · 0.51 · +98.2%
+- dual: `dual|n_long=200,n_short=50,mom_n=20,short=0.5` · 0.51 · +97.9%
