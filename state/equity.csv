@@ -359,3 +359,4 @@ ts,equity,cash,position,qty,bull_px,bear_px,session,broker
 2026-12-17T15:00:37-05:00,5000.0,5000,CASH,0,44.4,33.67,regular,alpaca-paper
 2026-12-17T15:15:41-05:00,5000.0,5000,CASH,0,44.6,33.36,regular,alpaca-paper
 2026-12-17T15:30:45-05:00,5000.0,5000,CASH,0,44.62,33.38,regular,alpaca-paper
+2026-12-17T15:40:43-05:00,5000.0,5000,CASH,0,44.54,33.49,regular,alpaca-paper
