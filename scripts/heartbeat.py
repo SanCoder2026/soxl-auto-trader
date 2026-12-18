@@ -62,6 +62,8 @@ def due(t: datetime):
             out.append(("soxl-news.yml", None))
         if hm == 21 * 60 + 15:
             out.append(("soxl-learn.yml", None))          # nightly postmortem + tournament + signals + protect
+        if hm == 9 * 60 + 36:
+            out.append(("soxl-cc.yml", {"board": "1"}))  # daily covered-call board + manage(state/cc_positions.txt)
         if wd in (0, 1) and hm == 9 * 60 + 45:
             out.append(("soxl-cc.yml", None))             # weekly covered-call pick (Tue only if Mon was missed: workflow skips)
     if wd == 5 and hm == 9 * 60:
@@ -84,7 +86,7 @@ def main():
         if todo and newer_heartbeat_running():
             print("a newer heartbeat is running - exiting"); return
         for wf, inp in todo:
-            if wf == "soxl-cc.yml" and t.weekday() == 1:
+            if wf == "soxl-cc.yml" and not inp and t.weekday() == 1:
                 continue  # Tuesday cc only via its own cron backup (Mon holiday)
             dispatch(wf, inp)
     if not newer_heartbeat_running():

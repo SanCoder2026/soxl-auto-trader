@@ -73,6 +73,9 @@ def main():
     elif cmd == "signals":  # nightly indicator-vs-price tracker (no orders)
         from .signal_tracker import run as track
         track()
+    elif cmd == "cc-board":  # daily price board; no strikes needed (also runs manage on state/cc_positions.txt)
+        from .covered_call import board
+        board()
     elif cmd == "cc-manage":  # e.g. cc-manage 60:5,62:5
         from .covered_call import manage
         manage(sys.argv[2])

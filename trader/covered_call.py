@@ -509,3 +509,50 @@ def manage(spec: str, rule_pct: float | None = None, near: float = 0.10):
           "a limit at the mid usually fills better."]
     (core.REPORTS / f"cc_manage_{now:%Y-%m-%d}.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
+
+
+def board(strike_lo: float = 1.0, strike_hi: float = 1.8):
+    """Daily covered-call board (Dec 17 2026): needs no strikes from anyone. Prices every listed strike between
+    open x strike_lo and open x strike_hi for THIS week's and NEXT week's expiry, so roll credits for any position
+    can be read off (credit = next-week bid of the new strike - this-week ask of the old strike).
+    If state/cc_positions.txt holds a spec like '44:15,45:4', also runs manage() on it.
+    Writes reports/cc_board_<date>.md and state/cc_board.json."""
+    import json
+    import yfinance as yf
+    from .core import REPORTS, STATE
+    now = datetime.now(ET)
+    tk = yf.Ticker("SOXL")
+    try:
+        op = float(tk.history(period="1d", interval="1m")["Open"].iloc[0])
+    except Exception:
+        op = float(tk.fast_info["open"])
+    S = float(tk.fast_info["last_price"])
+    fri = _friday(now)
+    out = {"time": f"{now:%Y-%m-%d %H:%M}", "open": round(op, 2), "price": round(S, 2),
+           "rule_line": float(math.ceil(op * (1 + RULE_PCT))), "rule_pct": RULE_PCT, "expiries": {}}
+    md = [f"# SOXL covered-call board {now:%a %b %d %H:%M} ET", "",
+          f"Open ${op:.2f} · now ${S:.2f} · rule line (open x {1 + RULE_PCT:.2f}): **${out['rule_line']:.0f}** · "
+          f"roll-up trigger = strike x 0.90", ""]
+    for label, target in (("this week", fri), ("next week", fri + timedelta(days=7))):
+        exp, ch = _chain(tk, target)
+        if ch is None:
+            continue
+        ch = ch[(ch["strike"] >= op * strike_lo) & (ch["strike"] <= op * strike_hi)]
+        rows = [{"strike": float(r.strike), "bid": float(r.bid), "ask": float(r.ask), "mid": round(float(r.mid), 2)}
+                for r in ch.itertuples()]
+        out["expiries"][label] = {"expiry": str(exp), "rows": rows}
+        md += [f"## {label}: expiry {exp}", "", "| Strike | % above open | Bid | Ask | Mid | Trigger (open ≥) |",
+               "|---|---|---|---|---|---|"]
+        md += [f"| ${x['strike']:.0f} | {x['strike'] / op - 1:+.0%} | {x['bid']:.2f} | {x['ask']:.2f} | {x['mid']:.2f} | "
+               f"${x['strike'] * 0.9:.2f} |" for x in rows]
+        md.append("")
+    (REPORTS / f"cc_board_{now:%Y-%m-%d}.md").write_text("\n".join(md))
+    (STATE / "cc_board.json").write_text(json.dumps(out, indent=1))
+    print("\n".join(md))
+    pos = STATE / "cc_positions.txt"
+    if pos.exists() and pos.read_text().strip():
+        try:
+            manage(pos.read_text().strip())
+        except Exception as e:
+            print("[board] manage failed:", e)
+    return out
