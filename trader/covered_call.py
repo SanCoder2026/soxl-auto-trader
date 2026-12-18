@@ -482,14 +482,21 @@ def manage(spec: str, rule_pct: float | None = None, near: float = 0.10):
         gap = k / op - 1
         buy = float(c1.loc[k, "ask"]) if k in c1.index and c1.loc[k, "ask"] > 0 else float(c1.loc[k, "mid"]) if k in c1.index else float("nan")
         if gap <= near:  # within 10%: roll up and out
-            up = c2[(c2.index >= target) & (c2["bid"] > 0)].sort_index()
-            ok = up[up["bid"] >= buy - 0.02] if len(up) else up  # credit or about even
-            pick = ok.index.max() if len(ok) else (up.index.min() if len(up) else None)
+            # Price next-week strikes at the bid; at the open yfinance often has no bids yet, so fall back to the mid
+            # (flagged). Pick the highest strike >= the rule line that pays a credit; if none does, the credit strike
+            # closest below the line (Dec 18 fix: the line was $58 but no Dec 24 strike up there had a quote).
+            c2p = c2.assign(px=np.where(c2["bid"] > 0, c2["bid"], c2["mid"]), src=np.where(c2["bid"] > 0, "bid", "mid"))
+            cand = c2p[(c2p.index > k) & (c2p["px"] > 0)].sort_index()
+            ok = cand[cand["px"] >= buy - 0.02]
+            above = ok[ok.index >= target]
+            pick = above.index.max() if len(above) else (ok.index.max() if len(ok) else None)
             if pick is None:
-                L.append(f"| ${k:g} | {n} | {gap:+.0%} | roll up & out | no next-week strike ≥ ${target:.2f} quoted | |"); continue
-            cr = (float(c2.loc[pick, "bid"]) - buy) * 100 * n; total += cr
+                L.append(f"| ${k:g} | {n} | {gap:+.0%} | roll up & out | no Dec-next strike above ${k:g} pays a credit "
+                         f"(buy-back {buy:.2f}) — roll to the next expiry after it or accept a small debit | |"); continue
+            px, src = float(cand.loc[pick, "px"]), cand.loc[pick, "src"]
+            cr = (px - buy) * 100 * n; total += cr
             L.append(f"| ${k:g} | {n} | {gap:+.0%} | within {near:.0%} → roll UP & OUT | buy back ${k:g} ({exp1}) at {buy:.2f}, "
-                     f"sell ${pick:g} ({exp2}) at {c2.loc[pick, 'bid']:.2f} | ${cr:+,.0f} |")
+                     f"sell ${pick:g} ({exp2}) at {px:.2f} ({src}){'' if pick >= target else f'; rule line ${target:.0f} has no credit'} | ${cr:+,.0f} |")
         elif target < k and brake:
             L.append(f"| ${k:g} | {n} | {gap:+.0%} | stay put (roll-down paused) | — | |")
         elif target < k:  # fell: roll down to the new +RULE_PCT line, same expiry, only for a credit
