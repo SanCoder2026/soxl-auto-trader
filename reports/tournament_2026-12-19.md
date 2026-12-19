@@ -1,6 +1,6 @@
 # Tournament report — 2026-12-19
 
-Data through 2026-12-18 · 245 strategy configs competing
+Data through 2026-12-18 · 243 strategy configs competing
 
 **Capital allocated (since 2026-11-29, re-selected yearly):**
 - vol_breakout|n=20,surge=1.2,hold=20,trend=0,lag=1
@@ -19,4 +19,4 @@ Target now: daily +0% · overnight-only +0% (+ = SOXL, − = SOXS)
 - sma: `sma|n=200,short=0.0` · 0.69 · +115.1%
 - trend_vix: `trend_vix|n=200,vix_max=40,short=0.0` · 0.69 · +115.1%
 - mom: `mom|n=60,short=0.0` · 0.65 · +32.5%
-- dual: `dual|n_long=200,n_short=50,mom_n=20,short=0.25|proposed` · 0.59 · +102.6%
+- dual: `dual|n_long=200,n_short=50,mom_n=20,short=0.5` · 0.48 · +79.9%
