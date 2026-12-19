@@ -59,7 +59,7 @@
   "weeks_sold": 543,
   "assigned": 1,
   "roll_down": 329,
-  "roll_up": 599,
+  "roll_up": 601,
   "prem_pct_wk": 0.31,
   "worst_loss": -79.8,
   "losses": [
@@ -73,7 +73,7 @@
   "weeks_sold": 743,
   "assigned": 1,
   "roll_down": 129,
-  "roll_up": 764,
+  "roll_up": 766,
   "prem_pct_wk": 0.182,
   "worst_loss": -53.0,
   "losses": [
@@ -87,7 +87,7 @@
   "weeks_sold": 832,
   "assigned": 3,
   "roll_down": 40,
-  "roll_up": 789,
+  "roll_up": 791,
   "prem_pct_wk": 0.039,
   "worst_loss": -14.6,
   "losses": [
@@ -105,7 +105,7 @@
   "weeks_sold": 834,
   "assigned": 2,
   "roll_down": 38,
-  "roll_up": 799,
+  "roll_up": 801,
   "prem_pct_wk": 0.093,
   "worst_loss": -7.4,
   "losses": [
@@ -121,7 +121,7 @@
   "weeks_sold": 855,
   "assigned": 1,
   "roll_down": 17,
-  "roll_up": 800,
+  "roll_up": 802,
   "prem_pct_wk": 0.023,
   "worst_loss": -0.2,
   "losses": [
@@ -135,7 +135,7 @@
   "weeks_sold": 858,
   "assigned": 2,
   "roll_down": 14,
-  "roll_up": 805,
+  "roll_up": 807,
   "prem_pct_wk": 0.057,
   "worst_loss": -7.3,
   "losses": [
@@ -151,7 +151,7 @@
   "weeks_sold": 868,
   "assigned": 0,
   "roll_down": 4,
-  "roll_up": 808,
+  "roll_up": 810,
   "prem_pct_wk": 0.019,
   "worst_loss": 0,
   "losses": [],
@@ -161,7 +161,7 @@
   "weeks_sold": 869,
   "assigned": 0,
   "roll_down": 3,
-  "roll_up": 807,
+  "roll_up": 809,
   "prem_pct_wk": 0.044,
   "worst_loss": 0,
   "losses": [],

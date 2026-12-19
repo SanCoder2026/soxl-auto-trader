@@ -1,0 +1,353 @@
+{
+ "2010|0.20|hold": {
+  "weeks": 872,
+  "assigned": 31,
+  "defends": 0,
+  "net_pct_wk": 0.106,
+  "win_weeks": 96.1,
+  "worst_week": -27.1,
+  "worst_quarter": -19.8,
+  "total_pct": 92.1,
+  "worst_events": [
+   "2026-11-06 -27.7%",
+   "2025-04-04 -27.6%",
+   "2026-11-20 -24.5%",
+   "2024-08-02 -15.4%"
+  ]
+ },
+ "2010|0.20|defend": {
+  "weeks": 872,
+  "assigned": 12,
+  "defends": 78,
+  "net_pct_wk": 0.041,
+  "win_weeks": 89.4,
+  "worst_week": -27.1,
+  "worst_quarter": -36.9,
+  "total_pct": 36.0,
+  "worst_events": [
+   "2025-04-04 -27.6%",
+   "2026-11-20 -20.9%",
+   "2014-10-10 -11.6%",
+   "2024-08-02 -11.6%"
+  ]
+ },
+ "2010|0.25|hold": {
+  "weeks": 872,
+  "assigned": 17,
+  "defends": 0,
+  "net_pct_wk": 0.078,
+  "win_weeks": 97.2,
+  "worst_week": -22.6,
+  "worst_quarter": -13.1,
+  "total_pct": 67.7,
+  "worst_events": [
+   "2026-11-06 -22.9%",
+   "2025-04-04 -22.8%",
+   "2026-11-20 -19.4%",
+   "2024-08-02 -9.8%"
+  ]
+ },
+ "2010|0.25|defend": {
+  "weeks": 872,
+  "assigned": 10,
+  "defends": 23,
+  "net_pct_wk": 0.028,
+  "win_weeks": 95.3,
+  "worst_week": -22.6,
+  "worst_quarter": -20.7,
+  "total_pct": 24.8,
+  "worst_events": [
+   "2025-04-04 -22.8%",
+   "2026-11-20 -19.4%",
+   "2024-08-02 -9.8%",
+   "2011-08-05 -7.0%"
+  ]
+ },
+ "2010|0.30|hold": {
+  "weeks": 872,
+  "assigned": 6,
+  "defends": 0,
+  "net_pct_wk": 0.07,
+  "win_weeks": 97.0,
+  "worst_week": -17.2,
+  "worst_quarter": -5.3,
+  "total_pct": 61.2,
+  "worst_events": [
+   "2026-11-06 -17.3%",
+   "2025-04-04 -17.2%",
+   "2026-11-20 -13.7%",
+   "2024-08-02 -3.4%"
+  ]
+ },
+ "2010|0.30|defend": {
+  "weeks": 872,
+  "assigned": 4,
+  "defends": 9,
+  "net_pct_wk": 0.036,
+  "win_weeks": 96.2,
+  "worst_week": -17.2,
+  "worst_quarter": -17.2,
+  "total_pct": 31.2,
+  "worst_events": [
+   "2025-04-04 -17.2%",
+   "2026-11-20 -13.7%",
+   "2024-08-02 -3.4%",
+   "2011-08-05 -0.3%"
+  ]
+ },
+ "2010|0.35|hold": {
+  "weeks": 872,
+  "assigned": 3,
+  "defends": 0,
+  "net_pct_wk": 0.044,
+  "win_weeks": 93.6,
+  "worst_week": -10.9,
+  "worst_quarter": -3.3,
+  "total_pct": 38.1,
+  "worst_events": [
+   "2026-11-06 -11.0%",
+   "2025-04-04 -10.9%",
+   "2026-11-20 -7.0%"
+  ]
+ },
+ "2010|0.35|defend": {
+  "weeks": 872,
+  "assigned": 3,
+  "defends": 3,
+  "net_pct_wk": 0.024,
+  "win_weeks": 93.2,
+  "worst_week": -12.0,
+  "worst_quarter": -11.4,
+  "total_pct": 21.3,
+  "worst_events": [
+   "2026-11-06 -11.0%",
+   "2025-04-04 -10.9%",
+   "2026-11-20 -7.0%"
+  ]
+ },
+ "2010|0.40|hold": {
+  "weeks": 872,
+  "assigned": 2,
+  "defends": 0,
+  "net_pct_wk": 0.038,
+  "win_weeks": 87.2,
+  "worst_week": -3.5,
+  "worst_quarter": 0.0,
+  "total_pct": 32.8,
+  "worst_events": [
+   "2026-11-06 -3.6%",
+   "2025-04-04 -3.5%"
+  ]
+ },
+ "2010|0.40|defend": {
+  "weeks": 872,
+  "assigned": 2,
+  "defends": 1,
+  "net_pct_wk": 0.027,
+  "win_weeks": 87.0,
+  "worst_week": -9.5,
+  "worst_quarter": 0.0,
+  "total_pct": 23.9,
+  "worst_events": [
+   "2026-11-06 -3.6%",
+   "2025-04-04 -3.5%"
+  ]
+ },
+ "2010|0.45|hold": {
+  "weeks": 872,
+  "assigned": 0,
+  "defends": 0,
+  "net_pct_wk": 0.027,
+  "win_weeks": 75.0,
+  "worst_week": -0.0,
+  "worst_quarter": 0.0,
+  "total_pct": 23.2,
+  "worst_events": []
+ },
+ "2010|0.45|defend": {
+  "weeks": 872,
+  "assigned": 0,
+  "defends": 1,
+  "net_pct_wk": 0.02,
+  "win_weeks": 74.9,
+  "worst_week": -7.0,
+  "worst_quarter": 0.0,
+  "total_pct": 17.3,
+  "worst_events": []
+ },
+ "2020|0.20|hold": {
+  "weeks": 364,
+  "assigned": 21,
+  "defends": 0,
+  "net_pct_wk": 0.247,
+  "win_weeks": 94.5,
+  "worst_week": -27.1,
+  "worst_quarter": -19.8,
+  "total_pct": 90.0,
+  "worst_events": [
+   "2026-11-06 -27.7%",
+   "2025-04-04 -27.6%",
+   "2026-11-20 -24.5%",
+   "2024-08-02 -15.4%"
+  ]
+ },
+ "2020|0.20|defend": {
+  "weeks": 364,
+  "assigned": 9,
+  "defends": 51,
+  "net_pct_wk": 0.097,
+  "win_weeks": 84.1,
+  "worst_week": -27.1,
+  "worst_quarter": -36.9,
+  "total_pct": 35.4,
+  "worst_events": [
+   "2025-04-04 -27.6%",
+   "2026-11-20 -20.9%",
+   "2024-08-02 -11.6%",
+   "2022-06-10 -6.9%"
+  ]
+ },
+ "2020|0.25|hold": {
+  "weeks": 364,
+  "assigned": 13,
+  "defends": 0,
+  "net_pct_wk": 0.173,
+  "win_weeks": 96.7,
+  "worst_week": -22.6,
+  "worst_quarter": -13.1,
+  "total_pct": 62.9,
+  "worst_events": [
+   "2026-11-06 -22.9%",
+   "2025-04-04 -22.8%",
+   "2026-11-20 -19.4%",
+   "2024-08-02 -9.8%"
+  ]
+ },
+ "2020|0.25|defend": {
+  "weeks": 364,
+  "assigned": 7,
+  "defends": 18,
+  "net_pct_wk": 0.068,
+  "win_weeks": 93.1,
+  "worst_week": -22.6,
+  "worst_quarter": -20.7,
+  "total_pct": 24.6,
+  "worst_events": [
+   "2025-04-04 -22.8%",
+   "2026-11-20 -19.4%",
+   "2024-08-02 -9.8%",
+   "2024-04-19 -4.5%"
+  ]
+ },
+ "2020|0.30|hold": {
+  "weeks": 364,
+  "assigned": 5,
+  "defends": 0,
+  "net_pct_wk": 0.152,
+  "win_weeks": 98.4,
+  "worst_week": -17.2,
+  "worst_quarter": -5.3,
+  "total_pct": 55.3,
+  "worst_events": [
+   "2026-11-06 -17.3%",
+   "2025-04-04 -17.2%",
+   "2026-11-20 -13.7%",
+   "2024-08-02 -3.4%"
+  ]
+ },
+ "2020|0.30|defend": {
+  "weeks": 364,
+  "assigned": 3,
+  "defends": 8,
+  "net_pct_wk": 0.071,
+  "win_weeks": 96.7,
+  "worst_week": -17.2,
+  "worst_quarter": -17.2,
+  "total_pct": 25.7,
+  "worst_events": [
+   "2025-04-04 -17.2%",
+   "2026-11-20 -13.7%",
+   "2024-08-02 -3.4%"
+  ]
+ },
+ "2020|0.35|hold": {
+  "weeks": 364,
+  "assigned": 3,
+  "defends": 0,
+  "net_pct_wk": 0.1,
+  "win_weeks": 98.9,
+  "worst_week": -10.9,
+  "worst_quarter": -3.3,
+  "total_pct": 36.3,
+  "worst_events": [
+   "2026-11-06 -11.0%",
+   "2025-04-04 -10.9%",
+   "2026-11-20 -7.0%"
+  ]
+ },
+ "2020|0.35|defend": {
+  "weeks": 364,
+  "assigned": 3,
+  "defends": 3,
+  "net_pct_wk": 0.054,
+  "win_weeks": 98.1,
+  "worst_week": -12.0,
+  "worst_quarter": -11.4,
+  "total_pct": 19.5,
+  "worst_events": [
+   "2026-11-06 -11.0%",
+   "2025-04-04 -10.9%",
+   "2026-11-20 -7.0%"
+  ]
+ },
+ "2020|0.40|hold": {
+  "weeks": 364,
+  "assigned": 2,
+  "defends": 0,
+  "net_pct_wk": 0.089,
+  "win_weeks": 98.1,
+  "worst_week": -3.5,
+  "worst_quarter": 0.0,
+  "total_pct": 32.4,
+  "worst_events": [
+   "2026-11-06 -3.6%",
+   "2025-04-04 -3.5%"
+  ]
+ },
+ "2020|0.40|defend": {
+  "weeks": 364,
+  "assigned": 2,
+  "defends": 1,
+  "net_pct_wk": 0.065,
+  "win_weeks": 97.8,
+  "worst_week": -9.5,
+  "worst_quarter": 0.0,
+  "total_pct": 23.5,
+  "worst_events": [
+   "2026-11-06 -3.6%",
+   "2025-04-04 -3.5%"
+  ]
+ },
+ "2020|0.45|hold": {
+  "weeks": 364,
+  "assigned": 0,
+  "defends": 0,
+  "net_pct_wk": 0.064,
+  "win_weeks": 95.1,
+  "worst_week": -0.0,
+  "worst_quarter": 0.0,
+  "total_pct": 23.1,
+  "worst_events": []
+ },
+ "2020|0.45|defend": {
+  "weeks": 364,
+  "assigned": 0,
+  "defends": 1,
+  "net_pct_wk": 0.047,
+  "win_weeks": 94.8,
+  "worst_week": -7.0,
+  "worst_quarter": 0.0,
+  "total_pct": 17.2,
+  "worst_events": []
+ }
+}
