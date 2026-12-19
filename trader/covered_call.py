@@ -244,6 +244,53 @@ def screen(now, target_p=0.15):
     return d.sort_values("score", ascending=False)
 
 
+PUT_PCT = 0.35  # Santosh's cash-secured put rule (Dec 19 2026, research put1-3): strike = whole dollar below open x 0.65
+PUT_CONTRACTS = 1  # starting with 1 put to study it
+
+
+def put_pick(now, contracts=PUT_CONTRACTS):
+    """Weekly cash-secured put on SOXL: whole-dollar strike just below Monday's open x (1-PUT_PCT), this week's
+    expiry. No defensive rolling (put2: it lost money at every distance); roll UP same week Mon-Wed for a credit if
+    SOXL rises; if assigned, sell covered calls AT the put strike (put3: all 30-40% assignments since 2010 were back
+    at the strike within ~1 week). Returns a dict and markdown lines."""
+    import yfinance as yf
+    tk = yf.Ticker("SOXL")
+    try:
+        op = float(tk.history(period="1d", interval="1m")["Open"].iloc[0])
+    except Exception:
+        op = float(tk.fast_info["open"])
+    S = float(tk.fast_info["last_price"])
+    fri = _friday(now)
+    exps = [e for e in tk.options if pd.Timestamp(e).date() <= fri]
+    e = exps[-1] if exps else tk.options[0]
+    ch = tk.option_chain(e).puts.copy()
+    ch["mid"] = np.where((ch["bid"] > 0) & (ch["ask"] > 0), (ch["bid"] + ch["ask"]) / 2, ch["lastPrice"])
+    line = math.floor(op * (1 - PUT_PCT))
+    below = ch[ch["strike"] <= line + 1e-9].sort_values("strike")
+    if not len(below):
+        return {}, ["## Weekly cash-secured put", "", "No listed put strike at or below the 35% line."]
+    r = below.iloc[-1]
+    K = float(r.strike); T = _years_left(now, pd.Timestamp(e).date())
+    iv = implied_vol(float(r["mid"]) + S - K * math.exp(-0.04 * T), S, K, T) if r["mid"] > 0 else None  # via parity
+    p_asg = (1 - p_itm(S, K, T, iv)) if iv else None  # P(S_T < K) = 1 - P(call ITM)
+    ev = _events(now.date(), fri)
+    big = [x for x in ev if x.split()[0] in ("NVDA", "AVGO", "AMD", "MU") or "FOMC" in x]
+    out = {"expiry": e, "open": round(op, 2), "price": round(S, 2), "line": line, "strike": K, "bid": float(r.bid),
+           "ask": float(r.ask), "mid": round(float(r["mid"]), 2), "contracts": contracts,
+           "cash_needed": round(K * 100 * contracts, 0), "income": round(float(r["mid"]) * 100 * contracts, 0),
+           "yield_on_cash": round(float(r["mid"]) / K * 100, 2), "p_assign": None if p_asg is None else round(p_asg, 3),
+           "skip_week": bool(big), "events": big}
+    L = ["## Weekly cash-secured put (35% rule, starting with 1 contract)", "",
+         f"Open ${op:.2f} · line open x 0.65 = ${op * (1 - PUT_PCT):.2f} → **sell the ${K:g} put, expiry {e}**", "",
+         f"Bid {r.bid:.2f} / ask {r.ask:.2f} / mid {out['mid']:.2f} → about **${out['income']:,.0f}** for {contracts} contract(s); "
+         f"cash to set aside **${out['cash_needed']:,.0f}** (yield {out['yield_on_cash']:.2f}% for the week)"
+         + (f"; market-implied chance of assignment {p_asg:.0%}" if p_asg is not None else ""), "",
+         ("**Skip this week** — " + "; ".join(big) if big else "No chip-earnings/FOMC brake this week."), "",
+         "Rules: no defensive roll-down; Mon–Wed, if SOXL rises, roll UP same expiry to the new 35% line for a credit; "
+         "if assigned, sell covered calls AT the put strike until called away (history: back at the strike within ~1 week)."]
+    return out, L
+
+
 def run(shares=SHARES):
     now = datetime.now(ET)
     res = pick_soxl(now, shares)
@@ -314,6 +361,12 @@ def run(shares=SHARES):
     for r in res["screen"]:
         L.append(f"| {r['ticker']} | ${r['price']:.2f} | ${r['strike']:.2f} | +{r['otm_pct']:.1%} | {r['yield_wk']:.2%} | "
                  f"{r['p_assign']:.0%} | {r['ret_1y']:+.0%} | {'yes' if r['above_200d'] else 'no'} | ${r['cost_100']:,.0f} |")
+    try:
+        pp, PL = put_pick(now)
+        res["put"] = pp; core.write_json(core.STATE / "cc_pick.json", res)
+        L += [""] + PL
+    except Exception as e:
+        print("[cc] put pick failed:", e)
     (core.REPORTS / f"covered_call_{now:%Y-%m-%d}.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
     return res
