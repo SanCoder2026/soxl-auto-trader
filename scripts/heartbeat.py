@@ -66,6 +66,11 @@ def due(t: datetime):
             out.append(("soxl-cc.yml", {"board": "1"}))  # daily covered-call board + manage(state/cc_positions.txt)
         if wd in (0, 1) and hm == 9 * 60 + 45:
             out.append(("soxl-cc.yml", None))             # weekly covered-call pick (Tue only if Mon was missed: workflow skips)
+    # Overnight session (24/5 venues: Sun 8pm -> Fri 8pm ET): hourly price watch at :40 so the Sunday-evening and
+    # late-night updates have fresh prices (watch only; the bot does not trade extended hours). Santosh, Dec 20 2026.
+    night = (wd in (6, 0, 1, 2, 3) and hm >= 20 * 60) or (wd in (0, 1, 2, 3, 4) and hm < 4 * 60)
+    if night and t.minute == 40:
+        out.append(("soxl-overnight.yml", None))
     if wd == 5 and hm == 9 * 60:
         out.append(("soxl-weekly.yml", None))
     return out
