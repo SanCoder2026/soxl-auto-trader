@@ -1,13 +1,13 @@
 {
   "cycle_start": "2026-12-18",
-  "spent": 0.086535,
-  "calls": 9,
+  "spent": 0.08667,
+  "calls": 10,
   "by_model": {
     "claude-haiku-5-5": {
-      "calls": 8,
-      "usd": 0.000939,
-      "in": 2643,
-      "out": 1350
+      "calls": 9,
+      "usd": 0.001074,
+      "in": 3071,
+      "out": 1534
     },
     "claude-opus-5-5": {
       "calls": 1,
@@ -24,7 +24,7 @@
     }
   ],
   "by_purpose": {
-    "news": 0.000939,
+    "news": 0.001074,
     "weekly_review": 0.085596
   }
 }
