@@ -151,6 +151,10 @@ def run_tournament(df: pd.DataFrame | None = None, force_reselect: bool = False)
     k = int(T.get("top_k", 3))
     brain = load_brain()
     df, R, f = load_market(df)
+    prev_thru = brain.get("data_through")
+    if prev_thru and str(R.index[-1].date()) < prev_thru:  # stale download (e.g. a retry run hit an old cache): change nothing
+        print(f"[tournament] data through {R.index[-1].date()} is older than last run's {prev_thru}; skipping")
+        return brain
     cache = build_cache(f, R, brain.get("candidates", []))
     scores = score_all(cache)
     chosen_now, champ = select(cache, scores, k)

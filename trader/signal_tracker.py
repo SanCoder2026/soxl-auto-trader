@@ -100,6 +100,10 @@ def composite_now(X, T) -> dict:
 
 def run() -> dict:
     df, R, f = load_market()
+    prev_date = read_json(STATE / "signal_ic.json", {}).get("date")
+    if prev_date and str(R.index[-1].date()) < prev_date:  # stale data: don't flip weights backwards
+        print(f"[signal_tracker] data through {R.index[-1].date()} is older than {prev_date}; skipping")
+        return read_json(STATE / "signal_ic.json", {})
     X = indicators(df, R, f)
     T = ic_table(X, R)
     prev = read_json(STATE / "signal_ic.json", {}).get("table", {})
