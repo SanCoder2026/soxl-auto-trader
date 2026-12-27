@@ -81,7 +81,7 @@ h = cc2.load()
 res = {}
 for since in ("2010", "2020", "2024"):
     hh = h[h.index >= f"{since}-01-01"]
-    for H, grid in ((1, (0.30, 0.35, 0.40)), (2, (0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70))):
+    for H, grid in ((1, (0.25, 0.30, 0.35, 0.40)), (2, (0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70))):
         for pct in grid:
             s = simulate(hh, pct, H=H); t = touch_only(hh, pct, H)
             k = f"{since}|{H}wk|{pct:.2f}"
