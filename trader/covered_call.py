@@ -25,8 +25,9 @@ from . import core
 
 ET = ZoneInfo("America/New_York")
 SHARES = 1900  # Santosh added 100 shares (Dec 2026); plan: grow to 2000
-RULE_PCT = 0.35  # Santosh's rule: strike = next whole dollar above open x 1.35 (45% -> 42% Dec 7; -> 35% Dec 15 2026,
-#                 research cc4: 35% + 10% roll-up trigger had 0 assignments 2010-2026 and ~30% more premium than 42%)
+RULE_PCT = 0.30  # Santosh's rule: strike = next whole dollar above open x 1.30 (45% -> 42% Dec 7; -> 35% Dec 15 2026,
+#                 research cc4; -> 30% Dec 27 2026, research cc5: only change that beat 35% after roll costs in every
+#                 period (+7-25%), roll-ups in 9-15% of weeks vs 4-8%; 25% weekly and 2-week calls lost to rolls)
 TARGETS = {"Safe": 0.05, "Balanced": 0.10, "Income": 0.15}
 SCREEN = ["TQQQ", "QQQ", "SPY", "NVDA", "AMD", "AVGO", "MU", "TSLA", "PLTR", "META", "AMZN", "AAPL", "MSFT",
           "COIN", "MSTR", "HOOD", "IBIT", "SLV", "GLD", "SMH", "SOXX", "UPRO", "TNA", "TSLL", "NVDL", "ARM", "SMCI"]
@@ -482,7 +483,7 @@ def sigma_chart(res, png_path):
 
 
 def manage(spec: str, rule_pct: float | None = None, near: float = 0.10):
-    """Santosh's weekly covered-call management rules (RULE_PCT, now 35%), applied to today's OPEN:
+    """Santosh's weekly covered-call management rules (RULE_PCT, now 30%), applied to today's OPEN:
       * SOXL fell: roll DOWN (same expiry) to today's open x (1+RULE_PCT) (rounded up to a whole dollar) if that strike is lower and the roll pays a credit.
       * SOXL open within 10% of a strike: roll diagonally UP-AND-OUT to next week's expiry at today's open x (1+RULE_PCT)
         (highest listed strike that still nets a credit or about even).
