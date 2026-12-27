@@ -12,6 +12,9 @@ import cc2
 OUT = Path("research_out"); OUT.mkdir(exist_ok=True)
 
 h = cc2.load()
+print("last rows:\n" + h[["Open", "High", "Low", "Close"]].tail(8).round(2).to_string())
+bad = h[(h["Open"] / h["Close"].shift(1) - 1).abs() > 0.35]
+print("suspicious opens (>35% gap):\n" + bad[["Open", "Close"]].tail(10).round(2).to_string())
 days = list(h.index); wk = h["wk"].to_numpy(); weeks = sorted(set(wk))
 first, last = {}, {}
 for d, w in zip(days, wk):
@@ -95,11 +98,16 @@ for since in ("2010", "2020", "2024"):
     hh = h[h.index >= f"{since}-01-01"]
     strategies = {"fixed 30%": (0.30, 0.30), "fixed 35%": (0.35, 0.35), "up 20 / down 40": (0.20, 0.40),
                   "up 25 / down 40": (0.25, 0.40), "up 25 / down 35": (0.25, 0.35), "up 30 / down 40": (0.30, 0.40),
-                  "up 20 / down 35": (0.20, 0.35), "up 35 / down 25": (0.35, 0.25)}
+                  "up 20 / down 35": (0.20, 0.35)}
     print(f"\n== {since}+ full routine")
-    for name, (pu, pdn) in strategies.items():
-        s = simulate(hh, lambda w, pu=pu, pdn=pdn: pu if prev_ret.get(w, 0) > 0 else pdn)
+    fns = {n: (lambda w, pu=pu, pdn=pdn: pu if prev_ret.get(w, 0) > 0 else pdn) for n, (pu, pdn) in strategies.items()}
+    fns["30, but 40 after big down (<-10%)"] = lambda w: 0.40 if prev_ret.get(w, 0) < -0.10 else 0.30
+    fns["25 up / 30 small down / 40 big down"] = lambda w: 0.40 if prev_ret.get(w, 0) < -0.10 else 0.25 if prev_ret.get(w, 0) > 0 else 0.30
+    fns["30, but 45 after big down"] = lambda w: 0.45 if prev_ret.get(w, 0) < -0.10 else 0.30
+    for name, fn in fns.items():
+        s = simulate(hh, fn)
         res["part_b"][f"{since}|{name}"] = s
-        print(f"{name:18s} roll-up weeks {s['roll_rate']:.1%} rollups {s['roll_up']} rolldowns {s['roll_down']} "
+        lastK = s.get("open_K")
+        print(f"{name:36s} roll-up weeks {s['roll_rate']:.1%} rollups {s['roll_up']} rolldowns {s['roll_down']} "
               f"assigned {s['assigned']} prem/wk {s['prem_pct_per_week']:.3f}%  {s['assigned_dates'][-3:]}")
 (OUT / "cc6_summary.json").write_text(json.dumps(res, indent=1, default=float))
