@@ -245,6 +245,37 @@ def screen(now, target_p=0.15):
     return d.sort_values("score", ascending=False)
 
 
+BIG_MOVE = 0.10   # Santosh, Dec 27 2026 (research cc6): if LAST week (Mon open -> Fri close) moved more than 10%,
+RULE_UP, RULE_DOWN = 0.25, 0.35  # use 25% after a big up week and 35% after a big down week; otherwise RULE_PCT (30%).
+#  cc6 full routine vs fixed 30%: roll-up weeks 7.3/14.5/12.2% vs 9.0/16.7/14.3% (2010+/2020+/2024+),
+#  premium/week +2% / +5% / -3%.
+
+
+def week_rule_pct(now=None):
+    """(pct, last_week_return) for the current week, from last week's Monday open -> Friday close."""
+    try:
+        import yfinance as yf
+        now = now or datetime.now(ET)
+        h = yf.Ticker("SOXL").history(period="1mo", interval="1d", auto_adjust=False)
+        h.index = h.index.tz_localize(None) if h.index.tz is not None else h.index
+        monday = pd.Timestamp((now.date() - timedelta(days=now.weekday())))
+        prev = h[(h.index >= monday - pd.Timedelta(days=7)) & (h.index < monday)]
+        if prev.empty:
+            return RULE_PCT, None
+        r = float(prev["Close"].iloc[-1] / prev["Open"].iloc[0] - 1)
+        return (RULE_UP if r > BIG_MOVE else RULE_DOWN if r < -BIG_MOVE else RULE_PCT), r
+    except Exception as e:
+        print(f"[cc] week_rule_pct fell back to {RULE_PCT:.0%}: {e}")
+        return RULE_PCT, None
+
+
+def _rule_note(pct, r):
+    if r is None:
+        return f"{pct:.0%} rule"
+    why = "big up week" if r > BIG_MOVE else "big down week" if r < -BIG_MOVE else "normal week"
+    return f"{pct:.0%} rule (last week {r:+.1%}: {why})"
+
+
 PUT_PCT = 0.35  # Santosh's cash-secured put rule (Dec 19 2026, research put1-3): strike = whole dollar below open x 0.65
 PUT_CONTRACTS = 1  # starting with 1 put to study it
 
@@ -339,13 +370,14 @@ def run(shares=SHARES):
             base = float(yf.Ticker("SOXL").fast_info["open"]) or res["price"]
         except Exception:
             base = res["price"]
-        floor45 = float(math.ceil(base * (1 + RULE_PCT)))  # next whole dollar above open x (1+RULE_PCT)
+        wk_pct, wk_ret = week_rule_pct()
+        floor45 = float(math.ceil(base * (1 + wk_pct)))  # next whole dollar above open x (1+this week's %)
         strikes = sorted(res.get("listed_strikes", []))
-        L += ["", f"**Final picks — highest of model, history and Santosh's +{RULE_PCT:.0%} line (${floor45:.0f}):**", ""]
+        L += ["", f"**Final picks — highest of model, history and Santosh's {_rule_note(wk_pct, wk_ret)} line (${floor45:.0f}):**", ""]
         fin = {}
         for n in ("Income", "Balanced", "Safe"):
             lp = res["picks"].get(n)
-            cands = {"model": lp["strike"] if lp else 0, "history": vm["strikes"][n], f"+{RULE_PCT:.0%} rule": floor45}
+            cands = {"model": lp["strike"] if lp else 0, "history": vm["strikes"][n], f"+{wk_pct:.0%} rule": floor45}
             src = max(cands, key=cands.get)
             k = cands[src]
             up = [x for x in strikes if x >= k - 1e-9]
@@ -502,7 +534,9 @@ def manage(spec: str, rule_pct: float | None = None, near: float = 0.10):
     exp1, ch1 = _chain(tk, fri)
     exp2, ch2 = _chain(tk, fri + timedelta(days=7))
     c1, c2 = ch1.set_index("strike"), ch2.set_index("strike")
-    rule_pct = RULE_PCT if rule_pct is None else rule_pct
+    wk_ret = None
+    if rule_pct is None:
+        rule_pct, wk_ret = week_rule_pct(now)
     target = float(math.ceil(op * (1 + rule_pct)))  # next whole dollar above the line
     # Brakes on rolling DOWN (research cc3, Dec 7 2026). The only assignment in 16 years of the 42% routine came
     # after a midweek roll-down into NVIDIA's May 2023 earnings week; blocking roll-downs in chip-earnings/FOMC
@@ -522,7 +556,7 @@ def manage(spec: str, rule_pct: float | None = None, near: float = 0.10):
         big_ev = big_ev + ["CPI report tomorrow 8:30am"]
     brake = late or bool(big_ev)
     L = [f"# Covered-call management {now:%a %b %d %H:%M} ET", "",
-         f"SOXL open ${op:.2f} · now ${S:.2f} · your +{rule_pct:.0%} line from today's open: **${target:.2f}** · "
+         f"SOXL open ${op:.2f} · now ${S:.2f} · your {_rule_note(rule_pct, wk_ret)} line from today's open: **${target:.2f}** · "
          f"this expiry {exp1}, next {exp2}", "",
          ("**Roll-downs paused today:** " + ("Thursday/Friday rule; " if late else "") +
           (f"big event this week ({'; '.join(big_ev)})" if big_ev else "") if brake else "Roll-downs allowed today."),
@@ -589,10 +623,11 @@ def board(strike_lo: float = 1.0, strike_hi: float = 1.8):
         op = float(tk.fast_info["open"])
     S = float(tk.fast_info["last_price"])
     fri = _friday(now)
+    rp, wr = week_rule_pct(now)
     out = {"time": f"{now:%Y-%m-%d %H:%M}", "open": round(op, 2), "price": round(S, 2),
-           "rule_line": float(math.ceil(op * (1 + RULE_PCT))), "rule_pct": RULE_PCT, "expiries": {}}
+           "rule_line": float(math.ceil(op * (1 + rp))), "rule_pct": rp, "last_week_return": wr, "expiries": {}}
     md = [f"# SOXL covered-call board {now:%a %b %d %H:%M} ET", "",
-          f"Open ${op:.2f} · now ${S:.2f} · rule line (open x {1 + RULE_PCT:.2f}): **${out['rule_line']:.0f}** · "
+          f"Open ${op:.2f} · now ${S:.2f} · {_rule_note(rp, wr)} line (open x {1 + rp:.2f}): **${out['rule_line']:.0f}** · "
           f"roll-up trigger = strike x 0.90", ""]
     for label, target in (("this week", fri), ("next week", fri + timedelta(days=7))):
         exp, ch = _chain(tk, target)
