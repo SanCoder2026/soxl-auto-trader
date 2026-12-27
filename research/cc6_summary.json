@@ -5,15 +5,15 @@
     "cls": "down",
     "pct": 0.15,
     "n": 392,
-    "roll_rate": 0.5918,
-    "prem": 0.8719
+    "roll_rate": 0.5944,
+    "prem": 0.8713
    },
    {
     "cls": "down",
     "pct": 0.2,
     "n": 392,
     "roll_rate": 0.3393,
-    "prem": 0.5557
+    "prem": 0.5555
    },
    {
     "cls": "down",
@@ -41,7 +41,7 @@
     "pct": 0.4,
     "n": 392,
     "roll_rate": 0.0255,
-    "prem": 0.1423
+    "prem": 0.1422
    },
    {
     "cls": "down",
@@ -61,22 +61,22 @@
     "cls": "up",
     "pct": 0.15,
     "n": 480,
-    "roll_rate": 0.5042,
-    "prem": 0.657
+    "roll_rate": 0.5021,
+    "prem": 0.6574
    },
    {
     "cls": "up",
     "pct": 0.2,
     "n": 480,
-    "roll_rate": 0.275,
-    "prem": 0.3934
+    "roll_rate": 0.2729,
+    "prem": 0.3936
    },
    {
     "cls": "up",
     "pct": 0.25,
     "n": 480,
     "roll_rate": 0.1146,
-    "prem": 0.2484
+    "prem": 0.2485
    },
    {
     "cls": "up",
@@ -231,22 +231,22 @@
     "cls4": "down (0..-10%)",
     "pct": 0.15,
     "n": 250,
-    "roll_rate": 0.552,
-    "prem": 0.5437
+    "roll_rate": 0.556,
+    "prem": 0.5428
    },
    {
     "cls4": "down (0..-10%)",
     "pct": 0.2,
     "n": 250,
     "roll_rate": 0.268,
-    "prem": 0.3147
+    "prem": 0.3144
    },
    {
     "cls4": "down (0..-10%)",
     "pct": 0.25,
     "n": 250,
     "roll_rate": 0.124,
-    "prem": 0.1921
+    "prem": 0.192
    },
    {
     "cls4": "down (0..-10%)",
@@ -287,22 +287,22 @@
     "cls4": "up (0..+10%)",
     "pct": 0.15,
     "n": 322,
-    "roll_rate": 0.5093,
-    "prem": 0.4528
+    "roll_rate": 0.5062,
+    "prem": 0.4535
    },
    {
     "cls4": "up (0..+10%)",
     "pct": 0.2,
     "n": 322,
-    "roll_rate": 0.2702,
-    "prem": 0.2481
+    "roll_rate": 0.2671,
+    "prem": 0.2484
    },
    {
     "cls4": "up (0..+10%)",
     "pct": 0.25,
     "n": 322,
     "roll_rate": 0.1087,
-    "prem": 0.1431
+    "prem": 0.1432
    },
    {
     "cls4": "up (0..+10%)",
@@ -344,114 +344,114 @@
    {
     "cls": "down",
     "pct": 0.15,
-    "n": 166,
-    "roll_rate": 0.6446,
-    "prem": 1.6182
+    "n": 165,
+    "roll_rate": 0.6485,
+    "prem": 1.6266
    },
    {
     "cls": "down",
     "pct": 0.2,
-    "n": 166,
-    "roll_rate": 0.4277,
-    "prem": 1.1033
+    "n": 165,
+    "roll_rate": 0.4303,
+    "prem": 1.1095
    },
    {
     "cls": "down",
     "pct": 0.25,
-    "n": 166,
-    "roll_rate": 0.2651,
-    "prem": 0.7765
+    "n": 165,
+    "roll_rate": 0.2667,
+    "prem": 0.7811
    },
    {
     "cls": "down",
     "pct": 0.3,
-    "n": 166,
-    "roll_rate": 0.2169,
-    "prem": 0.5641
+    "n": 165,
+    "roll_rate": 0.2182,
+    "prem": 0.5675
    },
    {
     "cls": "down",
     "pct": 0.35,
-    "n": 166,
-    "roll_rate": 0.1084,
-    "prem": 0.4218
+    "n": 165,
+    "roll_rate": 0.1091,
+    "prem": 0.4244
    },
    {
     "cls": "down",
     "pct": 0.4,
-    "n": 166,
-    "roll_rate": 0.0542,
-    "prem": 0.3233
+    "n": 165,
+    "roll_rate": 0.0545,
+    "prem": 0.3253
    },
    {
     "cls": "down",
     "pct": 0.45,
-    "n": 166,
-    "roll_rate": 0.0482,
-    "prem": 0.2528
+    "n": 165,
+    "roll_rate": 0.0485,
+    "prem": 0.2543
    },
    {
     "cls": "down",
     "pct": 0.5,
-    "n": 166,
-    "roll_rate": 0.012,
-    "prem": 0.2008
+    "n": 165,
+    "roll_rate": 0.0121,
+    "prem": 0.202
    },
    {
     "cls": "up",
     "pct": 0.15,
-    "n": 198,
-    "roll_rate": 0.5909,
-    "prem": 1.1817
+    "n": 199,
+    "roll_rate": 0.5879,
+    "prem": 1.177
    },
    {
     "cls": "up",
     "pct": 0.2,
-    "n": 198,
-    "roll_rate": 0.3737,
-    "prem": 0.7611
+    "n": 199,
+    "roll_rate": 0.3719,
+    "prem": 0.7576
    },
    {
     "cls": "up",
     "pct": 0.25,
-    "n": 198,
-    "roll_rate": 0.1869,
-    "prem": 0.5084
+    "n": 199,
+    "roll_rate": 0.1859,
+    "prem": 0.506
    },
    {
     "cls": "up",
     "pct": 0.3,
-    "n": 198,
-    "roll_rate": 0.101,
-    "prem": 0.3517
+    "n": 199,
+    "roll_rate": 0.1005,
+    "prem": 0.3499
    },
    {
     "cls": "up",
     "pct": 0.35,
-    "n": 198,
-    "roll_rate": 0.0556,
-    "prem": 0.2509
+    "n": 199,
+    "roll_rate": 0.0553,
+    "prem": 0.2497
    },
    {
     "cls": "up",
     "pct": 0.4,
-    "n": 198,
-    "roll_rate": 0.0202,
-    "prem": 0.184
+    "n": 199,
+    "roll_rate": 0.0201,
+    "prem": 0.183
    },
    {
     "cls": "up",
     "pct": 0.45,
-    "n": 198,
-    "roll_rate": 0.0051,
-    "prem": 0.138
+    "n": 199,
+    "roll_rate": 0.005,
+    "prem": 0.1373
    },
    {
     "cls": "up",
     "pct": 0.5,
-    "n": 198,
-    "roll_rate": 0.0051,
-    "prem": 0.1056
+    "n": 199,
+    "roll_rate": 0.005,
+    "prem": 0.1051
    }
   ],
   "2020|cls4": [
@@ -570,114 +570,114 @@
    {
     "cls4": "down (0..-10%)",
     "pct": 0.15,
-    "n": 89,
-    "roll_rate": 0.618,
-    "prem": 1.1181
+    "n": 88,
+    "roll_rate": 0.625,
+    "prem": 1.1282
    },
    {
     "cls4": "down (0..-10%)",
     "pct": 0.2,
-    "n": 89,
-    "roll_rate": 0.382,
-    "prem": 0.6991
+    "n": 88,
+    "roll_rate": 0.3864,
+    "prem": 0.7063
    },
    {
     "cls4": "down (0..-10%)",
     "pct": 0.25,
-    "n": 89,
-    "roll_rate": 0.2022,
-    "prem": 0.4511
+    "n": 88,
+    "roll_rate": 0.2045,
+    "prem": 0.456
    },
    {
     "cls4": "down (0..-10%)",
     "pct": 0.3,
-    "n": 89,
-    "roll_rate": 0.1348,
-    "prem": 0.3011
+    "n": 88,
+    "roll_rate": 0.1364,
+    "prem": 0.3044
    },
    {
     "cls4": "down (0..-10%)",
     "pct": 0.35,
-    "n": 89,
-    "roll_rate": 0.0449,
-    "prem": 0.2079
+    "n": 88,
+    "roll_rate": 0.0455,
+    "prem": 0.2103
    },
    {
     "cls4": "down (0..-10%)",
     "pct": 0.4,
-    "n": 89,
-    "roll_rate": 0.0112,
-    "prem": 0.1483
+    "n": 88,
+    "roll_rate": 0.0114,
+    "prem": 0.1499
    },
    {
     "cls4": "down (0..-10%)",
     "pct": 0.45,
-    "n": 89,
-    "roll_rate": 0.0112,
-    "prem": 0.1088
+    "n": 88,
+    "roll_rate": 0.0114,
+    "prem": 0.11
    },
    {
     "cls4": "down (0..-10%)",
     "pct": 0.5,
-    "n": 89,
+    "n": 88,
     "roll_rate": 0.0,
-    "prem": 0.0818
+    "prem": 0.0827
    },
    {
     "cls4": "up (0..+10%)",
     "pct": 0.15,
-    "n": 117,
-    "roll_rate": 0.5897,
-    "prem": 0.8781
+    "n": 118,
+    "roll_rate": 0.5847,
+    "prem": 0.8726
    },
    {
     "cls4": "up (0..+10%)",
     "pct": 0.2,
-    "n": 117,
-    "roll_rate": 0.3761,
-    "prem": 0.5214
+    "n": 118,
+    "roll_rate": 0.3729,
+    "prem": 0.5176
    },
    {
     "cls4": "up (0..+10%)",
     "pct": 0.25,
-    "n": 117,
-    "roll_rate": 0.188,
-    "prem": 0.3188
+    "n": 118,
+    "roll_rate": 0.1864,
+    "prem": 0.3162
    },
    {
     "cls4": "up (0..+10%)",
     "pct": 0.3,
-    "n": 117,
-    "roll_rate": 0.0855,
-    "prem": 0.1999
+    "n": 118,
+    "roll_rate": 0.0847,
+    "prem": 0.1983
    },
    {
     "cls4": "up (0..+10%)",
     "pct": 0.35,
-    "n": 117,
-    "roll_rate": 0.0427,
-    "prem": 0.1281
+    "n": 118,
+    "roll_rate": 0.0424,
+    "prem": 0.127
    },
    {
     "cls4": "up (0..+10%)",
     "pct": 0.4,
-    "n": 117,
-    "roll_rate": 0.0171,
-    "prem": 0.0836
+    "n": 118,
+    "roll_rate": 0.0169,
+    "prem": 0.0828
    },
    {
     "cls4": "up (0..+10%)",
     "pct": 0.45,
-    "n": 117,
+    "n": 118,
     "roll_rate": 0.0,
-    "prem": 0.0553
+    "prem": 0.0549
    },
    {
     "cls4": "up (0..+10%)",
     "pct": 0.5,
-    "n": 117,
+    "n": 118,
     "roll_rate": 0.0,
-    "prem": 0.0372
+    "prem": 0.0369
    }
   ],
   "2024|cls": [
@@ -1027,138 +1027,152 @@
    "weeks_covered": 873,
    "assigned": 1,
    "roll_up": 164,
-   "roll_down": 625,
-   "premium": 1.5414656736164838,
+   "roll_down": 626,
+   "premium": 1.5414648985708994,
    "rolled_weeks": 64,
    "assigned_dates": [
     "2026-12-24 close 38.77 > 35.10"
    ],
    "roll_rate": 0.09026798307475317,
-   "prem_pct_per_week": 0.17657109663419057
+   "prem_pct_per_week": 0.17657100785462765
   },
   "2010|fixed 35%": {
    "weeks_sold": 791,
    "weeks_covered": 873,
    "assigned": 1,
    "roll_up": 82,
-   "roll_down": 623,
-   "premium": 1.2438749819399353,
+   "roll_down": 624,
+   "premium": 1.2438742819905761,
    "rolled_weeks": 27,
    "assigned_dates": [
     "2026-12-24 close 38.77 > 36.45"
    ],
    "roll_rate": 0.03413400758533502,
-   "prem_pct_per_week": 0.14248281580067987
+   "prem_pct_per_week": 0.1424827356232046
   },
   "2010|up 20 / down 40": {
-   "weeks_sold": 503,
+   "weeks_sold": 504,
    "weeks_covered": 873,
    "assigned": 1,
-   "roll_up": 370,
+   "roll_up": 369,
    "roll_down": 574,
-   "premium": 2.549920248926343,
-   "rolled_weeks": 84,
+   "premium": 2.5496411373835564,
+   "rolled_weeks": 83,
    "assigned_dates": [
     "2026-12-24 close 38.77 > 19.06"
    ],
-   "roll_rate": 0.16699801192842942,
-   "prem_pct_per_week": 0.29208708464219274
+   "roll_rate": 0.16468253968253968,
+   "prem_pct_per_week": 0.2920551131023547
   },
   "2010|up 25 / down 40": {
    "weeks_sold": 724,
    "weeks_covered": 873,
    "assigned": 1,
    "roll_up": 149,
-   "roll_down": 635,
-   "premium": 1.59004967954127,
+   "roll_down": 636,
+   "premium": 1.5902456587389275,
    "rolled_weeks": 61,
    "assigned_dates": [
     "2026-12-24 close 38.77 > 37.80"
    ],
    "roll_rate": 0.08425414364640885,
-   "prem_pct_per_week": 0.18213627486154296
+   "prem_pct_per_week": 0.18215872379598255
   },
   "2010|up 25 / down 35": {
    "weeks_sold": 707,
    "weeks_covered": 873,
    "assigned": 1,
    "roll_up": 166,
-   "roll_down": 646,
-   "premium": 1.7124089234706328,
+   "roll_down": 647,
+   "premium": 1.7125969930601104,
    "rolled_weeks": 65,
    "assigned_dates": [
     "2026-12-24 close 38.77 > 36.45"
    ],
    "roll_rate": 0.09193776520509193,
-   "prem_pct_per_week": 0.19615222491072543
+   "prem_pct_per_week": 0.19617376781902754
   },
   "2010|up 30 / down 40": {
    "weeks_sold": 790,
    "weeks_covered": 873,
    "assigned": 1,
    "roll_up": 83,
-   "roll_down": 621,
-   "premium": 1.2680287406179214,
+   "roll_down": 622,
+   "premium": 1.2680719310321404,
    "rolled_weeks": 32,
    "assigned_dates": [
     "2026-12-24 close 38.77 > 37.80"
    ],
    "roll_rate": 0.04050632911392405,
-   "prem_pct_per_week": 0.1452495693720414
+   "prem_pct_per_week": 0.14525451672762205
   },
   "2010|up 20 / down 35": {
-   "weeks_sold": 460,
+   "weeks_sold": 461,
    "weeks_covered": 873,
    "assigned": 1,
-   "roll_up": 413,
+   "roll_up": 412,
    "roll_down": 526,
-   "premium": 2.244379093091493,
-   "rolled_weeks": 73,
+   "premium": 2.243279138750663,
+   "rolled_weeks": 72,
    "assigned_dates": [
     "2026-12-24 close 38.77 > 10.59"
    ],
-   "roll_rate": 0.15869565217391304,
-   "prem_pct_per_week": 0.25708809771952956
+   "roll_rate": 0.1561822125813449,
+   "prem_pct_per_week": 0.2569621006587243
   },
   "2010|30, but 40 after big down (<-10%)": {
    "weeks_sold": 772,
    "weeks_covered": 873,
    "assigned": 1,
    "roll_up": 101,
-   "roll_down": 626,
-   "premium": 1.3810007895384508,
+   "roll_down": 627,
+   "premium": 1.3810007466175789,
    "rolled_weeks": 44,
    "assigned_dates": [
     "2026-12-24 close 38.77 > 37.80"
    ],
    "roll_rate": 0.05699481865284974,
-   "prem_pct_per_week": 0.1581902393514835
+   "prem_pct_per_week": 0.15819023443500332
   },
   "2010|25 up / 30 small down / 40 big down": {
    "weeks_sold": 709,
    "weeks_covered": 873,
    "assigned": 1,
    "roll_up": 164,
-   "roll_down": 650,
-   "premium": 1.6890373977302224,
+   "roll_down": 651,
+   "premium": 1.6891901209075295,
    "rolled_weeks": 70,
    "assigned_dates": [
     "2026-12-24 close 38.77 > 37.80"
    ],
    "roll_rate": 0.09873060648801128,
-   "prem_pct_per_week": 0.19347507419590176
+   "prem_pct_per_week": 0.19349256825973993
+  },
+  "2010|SANTOSH: 25 big up / 30 / 35 big down": {
+   "weeks_sold": 737,
+   "weeks_covered": 873,
+   "assigned": 1,
+   "roll_up": 136,
+   "roll_down": 642,
+   "premium": 1.5769834139752803,
+   "rolled_weeks": 54,
+   "assigned_dates": [
+    "2026-12-24 close 38.77 > 36.45"
+   ],
+   "roll_rate": 0.07327001356852103,
+   "prem_pct_per_week": 0.18063956632019249
   },
   "2010|30, but 45 after big down": {
    "weeks_sold": 777,
    "weeks_covered": 873,
    "assigned": 0,
    "roll_up": 96,
-   "roll_down": 628,
-   "premium": 1.3919570610583598,
+   "roll_down": 629,
+   "premium": 1.3919569111336156,
    "rolled_weeks": 42,
    "assigned_dates": [],
    "roll_rate": 0.05405405405405406,
-   "prem_pct_per_week": 0.15944525327128978
+   "prem_pct_per_week": 0.15944523609777958
   },
   "2020|fixed 30%": {
    "weeks_sold": 258,
@@ -1166,13 +1180,13 @@
    "assigned": 1,
    "roll_up": 107,
    "roll_down": 229,
-   "premium": 1.307673038779703,
+   "premium": 1.3076724862046463,
    "rolled_weeks": 43,
    "assigned_dates": [
     "2026-12-24 close 38.77 > 35.10"
    ],
    "roll_rate": 0.16666666666666666,
-   "prem_pct_per_week": 0.358266585967042
+   "prem_pct_per_week": 0.3582664345766154
   },
   "2020|fixed 35%": {
    "weeks_sold": 295,
@@ -1180,13 +1194,13 @@
    "assigned": 1,
    "roll_up": 70,
    "roll_down": 231,
-   "premium": 1.1466412684305927,
+   "premium": 1.1466412046377494,
    "rolled_weeks": 22,
    "assigned_dates": [
     "2026-12-24 close 38.77 > 36.45"
    ],
    "roll_rate": 0.07457627118644068,
-   "prem_pct_per_week": 0.3141482927207103
+   "prem_pct_per_week": 0.314148275243219
   },
   "2020|up 20 / down 40": {
    "weeks_sold": 104,
@@ -1194,13 +1208,13 @@
    "assigned": 1,
    "roll_up": 261,
    "roll_down": 191,
-   "premium": 2.045156943693288,
+   "premium": 2.0459326326506933,
    "rolled_weeks": 30,
    "assigned_dates": [
     "2026-12-24 close 38.77 > 19.06"
    ],
    "roll_rate": 0.28846153846153844,
-   "prem_pct_per_week": 0.5603169708748734
+   "prem_pct_per_week": 0.5605294883974502
   },
   "2020|up 25 / down 40": {
    "weeks_sold": 251,
@@ -1208,13 +1222,13 @@
    "assigned": 1,
    "roll_up": 114,
    "roll_down": 239,
-   "premium": 1.3649523157190466,
+   "premium": 1.3651487208842352,
    "rolled_weeks": 34,
    "assigned_dates": [
     "2026-12-24 close 38.77 > 37.80"
    ],
    "roll_rate": 0.13545816733067728,
-   "prem_pct_per_week": 0.37395953855316344
+   "prem_pct_per_week": 0.37401334818746174
   },
   "2020|up 25 / down 35": {
    "weeks_sold": 238,
@@ -1222,13 +1236,13 @@
    "assigned": 1,
    "roll_up": 127,
    "roll_down": 249,
-   "premium": 1.469776107606641,
+   "premium": 1.4699648795317157,
    "rolled_weeks": 38,
    "assigned_dates": [
     "2026-12-24 close 38.77 > 36.45"
    ],
    "roll_rate": 0.15966386554621848,
-   "prem_pct_per_week": 0.40267838564565506
+   "prem_pct_per_week": 0.402730103981292
   },
   "2020|up 30 / down 40": {
    "weeks_sold": 296,
@@ -1236,13 +1250,13 @@
    "assigned": 1,
    "roll_up": 69,
    "roll_down": 228,
-   "premium": 1.145925704228825,
+   "premium": 1.1459689760936898,
    "rolled_weeks": 23,
    "assigned_dates": [
     "2026-12-24 close 38.77 > 37.80"
    ],
    "roll_rate": 0.0777027027027027,
-   "prem_pct_per_week": 0.3139522477339246
+   "prem_pct_per_week": 0.31396410303936706
   },
   "2020|up 20 / down 35": {
    "weeks_sold": 65,
@@ -1250,13 +1264,13 @@
    "assigned": 1,
    "roll_up": 300,
    "roll_down": 144,
-   "premium": 1.7280128896164348,
+   "premium": 1.7279677690457063,
    "rolled_weeks": 19,
    "assigned_dates": [
     "2026-12-24 close 38.77 > 10.59"
    ],
    "roll_rate": 0.2923076923076923,
-   "prem_pct_per_week": 0.4734281889360096
+   "prem_pct_per_week": 0.47341582713581
   },
   "2020|30, but 40 after big down (<-10%)": {
    "weeks_sold": 283,
@@ -1264,13 +1278,13 @@
    "assigned": 1,
    "roll_up": 82,
    "roll_down": 232,
-   "premium": 1.2310662974315163,
+   "premium": 1.2310663406998401,
    "rolled_weeks": 31,
    "assigned_dates": [
     "2026-12-24 close 38.77 > 37.80"
    ],
    "roll_rate": 0.10954063604240283,
-   "prem_pct_per_week": 0.33727843765247023
+   "prem_pct_per_week": 0.33727844950680547
   },
   "2020|25 up / 30 small down / 40 big down": {
    "weeks_sold": 241,
@@ -1278,13 +1292,27 @@
    "assigned": 1,
    "roll_up": 124,
    "roll_down": 249,
-   "premium": 1.4396962415665466,
+   "premium": 1.4398493958895402,
    "rolled_weeks": 39,
    "assigned_dates": [
     "2026-12-24 close 38.77 > 37.80"
    ],
    "roll_rate": 0.16182572614107885,
-   "prem_pct_per_week": 0.39443732645658813
+   "prem_pct_per_week": 0.3944792865450795
+  },
+  "2020|SANTOSH: 25 big up / 30 / 35 big down": {
+   "weeks_sold": 256,
+   "weeks_covered": 365,
+   "assigned": 1,
+   "roll_up": 109,
+   "roll_down": 242,
+   "premium": 1.3685481751653354,
+   "rolled_weeks": 37,
+   "assigned_dates": [
+    "2026-12-24 close 38.77 > 36.45"
+   ],
+   "roll_rate": 0.14453125,
+   "prem_pct_per_week": 0.37494470552474946
   },
   "2020|30, but 45 after big down": {
    "weeks_sold": 285,
@@ -1292,11 +1320,11 @@
    "assigned": 0,
    "roll_up": 80,
    "roll_down": 232,
-   "premium": 1.2435915400151203,
+   "premium": 1.243591540504002,
    "rolled_weeks": 29,
    "assigned_dates": [],
    "roll_rate": 0.10175438596491228,
-   "prem_pct_per_week": 0.34071001096304665
+   "prem_pct_per_week": 0.3407100110969868
   },
   "2024|fixed 30%": {
    "weeks_sold": 98,
@@ -1304,13 +1332,13 @@
    "assigned": 1,
    "roll_up": 58,
    "roll_down": 90,
-   "premium": 0.7068068654611575,
+   "premium": 0.7068067264204329,
    "rolled_weeks": 14,
    "assigned_dates": [
     "2026-12-24 close 38.77 > 35.10"
    ],
    "roll_rate": 0.14285714285714285,
-   "prem_pct_per_week": 0.4530813240135625
+   "prem_pct_per_week": 0.4530812348848928
   },
   "2024|fixed 35%": {
    "weeks_sold": 110,
@@ -1318,13 +1346,13 @@
    "assigned": 1,
    "roll_up": 46,
    "roll_down": 89,
-   "premium": 0.6556808202086576,
+   "premium": 0.6556806241144224,
    "rolled_weeks": 4,
    "assigned_dates": [
     "2026-12-24 close 38.77 > 36.45"
    ],
    "roll_rate": 0.03636363636363636,
-   "prem_pct_per_week": 0.4203082180824728
+   "prem_pct_per_week": 0.42030809238104
   },
   "2024|up 20 / down 40": {
    "weeks_sold": 36,
@@ -1332,13 +1360,13 @@
    "assigned": 1,
    "roll_up": 120,
    "roll_down": 48,
-   "premium": 0.4614814184712572,
+   "premium": 0.4614810621307812,
    "rolled_weeks": 7,
    "assigned_dates": [
     "2026-12-24 close 38.77 > 32.80"
    ],
    "roll_rate": 0.19444444444444445,
-   "prem_pct_per_week": 0.2958214220969597
+   "prem_pct_per_week": 0.29582119367357773
   },
   "2024|up 25 / down 40": {
    "weeks_sold": 88,
@@ -1346,13 +1374,13 @@
    "assigned": 1,
    "roll_up": 68,
    "roll_down": 97,
-   "premium": 0.6745533365999247,
+   "premium": 0.674552991744088,
    "rolled_weeks": 14,
    "assigned_dates": [
     "2026-12-24 close 38.77 > 37.80"
    ],
    "roll_rate": 0.1590909090909091,
-   "prem_pct_per_week": 0.4324059849999517
+   "prem_pct_per_week": 0.43240576393851793
   },
   "2024|up 25 / down 35": {
    "weeks_sold": 86,
@@ -1360,13 +1388,13 @@
    "assigned": 1,
    "roll_up": 70,
    "roll_down": 99,
-   "premium": 0.7189968082303962,
+   "premium": 0.7189964242727669,
    "rolled_weeks": 15,
    "assigned_dates": [
     "2026-12-24 close 38.77 > 36.45"
    ],
    "roll_rate": 0.1744186046511628,
-   "prem_pct_per_week": 0.46089538989127965
+   "prem_pct_per_week": 0.4608951437645941
   },
   "2024|up 30 / down 40": {
    "weeks_sold": 108,
@@ -1374,13 +1402,13 @@
    "assigned": 1,
    "roll_up": 48,
    "roll_down": 90,
-   "premium": 0.6284113655857543,
+   "premium": 0.6284111950567854,
    "rolled_weeks": 7,
    "assigned_dates": [
     "2026-12-24 close 38.77 > 37.80"
    ],
    "roll_rate": 0.06481481481481481,
-   "prem_pct_per_week": 0.40282779845240657
+   "prem_pct_per_week": 0.40282768913896505
   },
   "2024|up 20 / down 35": {
    "weeks_sold": 3,
@@ -1388,13 +1416,13 @@
    "assigned": 1,
    "roll_up": 153,
    "roll_down": 44,
-   "premium": 0.8852576667300115,
+   "premium": 0.8852575693449697,
    "rolled_weeks": 1,
    "assigned_dates": [
     "2026-12-24 close 38.77 > 19.27"
    ],
    "roll_rate": 0.3333333333333333,
-   "prem_pct_per_week": 0.5674728632884689
+   "prem_pct_per_week": 0.56747280086216
   },
   "2024|30, but 40 after big down (<-10%)": {
    "weeks_sold": 105,
@@ -1402,13 +1430,13 @@
    "assigned": 1,
    "roll_up": 51,
    "roll_down": 90,
-   "premium": 0.6619126979162961,
+   "premium": 0.6619125444735645,
    "rolled_weeks": 9,
    "assigned_dates": [
     "2026-12-24 close 38.77 > 37.80"
    ],
    "roll_rate": 0.08571428571428572,
-   "prem_pct_per_week": 0.4243030114848052
+   "prem_pct_per_week": 0.42430291312407986
   },
   "2024|25 up / 30 small down / 40 big down": {
    "weeks_sold": 87,
@@ -1416,13 +1444,27 @@
    "assigned": 1,
    "roll_up": 69,
    "roll_down": 100,
-   "premium": 0.7067711441759078,
+   "premium": 0.7067707948269821,
    "rolled_weeks": 15,
    "assigned_dates": [
     "2026-12-24 close 38.77 > 37.80"
    ],
    "roll_rate": 0.1724137931034483,
-   "prem_pct_per_week": 0.453058425753787
+   "prem_pct_per_week": 0.45305820181216805
+  },
+  "2024|SANTOSH: 25 big up / 30 / 35 big down": {
+   "weeks_sold": 98,
+   "weeks_covered": 156,
+   "assigned": 1,
+   "roll_up": 58,
+   "roll_down": 94,
+   "premium": 0.6852118140487307,
+   "rolled_weeks": 12,
+   "assigned_dates": [
+    "2026-12-24 close 38.77 > 36.45"
+   ],
+   "roll_rate": 0.12244897959183673,
+   "prem_pct_per_week": 0.4392383423389299
   },
   "2024|30, but 45 after big down": {
    "weeks_sold": 105,
@@ -1430,11 +1472,11 @@
    "assigned": 0,
    "roll_up": 51,
    "roll_down": 91,
-   "premium": 0.6737341232982204,
+   "premium": 0.6737339342641574,
    "rolled_weeks": 9,
    "assigned_dates": [],
    "roll_rate": 0.08571428571428572,
-   "prem_pct_per_week": 0.43188084826809
+   "prem_pct_per_week": 0.4318807270924086
   }
  }
 }
