@@ -103,6 +103,7 @@ for since in ("2010", "2020", "2024"):
     fns = {n: (lambda w, pu=pu, pdn=pdn: pu if prev_ret.get(w, 0) > 0 else pdn) for n, (pu, pdn) in strategies.items()}
     fns["30, but 40 after big down (<-10%)"] = lambda w: 0.40 if prev_ret.get(w, 0) < -0.10 else 0.30
     fns["25 up / 30 small down / 40 big down"] = lambda w: 0.40 if prev_ret.get(w, 0) < -0.10 else 0.25 if prev_ret.get(w, 0) > 0 else 0.30
+    fns["SANTOSH: 25 big up / 30 / 35 big down"] = lambda w: 0.25 if prev_ret.get(w, 0) > 0.10 else 0.35 if prev_ret.get(w, 0) < -0.10 else 0.30
     fns["30, but 45 after big down"] = lambda w: 0.45 if prev_ret.get(w, 0) < -0.10 else 0.30
     for name, fn in fns.items():
         s = simulate(hh, fn)
