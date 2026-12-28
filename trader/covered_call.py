@@ -323,6 +323,38 @@ def put_pick(now, contracts=PUT_CONTRACTS):
     return out, L
 
 
+def two_week_option(base, wk_pct, rule_k, now, contracts=SHARES // 100):
+    """Holiday / thin weeks (Santosh, Dec 28 2026): when this week has a market holiday or the rule strike bids under
+    $0.10, also show the NEXT week's expiry. Two lines: the same % (more premium, but research cc5: a 2-week call at the
+    weekly distance needs a roll ~2x as often) and the weekly % + 10 points (cc5: about the same roll risk as weekly)."""
+    import yfinance as yf
+    tk = yf.Ticker("SOXL")
+    fri = _friday(now)
+    e1, c1 = _chain(tk, fri)
+    e2, c2 = _chain(tk, fri + timedelta(days=7))
+    if c1 is None or c2 is None:
+        return []
+    c1, c2 = c1.set_index("strike"), c2.set_index("strike")
+    holiday = e1.weekday() != 4 or now.weekday() != 0
+    up1 = [k for k in c1.index if k >= rule_k]
+    bid1 = float(c1.loc[up1[0], "bid"]) if up1 else 0.0
+    if not (holiday or bid1 < 0.10):
+        return []
+    why = "holiday week" if holiday else f"rule strike bids only ${bid1:.2f}"
+    L = ["", f"## 2-week option ({why}) — expiry {e2}", "",
+         f"This week's rule strike ${rule_k:.0f} bids ${bid1:.2f} (${bid1 * 100 * contracts:,.0f} for {contracts} contracts).", "",
+         "| Choice | Strike | Above open | Bid | Mid | Income for %d | Roll-up trigger (open ≥) |" % contracts, "|---|---|---|---|---|---|---|"]
+    for label, pct in ((f"same {wk_pct:.0%} line", wk_pct), (f"{wk_pct + 0.10:.0%} line (same roll risk as weekly)", wk_pct + 0.10)):
+        k = float(math.ceil(base * (1 + pct)))
+        ks = [x for x in c2.index if x >= k]
+        if not ks:
+            continue
+        k = ks[0]; b = float(c2.loc[k, "bid"]); m = float(c2.loc[k, "mid"])
+        L.append(f"| {label} | ${k:g} | {k / base - 1:+.0%} | {b:.2f} | {m:.2f} | ${m * 100 * contracts:,.0f} | ${k * 0.9:.2f} |")
+    L += ["", "Research cc5: in normal weeks 2-week calls did not beat weekly ones after roll costs; use this only when the week is short or thin."]
+    return L
+
+
 def run(shares=SHARES):
     now = datetime.now(ET)
     res = pick_soxl(now, shares)
@@ -385,6 +417,10 @@ def run(shares=SHARES):
             fin[n] = {"strike": k, "from": src}
             L.append(f"- {n}: ${k:.2f} ({k / res['price'] - 1:+.0%}) — set by {src}")
         res["final"] = fin
+        try:
+            L += two_week_option(base, wk_pct, floor45, now)
+        except Exception as e:
+            print("[cc] 2-week option failed:", e)
         core.write_json(core.STATE / "cc_pick.json", res)
         L += ["", f"Chart: reports/cc_sigma_{now:%Y-%m-%d}.png"]
     L += ["", "Place a limit order at or near the mid, not at market. If SOXL closes within ~3% of your strike on "
