@@ -534,6 +534,7 @@ def manage(spec: str, rule_pct: float | None = None, near: float = 0.10):
     exp1, ch1 = _chain(tk, fri)
     exp2, ch2 = _chain(tk, fri + timedelta(days=7))
     c1, c2 = ch1.set_index("strike"), ch2.set_index("strike")
+    C1, C2 = c1, c2
     wk_ret = None
     if rule_pct is None:
         rule_pct, wk_ret = week_rule_pct(now)
@@ -565,8 +566,24 @@ def manage(spec: str, rule_pct: float | None = None, near: float = 0.10):
           if rebound else f"Rebound risk normal (20-day vol {rv:.0%}, {dd60:+.0%} from 60-day high)."), "",
          "| Leg | Contracts | Open vs strike | Rule says | Suggested trade | Net credit |", "|---|---|---|---|---|---|"]
     total = 0.0
+    chains = {}
+
+    def _pair(leg_exp):
+        """(this-leg chain, its expiry, next chain, next expiry) for a leg expiring on leg_exp (a later week allowed)."""
+        if leg_exp is None or leg_exp == exp1:
+            return C1, exp1, C2, exp2
+        if leg_exp not in chains:
+            ea, ca = _chain(tk, leg_exp)
+            eb, cb = _chain(tk, leg_exp + timedelta(days=7))
+            chains[leg_exp] = (ca.set_index("strike"), ea, cb.set_index("strike"), eb)
+        return chains[leg_exp]
+
     for part in spec.split(","):
+        leg_exp = None
+        if "@" in part:  # "49:19@2027-01-08" = a leg that expires in a later week (Dec 28 2026: 2-week sale)
+            part, d = part.split("@"); leg_exp = pd.Timestamp(d).date()
         k, n = part.split(":"); k = float(k); n = int(n)
+        c1, e1, c2, e2 = _pair(leg_exp)
         gap = k / op - 1
         buy = float(c1.loc[k, "ask"]) if k in c1.index and c1.loc[k, "ask"] > 0 else float(c1.loc[k, "mid"]) if k in c1.index else float("nan")
         if gap <= near:  # within 10%: roll up and out
@@ -583,8 +600,8 @@ def manage(spec: str, rule_pct: float | None = None, near: float = 0.10):
                          f"(buy-back {buy:.2f}) — roll to the next expiry after it or accept a small debit | |"); continue
             px, src = float(cand.loc[pick, "px"]), cand.loc[pick, "src"]
             cr = (px - buy) * 100 * n; total += cr
-            L.append(f"| ${k:g} | {n} | {gap:+.0%} | within {near:.0%} → roll UP & OUT | buy back ${k:g} ({exp1}) at {buy:.2f}, "
-                     f"sell ${pick:g} ({exp2}) at {px:.2f} ({src}){'' if pick >= target else f'; rule line ${target:.0f} has no credit'} | ${cr:+,.0f} |")
+            L.append(f"| ${k:g} | {n} | {gap:+.0%} | within {near:.0%} → roll UP & OUT | buy back ${k:g} ({e1}) at {buy:.2f}, "
+                     f"sell ${pick:g} ({e2}) at {px:.2f} ({src}){'' if pick >= target else f'; rule line ${target:.0f} has no credit'} | ${cr:+,.0f} |")
         elif target < k and brake:
             L.append(f"| ${k:g} | {n} | {gap:+.0%} | stay put (roll-down paused) | — | |")
         elif target < k:  # fell: roll down to the new +RULE_PCT line, same expiry, only for a credit
