@@ -1,5 +1,5 @@
 """CC8 (Dec 29 2026): Santosh's LEAPS plan, backtested from every month-start 2011-2024.
-  Buy a ~2-year call (expiry ~104 weeks out) at the 52-week-low strike (lowest close of the past 252 days).
+  Buy a ~13-month call (expiry ~56 weeks out, like Jan 2028 from Dec 2026) at the 52-week-low strike (lowest close of the past 252 days).
   Sell weekly calls on it at the 25/30/35 rule (roll up when an open >= 90% of the strike; roll down Mon-Wed).
   Exit (whole position closed at that close) when EITHER:
     (a) total P/L >= +100% of the LEAPS cost  (call income so far + LEAPS value - cost), or
@@ -25,10 +25,10 @@ rule = lambda w: 0.25 if prev_ret.get(w, 0) > 0.10 else 0.35 if prev_ret.get(w, 
 
 def one(entry_d):
     w0 = H.at[entry_d, "wk"]; i0 = widx[w0]
-    if i0 + 104 >= len(weeks):
+    if i0 + 56 >= len(weeks):
         exp = None
     else:
-        exp = last[weeks[i0 + 104]]
+        exp = last[weeks[i0 + 56]]
     o = H.at[entry_d, "Open"]; K = H.at[entry_d, "lo52"]
     if exp is None or not np.isfinite(K):
         return None
