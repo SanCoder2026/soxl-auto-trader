@@ -35,7 +35,7 @@ from pathlib import Path
 import numpy as np, pandas as pd
 
 OUT = Path("research_out"); OUT.mkdir(exist_ok=True)
-CALL_MULT = float(sys.argv[1]) if len(sys.argv) > 1 else 0.92
+CALL_MULT = float(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1] != "all" else 0.92
 PUT_MULT = float(sys.argv[2]) if len(sys.argv) > 2 else 1.10
 TAG = sys.argv[3] if len(sys.argv) > 3 else "base"
 DBG = "dbg" in sys.argv
