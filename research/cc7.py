@@ -38,6 +38,7 @@ OUT = Path("research_out"); OUT.mkdir(exist_ok=True)
 CALL_MULT = float(sys.argv[1]) if len(sys.argv) > 1 else 0.92
 PUT_MULT = float(sys.argv[2]) if len(sys.argv) > 2 else 1.10
 TAG = sys.argv[3] if len(sys.argv) > 3 else "base"
+DBG = "dbg" in sys.argv
 R = 0.04
 TBILL = {**{y: 0.001 for y in range(2010, 2016)}, 2016: 0.003, 2017: 0.009, 2018: 0.019, 2019: 0.021, 2020: 0.004,
          2021: 0.0005, 2022: 0.02, 2023: 0.051, 2024: 0.05, 2025: 0.042, 2026: 0.037}
@@ -139,19 +140,20 @@ def run(h, name):
         eqv = b.value(d, o, so)
         trend_names = name.startswith("trend") or name in ("regime_income", "pmcc_trend")
         want_long = up if trend_names else True
-        if name.startswith("voltarget"):
-            want_long = True
+        VT = {"voltarget_cc": 0.6, "vt50_cc": 0.5, "vt80_cc": 0.8, "vt_trend_cc": 0.6, "vt_cc_bp": 0.6, "vt_cc_dip": 0.6}
+        if name in VT:
+            want_long = up if name == "vt_trend_cc" else True
         # ---- position in the underlying (at the open) ----
-        if name in ("buy_hold", "cc_rule", "collar", "trend", "trend_cc", "trend_wheel", "trend_collar", "regime_income", "voltarget_cc"):
+        if name in ("buy_hold", "cc_rule", "collar", "trend", "trend_cc", "trend_wheel", "trend_collar", "regime_income") or name in VT:
             target = eqv / o if want_long else 0.0
-            if name == "voltarget_cc":
-                if is_first:
-                    target = eqv / o * min(1.0, 0.6 / max(h.at[d, "rv"], 1e-3))
+            if name in VT and want_long:
+                if is_first or b.sh == 0:
+                    target = eqv / o * min(1.0, VT[name] / max(h.at[d, "rv"], 1e-3))
                 else:
                     target = b.sh
             if name in ("buy_hold", "cc_rule", "collar") and b.sh > 0:
                 target = b.sh  # buy once, hold
-            if (target == 0 and b.sh > 0) or (target > 0 and b.sh == 0) or (name == "voltarget_cc" and is_first and abs(target - b.sh) > 0.05 * max(b.sh, 1e-9)):
+            if (target == 0 and b.sh > 0) or (target > 0 and b.sh == 0) or (name in VT and is_first and abs(target - b.sh) > 0.05 * max(b.sh, 1e-9)):
                 for l in [l for l in b.legs if l["tag"] in ("cc", "csp")]:
                     b.close_leg(d, l, o)  # never leave a call uncovered / a put unsecured
                 if target > b.sh:
@@ -159,8 +161,8 @@ def run(h, name):
                 else:
                     b.sell_shares(b.sh - target, o)
         # ---- weekly short calls on shares held ----
-        if name in ("cc_rule", "trend_cc", "trend_wheel", "collar", "trend_collar", "regime_income", "voltarget_cc",
-                    "pmcc", "pmcc_trend"):
+        if name in ("cc_rule", "trend_cc", "trend_wheel", "collar", "trend_collar", "regime_income",
+                    "pmcc", "pmcc_trend", "pmcc_vt") or name in VT:
             covered = b.sh + sum(l["qty"] for l in b.legs if l["tag"] == "leaps" and l["exp"] > exp)
             pct = rule(w)
             shorts = [l for l in b.legs if l["tag"] == "cc"]
@@ -185,7 +187,7 @@ def run(h, name):
         if name == "trend_wheel" and is_first and b.sh == 0:
             K = o * 0.65; b.trade(d, "P", K, exp, -(eqv / K), o, "csp")
         # ---- LEAPS (pmcc) ----
-        if name in ("pmcc", "pmcc_trend"):
+        if name in ("pmcc", "pmcc_trend", "pmcc_vt"):
             leaps = [l for l in b.legs if l["tag"] == "leaps"]
             if name == "pmcc_trend" and not up:
                 for l in [l for l in b.legs if l["tag"] in ("leaps", "cc")]:
@@ -196,11 +198,12 @@ def run(h, name):
                     for l in [l for l in b.legs if l["tag"] in ("leaps", "cc")]:
                         b.close_leg(d, l, o)
                     eqv = b.value(d, o, so)
-                    b.trade(d, "C", o * 0.60, last[weeks[widx[w] + 52]], eqv / o, o, "leaps")
+                    sz = min(1.0, 0.6 / max(h.at[d, "rv"], 1e-3)) if name == "pmcc_vt" else 1.0
+                    b.trade(d, "C", o * 0.60, last[weeks[widx[w] + 52]], sz * eqv / o, o, "leaps")
         # ---- spreads ----
-        if is_first and name in ("bull_put", "trend_bull_put", "condor") or (is_first and name == "regime_income" and not up):
-            risk = 0.20 * eqv
-            if name in ("bull_put", "condor") or (name == "trend_bull_put" and up):
+        if is_first and name in ("bull_put", "trend_bull_put", "condor", "vt_cc_bp") or (is_first and name == "regime_income" and not up):
+            risk = (0.10 if name == "vt_cc_bp" else 0.20) * eqv
+            if name in ("bull_put", "condor", "vt_cc_bp") or (name == "trend_bull_put" and up):
                 hi_k, lo_k = o * 0.80, o * 0.65; n = risk / (hi_k - lo_k)
                 b.trade(d, "P", hi_k, exp, -n, o, "sp"); b.trade(d, "P", lo_k, exp, n, o, "sp")
             if name == "condor":
@@ -209,6 +212,14 @@ def run(h, name):
             if name == "regime_income":
                 lo_k, hi_k = o * 1.15, o * 1.30; n = risk / (hi_k - lo_k)
                 b.trade(d, "C", lo_k, exp, -n, o, "sp"); b.trade(d, "C", hi_k, exp, n, o, "sp")
+        # ---- crash-rebound calls: after a 50%+ fall from the 60-day high, 5% of equity in 3-month 10%-OTM calls ----
+        if name == "vt_cc_dip" and is_first and widx[w] + 13 < len(weeks):
+            hi60 = h["Close"].loc[:d].tail(60).max()
+            if o <= 0.5 * hi60 and not [l for l in b.legs if l["tag"] == "dip"]:
+                K = o * 1.10; e13 = last[weeks[widx[w] + 13]]
+                p = b.px(d, "C", o, K, e13)
+                if p > 0:
+                    b.trade(d, "C", K, e13, 0.05 * eqv / p, o, "dip")
         # ---- decay pair ----
         if name == "decay_pair" and is_first:
             eqv = b.value(d, o, so)
@@ -223,6 +234,9 @@ def run(h, name):
         if name == "decay_pair":
             b.cash -= (b.ssoxl * c + b.ssoxs * sc) * 0.10 / 252
         v = b.value(d, c, sc)
+        if name == "collar" and DBG and pd.Timestamp("2026-09-01") <= d <= pd.Timestamp("2026-11-30"):
+            print(f"DBG {d.date()} o={o:.2f} c={c:.2f} sh={b.sh:.3f} cash={b.cash:.2f} v={v:.2f} legs=" +
+                  "; ".join(f"{l['tag']} {l['kind']} K={l['K']:.2f} {l['exp'].date()} q={l['qty']:.3f}" for l in b.legs))
         eq.append(v)
         if v <= 0:
             eq += [0.0] * (len(days) - i - 1); break
@@ -243,7 +257,8 @@ def stats(e):
 
 
 NAMES = ["buy_hold", "cc_rule", "trend", "trend_cc", "trend_wheel", "collar", "trend_collar", "pmcc", "pmcc_trend",
-         "bull_put", "trend_bull_put", "condor", "regime_income", "decay_pair", "voltarget_cc"]
+         "pmcc_vt", "bull_put", "trend_bull_put", "condor", "regime_income", "decay_pair", "voltarget_cc", "vt50_cc",
+         "vt80_cc", "vt_trend_cc", "vt_cc_bp", "vt_cc_dip"]
 if __name__ == "__main__":
     H = load()
     print(f"data {H.index[0].date()} .. {H.index[-1].date()}  CALL_MULT={CALL_MULT} PUT_MULT={PUT_MULT}")
@@ -259,4 +274,13 @@ if __name__ == "__main__":
                   f"{s['years_up']:>3d}/{s['years']:<3d} {tr}")
             if since == "2010":
                 e.resample("W").last().to_csv(OUT / f"cc7_eq_{TAG}_{n}.csv")
+                ew = e.resample("W").last(); r3 = ((ew.shift(-156) / ew) ** (1 / 3) - 1).dropna()
+                res[f"roll3|{n}"] = dict(p_over20=float((r3 > 0.20).mean()), median=float(r3.median()),
+                                         p5=float(r3.quantile(0.05)), p_loss=float((r3 < 0).mean()))
+    print("\n== rolling 3-year CAGR (all weekly start dates 2010-2023)")
+    print(f"{'strategy':16s} {'>20%/yr':>8s} {'median':>7s} {'worst5%':>8s} {'lost$':>6s}")
+    for n in NAMES:
+        q = res.get(f"roll3|{n}")
+        if q:
+            print(f"{n:16s} {q['p_over20']:8.0%} {q['median']:7.1%} {q['p5']:8.1%} {q['p_loss']:6.0%}")
     (OUT / f"cc7_{TAG}.json").write_text(json.dumps(res, indent=1, default=float))
