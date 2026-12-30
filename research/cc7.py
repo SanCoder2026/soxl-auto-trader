@@ -63,7 +63,8 @@ def load():
     h = get("SOXL")
     s = get("SOXS")[["Open", "Close"]].rename(columns={"Open": "sOpen", "Close": "sClose"})
     sox = get("^SOX")["Close"].rename("sox")
-    h = h.join(s, how="left").join(sox, how="left")
+    h = h.dropna(subset=["Open", "Close"]).join(s, how="left").join(sox, how="left")
+    h[["sOpen", "sClose", "sox"]] = h[["sOpen", "sClose", "sox"]].ffill()
     h["sox200"] = h["sox"].rolling(200, min_periods=150).mean()
     lr = np.log(h["Close"]).diff()
     h["rv"] = (lr.rolling(20).std() * math.sqrt(252)).shift(1)      # known at today's open (no look-ahead)
@@ -259,8 +260,8 @@ def stats(e):
 NAMES = ["buy_hold", "cc_rule", "trend", "trend_cc", "trend_wheel", "collar", "trend_collar", "pmcc", "pmcc_trend",
          "pmcc_vt", "bull_put", "trend_bull_put", "condor", "regime_income", "decay_pair", "voltarget_cc", "vt50_cc",
          "vt80_cc", "vt_trend_cc", "vt_cc_bp", "vt_cc_dip"]
-if __name__ == "__main__":
-    H = load()
+def main(H):
+    global CALL_MULT, PUT_MULT, TAG
     print(f"data {H.index[0].date()} .. {H.index[-1].date()}  CALL_MULT={CALL_MULT} PUT_MULT={PUT_MULT}")
     res = {}
     for since in ("2010", "2020", "2024"):
@@ -284,3 +285,12 @@ if __name__ == "__main__":
         if q:
             print(f"{n:16s} {q['p_over20']:8.0%} {q['median']:7.1%} {q['p5']:8.1%} {q['p_loss']:6.0%}")
     (OUT / f"cc7_{TAG}.json").write_text(json.dumps(res, indent=1, default=float))
+
+
+if __name__ == "__main__":
+    H = load()
+    if len(sys.argv) > 1 and sys.argv[1] == "all":
+        for CALL_MULT, PUT_MULT, TAG in ((0.92, 1.10, "base"), (0.60, 1.00, "lowprem"), (0.75, 1.30, "skew")):
+            main(H)
+    else:
+        main(H)
