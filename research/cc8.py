@@ -13,6 +13,11 @@ import numpy as np, pandas as pd
 sys.path.insert(0, str(Path(__file__).parent))
 import cc7
 cc7.CALL_MULT, cc7.PUT_MULT, cc7.BLEND = 0.75, 1.30, True
+_iv = cc7.Book.iv
+def _iv_leaps(self, d, kind, S, K, T):   # LEAPS priced like his live quote: Jan 2028 $24 call = $22.80 -> 130% IV today
+    v = _iv(self, d, kind, S, K, T)
+    return v * (0.945 / 0.75) if T > 0.25 else v
+cc7.Book.iv = _iv_leaps
 OUT = Path("research_out"); OUT.mkdir(exist_ok=True)
 
 H = cc7.load()
