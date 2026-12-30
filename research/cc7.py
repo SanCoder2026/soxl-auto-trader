@@ -66,8 +66,8 @@ def load():
     h = h.join(s, how="left").join(sox, how="left")
     h["sox200"] = h["sox"].rolling(200, min_periods=150).mean()
     lr = np.log(h["Close"]).diff()
-    h["rv"] = lr.rolling(20).std() * math.sqrt(252)
-    h["rv60"] = lr.rolling(60).std() * math.sqrt(252)
+    h["rv"] = (lr.rolling(20).std() * math.sqrt(252)).shift(1)      # known at today's open (no look-ahead)
+    h["rv60"] = (lr.rolling(60).std() * math.sqrt(252)).shift(1)
     h["up"] = (h["sox"] > h["sox200"]).shift(1)          # yesterday's close decides today's open
     h = h.dropna(subset=["rv", "rv60", "sox200", "up"])
     h = h[h.index >= "2010-04-01"]
@@ -214,7 +214,7 @@ def run(h, name):
                 b.trade(d, "C", lo_k, exp, -n, o, "sp"); b.trade(d, "C", hi_k, exp, n, o, "sp")
         # ---- crash-rebound calls: after a 50%+ fall from the 60-day high, 5% of equity in 3-month 10%-OTM calls ----
         if name == "vt_cc_dip" and is_first and widx[w] + 13 < len(weeks):
-            hi60 = h["Close"].loc[:d].tail(60).max()
+            hi60 = h["Close"].loc[:d].iloc[:-1].tail(60).max()
             if o <= 0.5 * hi60 and not [l for l in b.legs if l["tag"] == "dip"]:
                 K = o * 1.10; e13 = last[weeks[widx[w] + 13]]
                 p = b.px(d, "C", o, K, e13)
