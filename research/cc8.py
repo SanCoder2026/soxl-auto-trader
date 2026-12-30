@@ -28,7 +28,7 @@ widx = {w: i for i, w in enumerate(weeks)}
 rule = lambda w: 0.25 if prev_ret.get(w, 0) > 0.10 else 0.35 if prev_ret.get(w, 0) < -0.10 else 0.30
 
 
-def one(entry_d):
+def one(entry_d, use_hi=True):
     w0 = H.at[entry_d, "wk"]; i0 = widx[w0]
     if i0 + 56 >= len(weeks):
         exp = None
@@ -58,7 +58,7 @@ def one(entry_d):
         pnl = v + cost * 0 - 0  # b.cash started at -cost, so value already = cash flows + LEAPS mark
         ret = v / cost  # v includes -cost in cash: ret = P/L / cost
         hit100 = ret >= 1.0
-        hit_hi = c >= H.at[d, "hi52"]
+        hit_hi = use_hi and c >= H.at[d, "hi52"]
         timeout = (exp - d).days <= 30
         if hit100 or hit_hi or timeout:
             for l in list(b.legs):
@@ -67,33 +67,35 @@ def one(entry_d):
             why = "+100%" if hit100 else "52w high" if hit_hi else "time-out"
             sh = H.at[d, "Close"] / H.at[entry_d, "Open"] - 1
             return dict(entry=str(entry_d.date()), exit=str(d.date()), days=(d - entry_d).days, why=why, ret=ret,
-                        K_pct=K / H.at[entry_d, "Open"] - 1, cost_pct=cost / H.at[entry_d, "Open"], shares_ret=sh)
+                        K_pct=K / H.at[entry_d, "Open"] - 1, cost_pct=cost / H.at[entry_d, "Open"], shares_ret=sh,
+                        off_hi=H.at[entry_d, "Open"] / H.at[entry_d, "hi52"] - 1)
     return None
 
 
-rows = []
-for y in range(2011, 2025):
-    for m in range(1, 13):
-        cand = H.index[(H.index.year == y) & (H.index.month == m)]
-        if len(cand):
-            r = one(cand[0])
-            if r:
-                rows.append(r)
-D = pd.DataFrame(rows)
-D["ann"] = (1 + D["ret"]).clip(lower=1e-9) ** (365 / D["days"].clip(lower=7)) - 1
-D["sh_ann"] = (1 + D["shares_ret"]).clip(lower=1e-9) ** (365 / D["days"].clip(lower=7)) - 1
-pd.set_option("display.width", 200)
-print(f"entries: {len(D)} (monthly, 2011-2024)")
-print("\nexit reason:\n" + D["why"].value_counts().to_string())
-print("\nby exit reason (median):\n" + D.groupby("why")[["days", "ret", "shares_ret"]].median().round(3).to_string())
-print(f"\nwin rate (ret > 0): {(D.ret > 0).mean():.0%}   hit +100%: {(D.why == '+100%').mean():.0%}")
-print(f"median return {D.ret.median():+.0%}, mean {D.ret.mean():+.0%}, worst {D.ret.min():+.0%}, 10th pct {D.ret.quantile(0.1):+.0%}")
-print(f"median days held {D.days.median():.0f}; lost >50% of cost: {(D.ret < -0.5).mean():.0%}; lost all (< -90%): {(D.ret < -0.9).mean():.0%}")
-print(f"strike vs entry price: median {D.K_pct.median():+.0%}; LEAPS cost / share price: median {D.cost_pct.median():.0%}")
-print(f"same windows, 100 shares instead: median return {D.shares_ret.median():+.0%}, win rate {(D.shares_ret > 0).mean():.0%}")
-print(f"per $ invested, LEAPS plan beat shares in {(D.ret > D.shares_ret).mean():.0%} of entries")
-print("\nby entry year (median return, plan vs shares, n):\n" +
-      D.assign(y=D.entry.str[:4]).groupby("y").agg(plan=("ret", "median"), shares=("shares_ret", "median"),
-                                                     n=("ret", "size"), worst=("ret", "min")).round(2).to_string())
-print("\nworst 8 entries:\n" + D.nsmallest(8, "ret")[["entry", "exit", "why", "ret", "shares_ret", "K_pct"]].round(2).to_string())
-(OUT / "cc8.json").write_text(D.to_json(orient="records", indent=1))
+def report(use_hi, label):
+    rows = []
+    for y in range(2011, 2025):
+        for m in range(1, 13):
+            cand = H.index[(H.index.year == y) & (H.index.month == m)]
+            if len(cand):
+                r = one(cand[0], use_hi)
+                if r:
+                    rows.append(r)
+    D = pd.DataFrame(rows)
+    for sub, Q in (("ALL entries", D), ("entries >=50% below the 52w high (like today)", D[D.off_hi <= -0.5])):
+        print(f"\n######## {label} | {sub}: n={len(Q)}")
+        if not len(Q):
+            continue
+        print("exit reason: " + Q["why"].value_counts().to_dict().__repr__())
+        print(f"win rate {(Q.ret > 0).mean():.0%}; hit +100% {(Q.why == '+100%').mean():.0%}; median return {Q.ret.median():+.0%}; "
+              f"mean {Q.ret.mean():+.0%}; 10th pct {Q.ret.quantile(0.1):+.0%}; worst {Q.ret.min():+.0%}; "
+              f"lost >50% {(Q.ret < -0.5).mean():.0%}; median days {Q.days.median():.0f}")
+        print(f"same windows with shares: median {Q.shares_ret.median():+.0%}, win {(Q.shares_ret > 0).mean():.0%}; "
+              f"plan beat shares per $ in {(Q.ret > Q.shares_ret).mean():.0%}")
+        if sub.startswith("entries"):
+            print(Q[["entry", "exit", "why", "ret", "shares_ret", "off_hi", "K_pct"]].round(2).to_string())
+    D.to_json(OUT / f"cc8_{'hi' if use_hi else 'nohi'}.json", orient="records", indent=1)
+
+
+report(True, "HIS PLAN (exit at +100% or 52w high)")
+report(False, "VARIANT (exit at +100% only, else time-out)")
