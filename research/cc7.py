@@ -39,6 +39,7 @@ CALL_MULT = float(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1] != "all" els
 PUT_MULT = float(sys.argv[2]) if len(sys.argv) > 2 else 1.10
 TAG = sys.argv[3] if len(sys.argv) > 3 else "base"
 DBG = "dbg" in sys.argv
+BLEND = False
 R = 0.04
 TBILL = {**{y: 0.001 for y in range(2010, 2016)}, 2016: 0.003, 2017: 0.009, 2018: 0.019, 2019: 0.021, 2020: 0.004,
          2021: 0.0005, 2022: 0.02, 2023: 0.051, 2024: 0.05, 2025: 0.042, 2026: 0.037}
@@ -82,8 +83,12 @@ class Book:
 
     def iv(s, d, kind, S, K, T):
         r = s.h.at[d, "rv"]
+        if BLEND:   # IV moves less than realized vol: 0.5 x rv20 + 0.45 (fits today's chain at rv 193% and cc1 at ~70%)
+            r = 0.5 * r + 0.45
         if T > 0.25:
             r = 0.5 * s.h.at[d, "rv60"] + 0.5 * 0.90
+            if BLEND:
+                r = 0.25 * s.h.at[d, "rv60"] + 0.6
         return r * (CALL_MULT if kind == "C" else (PUT_MULT if K < S else CALL_MULT))
 
     def px(s, d, kind, S, K, exp):
@@ -141,7 +146,7 @@ def run(h, name):
         eqv = b.value(d, o, so)
         trend_names = name.startswith("trend") or name in ("regime_income", "pmcc_trend")
         want_long = up if trend_names else True
-        VT = {"voltarget_cc": 0.6, "vt50_cc": 0.5, "vt80_cc": 0.8, "vt_trend_cc": 0.6, "vt_cc_bp": 0.6, "vt_cc_dip": 0.6}
+        VT = {"vt": 0.6, "vt_dip": 0.6, "voltarget_cc": 0.6, "vt50_cc": 0.5, "vt80_cc": 0.8, "vt_trend_cc": 0.6, "vt_cc_bp": 0.6, "vt_cc_dip": 0.6}
         if name in VT:
             want_long = up if name == "vt_trend_cc" else True
         # ---- position in the underlying (at the open) ----
@@ -163,7 +168,7 @@ def run(h, name):
                     b.sell_shares(b.sh - target, o)
         # ---- weekly short calls on shares held ----
         if name in ("cc_rule", "trend_cc", "trend_wheel", "collar", "trend_collar", "regime_income",
-                    "pmcc", "pmcc_trend", "pmcc_vt") or name in VT:
+                    "pmcc", "pmcc_trend", "pmcc_vt") or (name in VT and name not in ("vt", "vt_dip")):
             covered = b.sh + sum(l["qty"] for l in b.legs if l["tag"] == "leaps" and l["exp"] > exp)
             pct = rule(w)
             shorts = [l for l in b.legs if l["tag"] == "cc"]
@@ -214,7 +219,7 @@ def run(h, name):
                 lo_k, hi_k = o * 1.15, o * 1.30; n = risk / (hi_k - lo_k)
                 b.trade(d, "C", lo_k, exp, -n, o, "sp"); b.trade(d, "C", hi_k, exp, n, o, "sp")
         # ---- crash-rebound calls: after a 50%+ fall from the 60-day high, 5% of equity in 3-month 10%-OTM calls ----
-        if name == "vt_cc_dip" and is_first and widx[w] + 13 < len(weeks):
+        if name in ("vt_cc_dip", "vt_dip") and is_first and widx[w] + 13 < len(weeks):
             hi60 = h["Close"].loc[:d].iloc[:-1].tail(60).max()
             if o <= 0.5 * hi60 and not [l for l in b.legs if l["tag"] == "dip"]:
                 K = o * 1.10; e13 = last[weeks[widx[w] + 13]]
@@ -259,10 +264,10 @@ def stats(e):
 
 NAMES = ["buy_hold", "cc_rule", "trend", "trend_cc", "trend_wheel", "collar", "trend_collar", "pmcc", "pmcc_trend",
          "pmcc_vt", "bull_put", "trend_bull_put", "condor", "regime_income", "decay_pair", "voltarget_cc", "vt50_cc",
-         "vt80_cc", "vt_trend_cc", "vt_cc_bp", "vt_cc_dip"]
+         "vt80_cc", "vt_trend_cc", "vt_cc_bp", "vt_cc_dip", "vt", "vt_dip"]
 def main(H):
     global CALL_MULT, PUT_MULT, TAG
-    print(f"data {H.index[0].date()} .. {H.index[-1].date()}  CALL_MULT={CALL_MULT} PUT_MULT={PUT_MULT}")
+    print(f"data {H.index[0].date()} .. {H.index[-1].date()}  CALL_MULT={CALL_MULT} PUT_MULT={PUT_MULT} BLEND={BLEND}")
     res = {}
     for since in ("2010", "2020", "2024"):
         hh = H[H.index >= f"{since}-01-01"]
@@ -290,7 +295,8 @@ def main(H):
 if __name__ == "__main__":
     H = load()
     if len(sys.argv) > 1 and sys.argv[1] == "all":
-        for CALL_MULT, PUT_MULT, TAG in ((0.92, 1.10, "base"), (0.60, 1.00, "lowprem"), (0.75, 1.30, "skew")):
+        for CALL_MULT, PUT_MULT, TAG, BLEND in ((0.75, 1.30, "blend", True), (0.92, 1.10, "base", False),
+                                                (0.60, 1.00, "lowprem", False)):
             main(H)
     else:
         main(H)
