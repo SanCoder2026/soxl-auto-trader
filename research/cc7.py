@@ -88,7 +88,7 @@ class Book:
         if T > 0.25:
             r = 0.5 * s.h.at[d, "rv60"] + 0.5 * 0.90
             if BLEND:
-                r = 0.25 * s.h.at[d, "rv60"] + 0.6
+                r = 0.25 * s.h.at[d, "rv60"] + 0.8   # 1-yr IV ~1.06 today (cal7), ~0.73 at rv60 70%
         return r * (CALL_MULT if kind == "C" else (PUT_MULT if K < S else CALL_MULT))
 
     def px(s, d, kind, S, K, exp):
