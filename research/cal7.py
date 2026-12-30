@@ -30,7 +30,7 @@ def ivsolve(p, S, K, T, kind):
 
 
 tk = yf.Ticker("SOXL")
-h = tk.history(period="3mo", auto_adjust=True)
+h = tk.history(period="6mo", auto_adjust=True).dropna(subset=["Close"])
 S = float(h["Close"].iloc[-1])
 rv20 = float(np.log(h["Close"]).diff().tail(20).std() * math.sqrt(252))
 rv60 = float(np.log(h["Close"]).diff().tail(60).std() * math.sqrt(252))
@@ -43,10 +43,14 @@ for e in tk.options:
     T = dte / 365
     ch = tk.option_chain(e)
     for kind, df in (("C", ch.calls), ("P", ch.puts)):
-        for k, b, a in zip(df["strike"], df["bid"], df["ask"]):
-            if b <= 0 or a <= 0 or (a - b) / ((a + b) / 2) > 0.6:
+        for k, b, a, lp in zip(df["strike"], df["bid"], df["ask"], df["lastPrice"]):
+            if b > 0 and a > 0 and (a - b) / ((a + b) / 2) <= 0.6:
+                p = (a + b) / 2
+            elif lp and lp > 0.02:   # after hours: bid/ask often blank -> last trade (noisier)
+                p = float(lp)
+            else:
                 continue
-            iv = ivsolve((a + b) / 2, S, k, T, kind)
+            iv = ivsolve(p, S, k, T, kind)
             if iv:
                 rows.append(dict(exp=e, dte=dte, kind=kind, m=k / S, iv=iv))
 D = pd.DataFrame(rows)
