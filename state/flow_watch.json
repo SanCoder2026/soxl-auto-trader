@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-29",
-  "call_dollars": 19759816.0,
-  "put_dollars": 24454499.0,
-  "call_vs_20d_avg": 0.32,
-  "calls_to_puts": 0.81,
+  "date": "2026-12-30",
+  "call_dollars": 25537645.0,
+  "put_dollars": 50199100.0,
+  "call_vs_20d_avg": 0.44,
+  "calls_to_puts": 0.51,
   "unusual_call_buying": false,
   "macd_bull_cross": false,
   "unusual_days_last_10": 0
